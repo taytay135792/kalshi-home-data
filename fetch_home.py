@@ -266,6 +266,18 @@ def main():
     write_csv(D / "book" / f"{NOW:%Y-%m-%d}.csv", info, fields, append=True)
     write_csv(D / "latest" / "fair.csv", sorted(info, key=lambda r: r["ticker"]), fields)
     paper(info, ts, calibrated)
+    launch_extra()
+
+
+def launch_extra():
+    """Start fetch_extra.py in the background once a day (big downloads must not delay the 15-minute cycle)."""
+    import subprocess, sys
+    stamp, lock = D / "extra" / "downloaded.txt", pathlib.Path("/tmp/home_extra.lock")   # lock lives on the runner, not in git
+    if stamp.exists() and stamp.read_text().strip() == NOW.strftime("%Y-%m-%d"): return
+    if lock.exists() and time.time() - lock.stat().st_mtime < 3 * 3600: return
+    (D / "extra").mkdir(parents=True, exist_ok=True); lock.write_text(NOW.isoformat())
+    subprocess.Popen([sys.executable, "-c", "import fetch_extra,pathlib;\ntry: fetch_extra.main()\nfinally: pathlib.Path('/tmp/home_extra.lock').unlink(missing_ok=True)"],
+                     stdout=open(D / "extra" / "stdout.txt", "w"), stderr=subprocess.STDOUT, start_new_session=True)
 
 
 def paper(info, ts, calibrated):
