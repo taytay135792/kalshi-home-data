@@ -26,7 +26,8 @@ CLIP, POS_CAP = 10, 50  # contracts per fill, max |position| per market
 MAKER_RATE = 0.0175     # Kalshi maker fee (assumed charged)
 QUOTE_MAX_AGE_MIN = 25
 REVISION_SD = 0.0015    # extra log-uncertainty: first-release value vs the revised history we fit on
-AR_B = None             # fitted each run (pooled AR(1) on monthly log changes)
+MIN_CALIB = 5           # don't paper-trade until at least this many settled markets confirm our Zillow file
+MAX_CALIB_SPREAD = 0.005  # ...and their gaps to Kalshi's settlement values agree within ~0.5%
 
 
 def get(url, params=None, tries=6, raw=False):
@@ -196,6 +197,31 @@ def forecast(ser, month, b):
 def ncdf(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
 
+# ---------- calibration against Kalshi settlements ----------
+def calibrate(series, zh):
+    """Compare Kalshi's settled expiration values with our Zillow file for the same region+month.
+    Returns (log offset to add to forecasts, spread of the gaps, n). Writes data/calibration.csv."""
+    rows = []
+    for m in list_markets(series, "settled"):
+        p = parse_rule(m.get("rules_primary"))
+        ev = m.get("expiration_value")
+        if not p or not ev: continue
+        try: val = float(str(ev).replace(",", "").replace("$", ""))
+        except ValueError: continue
+        ser = dict(zh.get(p["home_type"], {}).get(p["region_id"], []))
+        if p["month"] not in ser: continue
+        rows.append(dict(event=m["event_ticker"], region_id=p["region_id"], geo=p["geo"], month=p["month"],
+                         kalshi_value=val, zillow_file_value=ser[p["month"]], gap_pct=round((val / ser[p["month"]] - 1) * 100, 3)))
+    uniq = {(r["region_id"], r["month"]): r for r in rows}.values()
+    write_csv(D / "calibration.csv", sorted(uniq, key=lambda r: (r["month"], r["geo"])),
+              ["event", "region_id", "geo", "month", "kalshi_value", "zillow_file_value", "gap_pct"])
+    gaps = sorted(math.log(r["kalshi_value"] / r["zillow_file_value"]) for r in uniq)
+    if len(gaps) < MIN_CALIB: return None, None, len(gaps)
+    med = gaps[len(gaps) // 2]
+    spread = sorted(abs(g - med) for g in gaps)[len(gaps) // 2] * 1.4826   # robust sd
+    return med, spread, len(gaps)
+
+
 # ---------- paper trading ----------
 def maker_fee(p, c): return math.ceil(MAKER_RATE * c * p * (1 - p) * 100) / 100
 
@@ -217,6 +243,10 @@ def main():
     for t in {i["home_type"] for i in info}:
         stems[t], zh[t] = load_zhvi(t)
     bs = {t: fit_ar(z) for t, z in zh.items() if z}
+    off, spread, ncal = calibrate(series, zh)
+    calibrated = off is not None and spread <= MAX_CALIB_SPREAD
+    (D / "latest").mkdir(parents=True, exist_ok=True)
+    (D / "latest" / "calibration.json").write_text(json.dumps(dict(n=ncal, log_offset=off, spread=spread, calibrated=calibrated)))
     for i in info:
         ser = zh.get(i["home_type"], {}).get(i["region_id"])
         i.update(fair=None, zhvi_last_month=None, zhvi_last=None, fcst=None, fcst_sd=None, months_ahead=None, zfile=stems.get(i["home_type"]))
@@ -224,6 +254,8 @@ def main():
         fc = forecast(ser, i["month"], bs[i["home_type"]])
         if not fc: continue
         mean, sd, h = fc
+        if off is not None and h > 0:
+            mean += off; sd = math.sqrt(sd ** 2 + (spread or 0) ** 2)
         p_above = (1.0 if mean > math.log(i["strike"]) else 0.0) if sd == 0 else 1 - ncdf((math.log(i["strike"]) - mean) / sd)
         i.update(fair=round(p_above if i["direction"] == "above" else 1 - p_above, 4), zhvi_last_month=ser[-1][0],
                  zhvi_last=ser[-1][1], fcst=round(math.exp(mean)), fcst_sd=round(sd, 5), months_ahead=h)
@@ -233,15 +265,15 @@ def main():
     for i in info: i["ts"] = ts
     write_csv(D / "book" / f"{NOW:%Y-%m-%d}.csv", info, fields, append=True)
     write_csv(D / "latest" / "fair.csv", sorted(info, key=lambda r: r["ticker"]), fields)
-    paper(info, ts)
+    paper(info, ts, calibrated)
 
 
-def paper(info, ts):
+def paper(info, ts, calibrated):
     P = D / "paper"; P.mkdir(parents=True, exist_ok=True)
     st_path = P / "state.json"
     st = json.loads(st_path.read_text()) if st_path.exists() else {"pos": {}, "last_vol": {}, "last_ts": None, "settled": []}
     quotes = read_csv(P / "quotes_latest.csv")   # quotes posted last cycle (these are what real trades could hit)
-    qmap = {q["ticker"]: q for q in quotes}
+    qmap = {q["ticker"]: q for q in quotes} if calibrated else {}
     last_ts = st.get("last_ts")
     fills = []
     # 1) fills: trades since last cycle that printed through last cycle's quotes
@@ -289,6 +321,7 @@ def paper(info, ts):
     qs = []
     for i in info:
         fr = i.get("fair")
+        if not calibrated: break       # wait until settlements confirm the Zillow series (first: Dec 17, 2026)
         if fr is None or not (FAIR_MIN <= fr <= FAIR_MAX) or i.get("months_ahead") == 0: continue
         bid = math.floor((fr - MARGIN) * 100 + 1e-9) / 100
         ask = math.ceil((fr + MARGIN) * 100 - 1e-9) / 100
@@ -301,10 +334,10 @@ def paper(info, ts):
     write_csv(P / "quotes" / f"{NOW:%Y-%m-%d}.csv", qs, qf, append=True)
     st["last_ts"] = ts
     st_path.write_text(json.dumps(st, indent=1))
-    summary(info, st)
+    summary(info, st, calibrated)
 
 
-def summary(info, st):
+def summary(info, st, calibrated):
     P = D / "paper"
     fills, pnl = read_csv(P / "fills.csv"), read_csv(P / "pnl_by_market.csv")
     buys = sum(float(x["qty"]) for x in fills if x["action"] == "buy"); sells = sum(float(x["qty"]) for x in fills if x["action"] == "sell")
@@ -321,6 +354,7 @@ def summary(info, st):
              f"- Fills: {len(fills)} ({buys:.0f} bought, {sells:.0f} sold; round-trip share {2*min(buys,sells)/max(buys+sells,1):.0%})",
              f"- Settled P&L: ${rp:.2f} over {len(pnl)} markets / {len(ev)} events ({sum(1 for v in ev.values() if v>0)} events positive)",
              f"- Open positions: {len(st['pos'])}, marked to our fair price: ${mark:.2f}",
+             f"- Calibrated against Kalshi settlements: {'yes' if calibrated else 'NO - quoting paused (see data/latest/calibration.json)'}",
              "", f"Rules: quote fair ±{MARGIN*100:.0f}c when fair is {FAIR_MIN:.0%}-{FAIR_MAX:.0%}, {CLIP}/fill, cap {POS_CAP}/market, maker fee charged."]
     (P / "summary.md").write_text("\n".join(lines) + "\n")
 
