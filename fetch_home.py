@@ -267,6 +267,10 @@ def main():
     write_csv(D / "latest" / "fair.csv", sorted(info, key=lambda r: r["ticker"]), fields)
     paper(info, ts, calibrated)
     launch_extra()
+    try:
+        import book_snapshots; book_snapshots.main()     # CPI + gas order books for microstructure research
+    except Exception as e:
+        print("book snapshots failed:", e)
 
 
 def launch_extra():
