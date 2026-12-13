@@ -263,7 +263,15 @@ def main():
     fields = ["ts", "ticker", "event", "series", "geo", "region_id", "home_type", "direction", "month", "strike", "close",
               "bid", "ask", "last", "volume", "oi", "zhvi_last_month", "zhvi_last", "fcst", "fcst_sd", "months_ahead", "fair", "zfile"]
     for i in info: i["ts"] = ts
-    write_csv(D / "book" / f"{NOW:%Y-%m-%d}.csv", info, fields, append=True)
+    # book history: only rows whose prices, volume or fair value changed since the last cycle, gzipped per day
+    prev = {r["ticker"]: r for r in read_csv(D / "latest" / "fair.csv")}
+    keyf = ("bid", "ask", "last", "volume", "fair")
+    changed = [i for i in info if i["ticker"] not in prev or
+               any(str(prev[i["ticker"]].get(k, "")) != str("" if i.get(k) is None else i.get(k)) for k in keyf)]
+    if changed:
+        bf = D / "book" / f"{NOW:%Y-%m-%d}.csv.gz"; bf.parent.mkdir(parents=True, exist_ok=True); new = not bf.exists()
+        with gzip.open(bf, "at", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore"); new and w.writeheader(); w.writerows(changed)
     write_csv(D / "latest" / "fair.csv", sorted(info, key=lambda r: r["ticker"]), fields)
     paper(info, ts, calibrated)
     launch_extra()
