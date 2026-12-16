@@ -1,4 +1,4 @@
-2026-12-16T00:05:08.234984+00:00
+2026-12-16T23:11:07.398995+00:00
 State_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month: 50 regions kept
 City_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month: 25 regions kept
 Metro_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month: 1 regions kept
@@ -11,3 +11,4 @@ State_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month: 0 regions kept
 City_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month: 1 regions kept
 Metro_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month: 0 regions kept
 Neighborhood_zhvi_uc_condo_tier_0.33_0.67_sm_sa_month: 0 regions kept
+newest month: before 2026-10-31, now 2026-11-30
