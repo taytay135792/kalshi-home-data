@@ -4,7 +4,8 @@ Kalshi home-value markets (Zillow ZHVI) - data collector + forecaster + paper ma
 Read-only: public Kalshi market data and Zillow's public research CSVs. Never signs in, never trades.
 
 Every cycle (15 min):
-  1. Once a day: download Zillow ZHVI CSVs and keep only the regions Kalshi lists  -> data/zhvi/
+  1. Once a day, and every 3 hours mid-month until last month's value appears: download Zillow
+     ZHVI CSVs and keep only the regions Kalshi lists                              -> data/zhvi/
   2. List every open Kalshi home-value market that settles on ZHVI                 -> data/book/<date>.csv
   3. Forecast each market's settlement month from the ZHVI trend -> fair P(Yes)   -> data/latest/fair.csv
   4. Paper market making: quote both sides around the fair price, fill on real trades that print
@@ -122,10 +123,42 @@ TYPE_FILES = {   # Kalshi home type -> candidate Zillow file stems (first that e
 }
 
 
+ZILLOW_RETRY_HOURS = 3            # while last month's value is missing, try again this often...
+ZILLOW_RELEASE_DAYS = range(8, 26)  # ...on these days of the month (Zillow publishes mid-month)
+
+
+def zhvi_latest_month():
+    """Newest month column in the saved ZHVI files (e.g. '2026-10-31'), or None."""
+    best = None
+    for p in (D / "zhvi").glob("*.csv"):
+        with open(p, newline="") as fh:
+            ds = [c for c in next(csv.reader(fh), []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", c)]
+        if ds and (best is None or max(ds) > best): best = max(ds)
+    return best
+
+
+def zillow_due(stamp_text, have, now):
+    """True if Zillow should be downloaded now. Once a day as before; and on release days, every
+    ZILLOW_RETRY_HOURS while the newest month we hold is older than last month (Dec 16, 2026: the
+    November value was public and already priced on Kalshi while our once-a-day copy still ended in October)."""
+    last = None
+    if stamp_text:
+        try:
+            last = datetime.fromisoformat(stamp_text if "T" in stamp_text else stamp_text + "T00:00:00+00:00")
+            if last.tzinfo is None: last = last.replace(tzinfo=timezone.utc)
+        except ValueError:
+            last = None
+    if last is None or last.date() != now.date(): return True
+    expected = (now.replace(day=1).date() - timedelta(days=1)).isoformat()   # last day of the previous month
+    waiting = have is not None and have < expected and now.day in ZILLOW_RELEASE_DAYS
+    return waiting and now - last >= timedelta(hours=ZILLOW_RETRY_HOURS)
+
+
 def refresh_zillow(regions):
     """regions: set of (home_type, region_id). Writes data/zhvi/<stem>.csv with rows for those regions only."""
     stamp = D / "zhvi" / "downloaded.txt"
-    if stamp.exists() and stamp.read_text().strip() == NOW.strftime("%Y-%m-%d"): return
+    have = zhvi_latest_month()
+    if not zillow_due(stamp.read_text().strip() if stamp.exists() else "", have, NOW): return
     want = {}
     for t, rid in regions: want.setdefault(t, set()).add(rid)
     log = []
@@ -146,8 +179,9 @@ def refresh_zillow(regions):
                 dates = sorted({k for r in rows for k in r if re.fullmatch(r"\d{4}-\d{2}-\d{2}", k)})
                 write_csv(D / "zhvi" / f"{stem}.csv", rows, ["RegionID", "RegionName", "RegionType", "StateName", "geo_file"] + dates)
     (D / "zhvi").mkdir(parents=True, exist_ok=True)
+    log.append(f"newest month: before {have}, now {zhvi_latest_month()}")
     (D / "zhvi" / "download_log.txt").write_text(NOW.isoformat() + "\n" + "\n".join(log) + "\n")
-    stamp.write_text(NOW.strftime("%Y-%m-%d"))
+    stamp.write_text(NOW.isoformat(timespec="seconds"))   # full time now (was the date only), for the 3-hour retry
 
 
 def load_zhvi(home_type):
