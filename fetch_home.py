@@ -313,6 +313,10 @@ def main():
         import book_snapshots; book_snapshots.main()     # CPI + gas order books for microstructure research
     except Exception as e:
         print("book snapshots failed:", e)
+    try:
+        import rewards_snapshots; rewards_snapshots.main()   # Truth Social liquidity-reward forward test (added Dec 16, 2026)
+    except Exception as e:
+        print("rewards snapshots failed:", e)
 
 
 def launch_extra():
