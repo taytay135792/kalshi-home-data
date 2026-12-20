@@ -1,5 +1,5 @@
 # Liquidity-reward forward test (paper, read-only)
-Updated 2026-12-20 00:17 UTC
+Updated 2026-12-20 00:18 UTC
 
 Hypothetical: Target Size resting at the Reference Price on both sides of every rewarded market.
 
