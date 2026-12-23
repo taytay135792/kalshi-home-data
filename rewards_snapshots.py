@@ -71,6 +71,10 @@ def score_side(levels, target, disc):
 
 
 def main():
+    try:
+        import order_watch_launch; order_watch_launch.launch()   # per-minute order watch (added Dec 23, 2026)
+    except Exception as e:
+        print("order watch launch failed:", e)
     ts = NOW.strftime("%Y-%m-%dT%H:%M:%SZ"); day = NOW.strftime("%Y-%m-%d")
     st_path = R / "state.json"
     st = json.loads(st_path.read_text()) if st_path.exists() else {"last_ts": None, "seen": [], "prog_ids": []}
