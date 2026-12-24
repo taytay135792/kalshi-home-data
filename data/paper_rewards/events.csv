@@ -24,3 +24,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 20:34:09,13,KXNBAFRANCHISECOST-31DEC26LV-B10,placed,"NO 1000 at 1c, 1019 ahead, est $3.27/day, reward ends 2026-12-31 05:00:00; Las Vegas Pro Basketball expansion franchise price above $10 billion"
 2026-12-24 20:36:10,13,KXNBAFRANCHISECOST-31DEC26LV-B10,cancelled,C3: other side's best bid rose 88c -> 91c within an hour
 2026-12-24 20:36:35,14,KXNBAFRANCHISECOST-31DEC26LV-B9,placed,"NO 1000 at 1c, 2154 ahead, est $2.15/day, reward ends 2026-12-31 05:00:00; Las Vegas Pro Basketball expansion franchise price above $9 billion"
+2026-12-24 20:45:57,14,KXNBAFRANCHISECOST-31DEC26LV-B9,cancelled,C5: bids at 1c fell 2686 -> 1201 within an hour
+2026-12-24 20:46:22,15,KXSTEAMTOPSELLER-26DEC29-COU,placed,"YES 1000 at 1c, 1606 ahead, est $3.33/day, reward ends 2026-12-27 05:00:00; Will Counter-Strike 2 be #1 on Steam's Weekly Top Sellers - Top 100 products by revenue list for Dec 22 - Dec 29, 2026?"
