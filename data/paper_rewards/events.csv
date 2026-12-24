@@ -42,3 +42,9 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 22:36:15,21,KXZYNPOS-03JAN27B-T83,cancelled,C5: bids at 1c fell 8140 -> 1375 within an hour
 2026-12-24 22:38:47,22,KXOPENSOURCESHARE-27DEC26-T51P6,placed,"NO 1000 at 1c, 2559 ahead, est $2.17/day, reward ends 2026-12-31 05:00:00; Open-weight share of token volume above 51.6%"
 2026-12-24 22:39:25,22,KXOPENSOURCESHARE-27DEC26-T51P6,cancelled,C5: bids at 1c fell 3559 -> 1684 within an hour
+2026-12-24 22:41:47,23,KXAMZNCC-05JAN27B-T95P5,placed,"NO 1000 at 1c, 2050 ahead, est $2.23/day, reward ends 2026-12-28 05:00:00; Will the Amazon credit card spend index for the United States be above 95.5 for December 2026?"
+2026-12-24 22:43:14,23,KXAMZNCC-05JAN27B-T95P5,cancelled,C5: bids at 1c fell 115148 -> 50148 within an hour
+2026-12-24 22:43:47,24,KXDKSCC-05JAN27B-T91P5,placed,"YES 1000 at 1c, 1450 ahead, est $2.86/day, reward ends 2026-12-28 05:00:00; Will the Dick's Sporting Goods credit card spend index for the United States be above 91.5 for December 2026?"
+2026-12-24 22:44:20,24,KXDKSCC-05JAN27B-T91P5,cancelled,C1: no bids above 1c left on our side
+2026-12-24 22:50:47,25,KXPEACOCKAPP-07JAN27-T77P5,placed,"YES 1000 at 1c, 1641 ahead, est $2.52/day, reward ends 2026-12-30 05:00:00; Will Peacock’s app download growth index be above 77.5 for December 2026?"
+2026-12-24 22:53:07,25,KXPEACOCKAPP-07JAN27-T77P5,cancelled,C5: bids at 1c fell 2041 -> 1002 within an hour
