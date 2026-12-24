@@ -30,3 +30,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 21:02:43,16,KXMXMPOX-28JAN11-A100,placed,"NO 1000 at 1c, 1102 ahead, est $4.87/day, reward ends 2026-12-27 05:00:00; Above 100 mpox cases in Mexico during epidemiological year 2027"
 2026-12-24 21:21:31,4,KXDEEPSHARE-26DEC28-43.5,cancelled,est. reward under $1/day for 2 h (now $0.00)
 2026-12-24 21:21:57,17,KXBBSINGLE-27JAN09ALL-16T20,placed,"YES 1000 at 1c, 3553 ahead, est $2.42/day, reward ends 2026-12-27 05:00:00; Will ""All I Want for Christmas Is You"" rank No. 16–20 on Billboard Hot 100?"
+2026-12-24 21:30:35,16,KXMXMPOX-28JAN11-A100,cancelled,C5: bids at 1c fell 21476 -> 10515 within an hour
+2026-12-24 21:32:00,18,KXNHLSEASONPPTS-27C90-MRANTANEN96,placed,"YES 1000 at 1c, 1001 ahead, est $3.30/day, reward ends 2026-12-29 05:00:00; Mikko Rantanen: 90+ points in 2026-27 NHL regular season?"
