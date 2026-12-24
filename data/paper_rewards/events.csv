@@ -48,3 +48,9 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 22:44:20,24,KXDKSCC-05JAN27B-T91P5,cancelled,C1: no bids above 1c left on our side
 2026-12-24 22:50:47,25,KXPEACOCKAPP-07JAN27-T77P5,placed,"YES 1000 at 1c, 1641 ahead, est $2.52/day, reward ends 2026-12-30 05:00:00; Will Peacock’s app download growth index be above 77.5 for December 2026?"
 2026-12-24 22:53:07,25,KXPEACOCKAPP-07JAN27-T77P5,cancelled,C5: bids at 1c fell 2041 -> 1002 within an hour
+2026-12-24 22:58:48,26,KXROBOTAXIAREA-27DEC-NV,placed,"NO 1000 at 1c, 2292 ahead, est $2.75/day, reward ends 2026-12-27 05:00:00; Will Tesla robotaxi be offered to the general public in Nevada before Jan 1, 2028?"
+2026-12-24 23:00:41,26,KXROBOTAXIAREA-27DEC-NV,cancelled,C5: bids at 1c fell 5667 -> 2292 within an hour
+2026-12-24 23:01:50,27,KXLLYREV-26Q4-21600M,placed,"NO 1000 at 1c, 1101 ahead, est $4.76/day, reward ends 2026-12-27 05:00:00; Will Lilly’s total revenue be above $21.6 billion in Q4 2026?"
+2026-12-24 23:01:50,28,KXRTXREV-26Q4-24000M,placed,"NO 1000 at 1c, 2901 ahead, est $2.56/day, reward ends 2026-12-27 05:00:00; Will RTX’s total revenue be above $24 billion in Q4 2026?"
+2026-12-24 23:03:06,27,KXLLYREV-26Q4-21600M,cancelled,C5: bids at 1c fell 2281 -> 1101 within an hour
+2026-12-24 23:05:32,29,KXAMATREV-27Q1-10625M,placed,"NO 1000 at 1c, 3901 ahead, est $2.04/day, reward ends 2026-12-27 05:00:00; Will Applied Materials’ total revenue be above $10.625 billion in Q1 2027?"
