@@ -1,18 +1,14 @@
 {
- "updated_utc": "2026-12-24 23:24:06",
+ "updated_utc": "2026-12-24 23:39:07",
  "dry": false,
  "resting": [
-  17,
-  28,
-  30
+  17
  ],
- "checks_per_second_since_start": 0.983,
+ "checks_per_second_since_start": 0.99,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-24 23:22:24",
+ "last_screen_utc": "2026-12-24 23:37:25",
  "screen": {
-  "programs": 7808,
-  "pass_M1_M6": 5395,
-  "pass_book": 16,
-  "pass_all": 1
+  "programs": 7820,
+  "skipped": "30 placements today (safety cap)"
  }
 }
