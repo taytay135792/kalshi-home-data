@@ -20,3 +20,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 20:17:18,11,KXSTEAMTOPSELLER-26DEC29-STE,placed,"YES 1000 at 1c, 2033 ahead, est $2.86/day, reward ends 2026-12-27 05:00:00; Will Steam Deck be #1 on Steam's Weekly Top Sellers - Top 100 products by revenue list for Dec 22 - Dec 29, 2026?"
 2026-12-24 20:21:08,11,KXSTEAMTOPSELLER-26DEC29-STE,cancelled,C5: bids at 1c fell 3604 -> 958 within an hour
 2026-12-24 20:21:32,12,KXOSSPEND-24DEC26-T29P7,placed,"YES 1000 at 1c, 3552 ahead, est $2.35/day, reward ends 2026-12-27 05:00:00; Open-weight share of spend above 29.7%"
+2026-12-24 20:31:43,12,KXOSSPEND-24DEC26-T29P7,cancelled,C3: other side's best bid rose 61c -> 84c within an hour
+2026-12-24 20:34:09,13,KXNBAFRANCHISECOST-31DEC26LV-B10,placed,"NO 1000 at 1c, 1019 ahead, est $3.27/day, reward ends 2026-12-31 05:00:00; Las Vegas Pro Basketball expansion franchise price above $10 billion"
+2026-12-24 20:36:10,13,KXNBAFRANCHISECOST-31DEC26LV-B10,cancelled,C3: other side's best bid rose 88c -> 91c within an hour
+2026-12-24 20:36:35,14,KXNBAFRANCHISECOST-31DEC26LV-B9,placed,"NO 1000 at 1c, 2154 ahead, est $2.15/day, reward ends 2026-12-31 05:00:00; Las Vegas Pro Basketball expansion franchise price above $9 billion"
