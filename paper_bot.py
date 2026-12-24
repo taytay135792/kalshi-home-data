@@ -28,6 +28,7 @@ RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
 MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
 MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
+SOFT_CONFIRM_SECONDS = 180                               # soft signs must last 3 min before a cancel (Taylor, Dec 24)
 LOW_RATE_SECONDS = 900                                   # cancel after 15 min under $1/day (Taylor, Dec 24)
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
@@ -36,17 +37,18 @@ BID_FIELDS = ["id", "placed_utc", "ticker", "title", "side", "size", "ahead_at_p
               "max_gap_s", "series", "event", "close_utc", "reward_end_utc"]
 
 # ---------- rate-limited public API ----------
-_lock, _last = threading.Lock(), [0.0]
-RPS = 4.0
+# two lanes, so the market search never makes the every-second bid checks wait
+LANES = {"screener": [threading.Lock(), [0.0], 2.5], "main": [threading.Lock(), [0.0], 4.0]}
 
 
 def get(path, **p):
     url = API + path + ("?" + urllib.parse.urlencode(p, doseq=True) if p else "")
+    lock, last, rps = LANES["screener" if threading.current_thread().name == "screener" else "main"]
     for i in range(12):
-        with _lock:
-            wait = _last[0] + 1 / RPS - time.time()
+        with lock:
+            wait = last[0] + 1 / rps - time.time()
             if wait > 0: time.sleep(wait)
-            _last[0] = time.time()
+            last[0] = time.time()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "paper-rewards-bot (read-only)"}), timeout=30) as r:
                 return json.load(r)
@@ -261,6 +263,18 @@ class Bot:
         b["status"], b["reason"], b["ended_ts"] = status, reason, now
         self.event(b, status, reason)
 
+    def soft(self, b, key, reason, now, prev):
+        """A soft sign: cancel only if it has been seen at every check for SOFT_CONFIRM_SECONDS."""
+        st = b.setdefault("soft", {})
+        first, last = st.get(key, [now, now])
+        if last < prev - 0.5: first = now                   # not seen at the previous check: start again
+        st[key] = [first, now]
+        if first == now and key not in b.setdefault("soft_logged", []):
+            b["soft_logged"].append(key); self.event(b, "warning", f"{reason} (cancel if it lasts {SOFT_CONFIRM_SECONDS // 60} min)")
+        if now - first >= SOFT_CONFIRM_SECONDS:
+            self.end(b, "cancelled", f"{reason} (lasted {SOFT_CONFIRM_SECONDS // 60} min)", now); return True
+        return False
+
     def check_all(self, now):
         live = [b for b in self.bids if b["status"] == "resting"]
         if not live: return
@@ -270,7 +284,7 @@ class Bot:
         for b in live:
             ob = books.get(b["ticker"])
             if ob is None: continue
-            gap = now - b["last_check"]; b["last_check"] = now; b["checks"] += 1
+            prev = b["last_check"]; gap = now - prev; b["last_check"] = now; b["checks"] += 1
             b["max_gap_s"] = round(max(b["max_gap_s"], gap), 1)
             if gap > 3: self.slow += 1
             side, other = b["side"], ("no" if b["side"] == "yes" else "yes")
@@ -283,6 +297,7 @@ class Bot:
             b["ahead"] = min(b["ahead"], at1)                      # cancels ahead of us move us up
             b["opp_hist"] = [h for h in b["opp_hist"] if now - h[0] < 3600][-4000:] + [[now, ob_best]]
             b["at1_hist"] = [h for h in b["at1_hist"] if now - h[0] < 3600][-4000:] + [[now, at1]]
+            b["ahead_hist"] = [h for h in b.get("ahead_hist", []) if now - h[0] < 3600][-4000:] + [[now, b["ahead"]]]
             # trades every 5 seconds
             if now >= b["next_trades"]:
                 b["next_trades"] = now + 5
@@ -309,20 +324,20 @@ class Bot:
             # rules on the book
             mine_above = {c: v for c, v in mine.items() if c > PRICE}
             if b.get("best_above") and not mine_above:
-                self.end(b, "cancelled", "C1: no bids above 1c left on our side", now); continue
+                if self.soft(b, "C1", "C1: no bids above 1c left on our side", now, prev): continue
             if mine_above: b["best_above"] = max(mine_above)
             if ob_best >= 98:
                 self.end(b, "cancelled", f"C2/buyer: other side bids {ob_best}c", now); continue
             if opp.get(97, 0) >= 1000:
-                self.end(b, "cancelled", f"C3: {opp[97]:.0f} bid at 97c on the other side", now); continue
+                if self.soft(b, "C3a", f"C3: {opp[97]:.0f} bid at 97c on the other side", now, prev): continue
             lo = min(h[1] for h in b["opp_hist"])
             if ob_best - lo >= 2 and now - b["placed_ts"] > 60:
-                self.end(b, "cancelled", f"C3: other side's best bid rose {lo}c -> {ob_best}c within an hour", now); continue
+                if self.soft(b, "C3b", f"C3: other side's best bid rose {lo}c -> {ob_best}c within an hour", now, prev): continue
             if b["ahead"] < 200:
-                self.end(b, "cancelled", f"C4: only {b['ahead']:.0f} ahead of us at 1c", now); continue
-            hi = max(h[1] for h in b["at1_hist"])
-            if hi > 0 and at1 <= 0.5 * hi:
-                self.end(b, "cancelled", f"C5: bids at 1c fell {hi:.0f} -> {at1:.0f} within an hour", now); continue
+                if self.soft(b, "C4", f"C4: only {b['ahead']:.0f} ahead of us at 1c", now, prev): continue
+            hi = max(h[1] for h in b["ahead_hist"])               # C5 counts only the bids ahead of us
+            if hi > 0 and b["ahead"] <= 0.5 * hi:
+                if self.soft(b, "C5", f"C5: bids ahead of us at 1c fell {hi:.0f} -> {b['ahead']:.0f} within an hour", now, prev): continue
             if now >= b["close_ts"] - 24 * 3600:
                 self.end(b, "cancelled", "C8: within 24 h of close", now); continue
             if b["est_earned"] >= TARGET_EARN:
@@ -365,7 +380,7 @@ def main():
         free = bot.can_place(t0)[0]
         if (scr is None or not scr.is_alive()) and (t0 - bot.last_screen >= 900 or (free and t0 - bot.last_screen >= 60)):
             bot.last_screen = t0
-            scr = threading.Thread(target=lambda: (bot.screen(), bot.save()), daemon=True); scr.start()
+            scr = threading.Thread(target=lambda: (bot.screen(), bot.save()), daemon=True, name="screener"); scr.start()
         try:
             bot.check_all(t0); bot.loop_n += 1
         except Exception as e:
