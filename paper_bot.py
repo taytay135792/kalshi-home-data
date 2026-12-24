@@ -28,6 +28,7 @@ RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
 MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
 MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
+LOW_RATE_SECONDS = 900                                   # cancel after 15 min under $1/day (Taylor, Dec 24)
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
 BID_FIELDS = ["id", "placed_utc", "ticker", "title", "side", "size", "ahead_at_place", "est_day_at_place", "status",
@@ -336,8 +337,8 @@ class Bot:
                     self.end(b, "cancelled", "reward period ended", now); continue
             if b["rate"] < 1.0:
                 b["low_since"] = b["low_since"] or now
-                if now - b["low_since"] >= 7200:
-                    self.end(b, "cancelled", f"est. reward under $1/day for 2 h (now ${b['rate']:.2f})", now); continue
+                if now - b["low_since"] >= LOW_RATE_SECONDS:
+                    self.end(b, "cancelled", f"est. reward under $1/day for 15 min (now ${b['rate']:.2f})", now); continue
             else:
                 b["low_since"] = 0
 
