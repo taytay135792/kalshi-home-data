@@ -34,3 +34,11 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 21:32:00,18,KXNHLSEASONPPTS-27C90-MRANTANEN96,placed,"YES 1000 at 1c, 1001 ahead, est $3.30/day, reward ends 2026-12-29 05:00:00; Mikko Rantanen: 90+ points in 2026-27 NHL regular season?"
 2026-12-24 21:57:36,9,KXCFNAI-27JAN25-T0.30,cancelled,C6: 2752 traded in 10 min vs 0 in the 6 h before
 2026-12-24 21:58:01,19,KXANTHSHARE-26DEC28-6.5,placed,"YES 1000 at 1c, 1001 ahead, est $7.19/day, reward ends 2026-12-29 05:00:00; Anthropic market share this week (OpenRouter)"
+2026-12-24 22:28:44,19,KXANTHSHARE-26DEC28-6.5,cancelled,C3: other side's best bid rose 51c -> 53c within an hour
+2026-12-24 22:29:09,20,KXANTHSHARE-26DEC28-6.4,placed,"YES 1000 at 1c, 1551 ahead, est $5.72/day, reward ends 2026-12-29 05:00:00; Anthropic market share this week (OpenRouter)"
+2026-12-24 22:29:12,20,KXANTHSHARE-26DEC28-6.4,cancelled,C1: no bids above 1c left on our side
+2026-12-24 22:30:09,21,KXZYNPOS-03JAN27B-T83,placed,"YES 1000 at 1c, 1125 ahead, est $3.35/day, reward ends 2026-12-26 05:00:00; Will Zyn’s POS spend index be above 83 for December 2026?"
+2026-12-24 22:33:23,18,KXNHLSEASONPPTS-27C90-MRANTANEN96,cancelled,C3: other side's best bid rose 90c -> 92c within an hour
+2026-12-24 22:36:15,21,KXZYNPOS-03JAN27B-T83,cancelled,C5: bids at 1c fell 8140 -> 1375 within an hour
+2026-12-24 22:38:47,22,KXOPENSOURCESHARE-27DEC26-T51P6,placed,"NO 1000 at 1c, 2559 ahead, est $2.17/day, reward ends 2026-12-31 05:00:00; Open-weight share of token volume above 51.6%"
+2026-12-24 22:39:25,22,KXOPENSOURCESHARE-27DEC26-T51P6,cancelled,C5: bids at 1c fell 3559 -> 1684 within an hour
