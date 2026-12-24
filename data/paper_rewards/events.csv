@@ -8,3 +8,11 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 19:21:31,4,KXDEEPSHARE-26DEC28-43.5,placed,"YES 500 at 1c, 1488 ahead, est $3.47/day, reward ends 2026-12-29 05:00:00; DeepSeek market share this week (OpenRouter)"
 2026-12-24 19:21:31,5,KXOPENSOURCESHARE-24DEC26-T65P0,placed,"YES 500 at 1c, 1202 ahead, est $3.17/day, reward ends 2026-12-27 05:00:00; Open-weight share of token volume above 65.0%"
 2026-12-24 19:21:45,5,KXOPENSOURCESHARE-24DEC26-T65P0,cancelled,C5: bids at 1c fell 1202 -> 202 within an hour
+2026-12-24 19:36:47,6,KXOPENSOURCESHARE-24DEC26-T65P0,placed,"YES 1000 at 1c, 1002 ahead, est $5.40/day, reward ends 2026-12-27 05:00:00; Open-weight share of token volume above 65.0%"
+2026-12-24 19:36:47,7,KXOSSPEND-24DEC26-T25P1,placed,"NO 1000 at 1c, 1004 ahead, est $5.39/day, reward ends 2026-12-27 05:00:00; Open-weight share of spend above 25.1%"
+2026-12-24 19:37:33,6,KXOPENSOURCESHARE-24DEC26-T65P0,cancelled,C5: bids at 1c fell 1202 -> 202 within an hour
+2026-12-24 19:37:47,7,KXOSSPEND-24DEC26-T25P1,cancelled,C4: only 4 ahead of us at 1c
+2026-12-24 19:37:59,8,KXOSSPEND-24DEC26-T25P1,placed,"NO 1000 at 1c, 400 ahead, est $7.72/day, reward ends 2026-12-27 05:00:00; Open-weight share of spend above 25.1%"
+2026-12-24 19:37:59,9,KXCFNAI-27JAN25-T0.30,placed,"YES 1000 at 1c, 2657 ahead, est $3.53/day, reward ends 2026-12-27 05:00:00; Will Chicago Fed National Activity Index for December 2026 be above 0.30?"
+2026-12-24 19:38:02,8,KXOSSPEND-24DEC26-T25P1,cancelled,C4: only 4 ahead of us at 1c
+2026-12-24 19:39:00,10,KXPRESSTATEPERSON-GA-28-AELS,placed,"YES 1000 at 1c, 1527 ahead, est $3.38/day, reward ends 2026-12-27 05:00:00; Will Abdul El-Sayed win Georgia in the 2028 presidential election?"
