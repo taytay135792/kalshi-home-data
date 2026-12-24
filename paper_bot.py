@@ -26,6 +26,7 @@ DRY = os.environ.get("PAPER_DRY") == "1"
 RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
 MAX_OPEN, MAX_PER_DAY, PRICE = 3, 3, 1                   # cents
+QUICK_CANCEL_S, MAX_TRIES_PER_DAY = 600, 10              # quick cancels don't use up the 3 a day; at most 10 tries a day
 MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
@@ -140,7 +141,10 @@ class Bot:
     # ---------- limits ----------
     def can_place(self, now):
         open_ = [b for b in self.bids if b["status"] == "resting"]
-        today = [b for b in self.bids if pt_day(b["placed_ts"]) == pt_day(now)]
+        day = [b for b in self.bids if pt_day(b["placed_ts"]) == pt_day(now)]
+        quick = lambda b: b["status"] == "cancelled" and not b.get("filled") and b.get("ended_ts", 0) - b["placed_ts"] < QUICK_CANCEL_S
+        today = [b for b in day if not quick(b)]           # Taylor, Dec 24: bids cancelled within 10 min don't count
+        if len(day) >= MAX_TRIES_PER_DAY: return False, f"{MAX_TRIES_PER_DAY} placements today (safety cap)"
         week = [b for b in self.bids if now - b["placed_ts"] < 7 * 86400 and b.get("filled", 0) > 0]
         if len(open_) >= MAX_OPEN: return False, "3 bids resting"
         if len(today) >= MAX_PER_DAY: return False, "3 bids placed today"
