@@ -1,0 +1,377 @@
+"""
+Paper rewards bot (Dec 24, 2026). Pretend 1-cent reward bids on Kalshi, run by the rules in Taylor's
+"Kalshi rewards trading rules" doc. Read-only public data: it never signs in and never places, changes or cancels
+real orders. Runs in the background of the 15-minute home-data collector job (started by order_watch_launch.py).
+
+- Up to 3 new pretend bids per Pacific-time day, at most 3 resting at once, $10 each (1,000 x 1 cent; 500 when the
+  side already holds the target size from others), so at most $30 plus fees.
+- Each resting bid is checked about once a second (one batched order-book request for all of them); trades every
+  5 seconds; the screener runs in its own thread every 15 minutes while a slot is free.
+- A bid is cancelled when a rule says so (C1-C8 and the cancel table in the doc), when its estimated reward reaches
+  $2, when the reward period ends with nothing after it, or when the market closes.
+- Fills: we wait in line behind everyone at 1 cent when we "placed"; trades at 1 cent on our side use up the line
+  ahead of us first, then fill us. Cancels ahead of us move us up.
+- Writes /tmp/paper_rewards/ (copied into data/paper_rewards/ by order_watch_launch.copy_paper() each collector
+  cycle, so the collector commits them): bids.csv (one row per bid), events.csv (every placement, cancel, fill, rule),
+  status.json (loop health), state.json (to resume after the job restarts).
+"""
+import collections, csv, datetime as dt, json, math, os, pathlib, threading, time, urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+API = "https://api.elections.kalshi.com/trade-api/v2/"
+PT = ZoneInfo("America/Los_Angeles")
+OUT = pathlib.Path(os.environ.get("PAPER_DIR", "/tmp/paper_rewards"))      # live files (outside git)
+REPO = pathlib.Path(os.environ.get("PAPER_REPO_DIR", "data/paper_rewards"))  # copies committed by the collector
+DRY = os.environ.get("PAPER_DRY") == "1"
+RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
+
+MAX_OPEN, MAX_PER_DAY, PRICE = 3, 3, 1                   # cents
+MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
+SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
+FEE_RATE = 0.0175
+BID_FIELDS = ["id", "placed_utc", "ticker", "title", "side", "size", "ahead_at_place", "est_day_at_place", "status",
+              "ended_utc", "reason", "est_earned", "filled", "cost", "fees", "result", "payout", "net", "checks",
+              "max_gap_s", "series", "event", "close_utc", "reward_end_utc"]
+
+# ---------- rate-limited public API ----------
+_lock, _last = threading.Lock(), [0.0]
+RPS = 4.0
+
+
+def get(path, **p):
+    url = API + path + ("?" + urllib.parse.urlencode(p, doseq=True) if p else "")
+    for i in range(12):
+        with _lock:
+            wait = _last[0] + 1 / RPS - time.time()
+            if wait > 0: time.sleep(wait)
+            _last[0] = time.time()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "paper-rewards-bot (read-only)"}), timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return {}
+            time.sleep(min(30, 1.5 * (i + 1)))
+        except Exception:
+            time.sleep(min(30, 1.5 * (i + 1)))
+    return None
+
+
+def ts(s): return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+def iso(t): return dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S") if t else ""
+def pt_day(t): return dt.datetime.fromtimestamp(t, PT).strftime("%Y-%m-%d")
+
+
+def side_book(levels):
+    b = {}
+    for p, q in levels or []:
+        c = round(float(p) * 100)
+        if float(q) > 0: b[c] = b.get(c, 0.0) + float(q)
+    return b
+
+
+def our_share(mine, add, target, disc):
+    """Our fraction of one side's score if we add `add` contracts at 1 cent (Kalshi's published scoring)."""
+    b = dict(mine); b[PRICE] = b.get(PRICE, 0.0) + add
+    tot, ref, q = 0.0, None, []
+    for p in sorted(b, reverse=True):
+        tot += b[p]; q.append(p)
+        if ref is None and tot >= target / 5: ref = p
+        if tot >= target: break
+    if tot < target or PRICE not in q: return 0.0
+    w = lambda p: disc ** max(0, ref - p)
+    return w(PRICE) * add / sum(w(p) * b[p] for p in q)
+
+
+def side_price(trade, side):
+    y = round(float(trade["yes_price_dollars"]) * 100)
+    return y if side == "yes" else 100 - y
+
+
+def fee(n): return math.ceil(FEE_RATE * n * 0.01 * 0.99 * 100 - 1e-9) / 100 if n else 0.0
+
+
+# ---------- state ----------
+class Bot:
+    def __init__(self):
+        OUT.mkdir(parents=True, exist_ok=True)
+        for f in ("state.json", "events.csv"):                    # resume after the job restarts
+            if not (OUT / f).exists() and (REPO / f).exists(): (OUT / f).write_bytes((REPO / f).read_bytes())
+        st = json.loads((OUT / "state.json").read_text()) if (OUT / "state.json").exists() else {}
+        self.bids = st.get("bids", [])
+        self.next_id = st.get("next_id", 1)
+        self.progs = {}          # ticker -> program, refreshed by the screener
+        self.cands = []          # last screen result (for status)
+        self.screen_info = st.get("screen_info", {})
+        self.lock = threading.Lock()
+        self.loop_n, self.loop_t0, self.slow = 0, time.time(), 0
+        self.last_screen = 0.0
+
+    def event(self, b, kind, msg):
+        line = [iso(time.time()), b["id"] if b else "", b["ticker"] if b else "", kind, msg]
+        print(" | ".join(map(str, line)), flush=True)
+        new = not (OUT / "events.csv").exists()
+        with open(OUT / "events.csv", "a", newline="") as f:
+            w = csv.writer(f)
+            if new: w.writerow(["time_utc", "bid", "ticker", "kind", "detail"])
+            w.writerow(line)
+
+    def save(self):
+        with self.lock:
+            st = {"bids": self.bids, "next_id": self.next_id, "screen_info": self.screen_info}
+            tmp = OUT / "state.json.tmp"; tmp.write_text(json.dumps(st)); tmp.replace(OUT / "state.json")
+            rows = []
+            for b in self.bids:
+                r = {k: b.get(k, "") for k in BID_FIELDS}
+                for k in ("placed_utc", "ended_utc", "close_utc", "reward_end_utc"):
+                    r[k] = iso(b.get(k.replace("_utc", "_ts"), 0))
+                for k in ("est_earned", "cost", "fees", "payout", "net", "est_day_at_place"):
+                    r[k] = round(float(b.get(k, 0) or 0), 4)
+                rows.append(r)
+            tmp = OUT / "bids.csv.tmp"
+            with open(tmp, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=BID_FIELDS); w.writeheader(); w.writerows(rows)
+            tmp.replace(OUT / "bids.csv")
+            el = max(1.0, time.time() - self.loop_t0)
+            status = {"updated_utc": iso(time.time()), "dry": DRY, "resting": [b["id"] for b in self.bids if b["status"] == "resting"],
+                      "checks_per_second_since_start": round(self.loop_n / el, 3), "slow_checks_over_3s": self.slow,
+                      "last_screen_utc": iso(self.last_screen), "screen": self.screen_info}
+            tmp = OUT / "status.json.tmp"; tmp.write_text(json.dumps(status, indent=1)); tmp.replace(OUT / "status.json")
+
+    # ---------- limits ----------
+    def can_place(self, now):
+        open_ = [b for b in self.bids if b["status"] == "resting"]
+        today = [b for b in self.bids if pt_day(b["placed_ts"]) == pt_day(now)]
+        week = [b for b in self.bids if now - b["placed_ts"] < 7 * 86400 and b.get("filled", 0) > 0]
+        if len(open_) >= MAX_OPEN: return False, "3 bids resting"
+        if len(today) >= MAX_PER_DAY: return False, "3 bids placed today"
+        if len(week) >= 3: return False, "paused: 3 fills in 7 days"
+        return True, ""
+
+    def family_paused(self, series, now):
+        return sum(1 for b in self.bids if b["series"] == series and b.get("filled", 0) > 0 and now - b["placed_ts"] < 7 * 86400) >= 2
+
+    # ---------- screener (own thread) ----------
+    def screen(self):
+        now = time.time()
+        P, cur = [], ""
+        while True:
+            r = get("incentive_programs", status="active", limit=1000, **({"cursor": cur} if cur else {}))
+            if r is None: return
+            p = r.get("incentive_programs", []); cur = r.get("next_cursor") or ""
+            P += [x for x in p if x.get("incentive_type") == "liquidity" and ts(x["start_date"]) <= now < ts(x["end_date"])]
+            if not cur or not p: break
+        progs = {}
+        for x in P:
+            days = max((ts(x["end_date"]) - ts(x["start_date"])) / 86400, 1 / 24)
+            x["per_day"] = x["period_reward"] / 1e4 / days
+            progs[x["market_ticker"]] = x
+        with self.lock: self.progs = progs
+        ok, why = self.can_place(now)
+        info = {"programs": len(progs)}
+        if not ok:
+            info["skipped"] = why; self.screen_info = info; return
+        pool = [x for x in progs.values() if x["per_day"] >= MIN_POOL_DAY and (ts(x["end_date"]) - now) / 3600 >= MIN_HOURS_LEFT
+                and x["series_ticker"] not in SKIP_SERIES and not self.family_paused(x["series_ticker"], now)]
+        info["pass_M1_M6"] = len(pool)
+        tk = sorted(x["market_ticker"] for x in pool)
+        books = {}
+        for i in range(0, len(tk), 100):
+            r = get("markets/orderbooks", tickers=tk[i:i + 100]) or {}
+            for o in r.get("orderbooks", []): books[o["ticker"]] = o.get("orderbook_fp") or {}
+        cands = []
+        for x in pool:
+            t = x["market_ticker"]; ob = books.get(t)
+            if ob is None: continue
+            tg, disc = float(x["target_size_fp"]), x["discount_factor_bps"] / 1e4
+            for side, other in (("yes", "no"), ("no", "yes")):
+                mine, opp = side_book(ob.get(side + "_dollars")), side_book(ob.get(other + "_dollars"))
+                ob_best = max(opp) if opp else 0
+                if ob_best >= 98: continue                         # M4 / no-cross
+                if sum(opp.values()) < tg: continue                # M8 other side
+                above = sum(v for c, v in mine.items() if c > PRICE)
+                if above >= tg / 5: continue                       # 1 cent would not be the reference price
+                others = sum(mine.values())
+                size = 500 if others >= tg else 1000
+                sh = our_share(mine, size, tg, disc)
+                est = x["per_day"] / 2 * sh
+                if est < MIN_EST: continue                         # M2
+                if opp.get(97, 0) >= 1000: continue                # C3 would cancel at once
+                ahead = mine.get(PRICE, 0.0)
+                if ahead < 200: continue                           # rule C4 would cancel at once
+                cands.append(dict(t=t, side=side, size=size, est=est, ahead=ahead, prog=x))
+        info["pass_book"] = len(cands)
+        # M3, M5, M7 need the market and its recent trades
+        mk = {}
+        tks = sorted({c["t"] for c in cands})
+        for i in range(0, len(tks), 100):
+            for m in (get("markets", tickers=",".join(tks[i:i + 100]), limit=1000) or {}).get("markets", []): mk[m["ticker"]] = m
+        open_events = {b["event"] for b in self.bids if b["status"] == "resting" or b.get("filled", 0) > 0}
+        final = []
+        for c in sorted(cands, key=lambda c: -c["est"])[:60]:
+            m = mk.get(c["t"])
+            if not m or m.get("status") != "active": continue
+            if m["event_ticker"] in open_events: continue          # one bid per event
+            close = ts(m["close_time"])
+            if close - now < 48 * 3600 or ts(c["prog"]["end_date"]) > close - 24 * 3600: continue   # M7 / C8 proxy
+            last = round(float(m.get("last_price_dollars") or 0) * 100)
+            last_side = last if c["side"] == "yes" else 100 - last
+            if last_side < 3: continue                             # M3
+            r = get("markets/trades", ticker=c["t"], min_ts=int(now - 72 * 3600), limit=1000) or {}
+            tr = r.get("trades", [])
+            other = "no" if c["side"] == "yes" else "yes"
+            if any(t["taker_side"] == other and side_price(t, c["side"]) <= PRICE for t in tr): continue   # M5
+            c.update(m=m, close=close, title=m.get("title", ""), sales_week=0)
+            final.append(c)
+        info["pass_all"] = len(final)
+        final.sort(key=lambda c: (0 if c["ahead"] >= 300 else 1, -c["est"], -c["close"]))
+        self.cands = final; self.screen_info = info
+        now = time.time()
+        for c in final:
+            ok, why = self.can_place(now)
+            if not ok: break
+            if c["m"]["event_ticker"] in {b["event"] for b in self.bids if b["status"] == "resting"}: continue
+            self.place(c, now)
+
+    def place(self, c, now):
+        x = c["prog"]
+        b = dict(id=self.next_id, placed_ts=now, ticker=c["t"], title=c["title"], side=c["side"], size=c["size"],
+                 ahead_at_place=round(c["ahead"], 2), ahead=c["ahead"], est_day_at_place=round(c["est"], 2), status="resting",
+                 ended_ts=0, reason="", est_earned=0.0, filled=0.0, cost=0.0, fees=0.0, result="", payout=0.0, net=0.0,
+                 checks=0, max_gap_s=0.0, series=x["series_ticker"], event=c["m"]["event_ticker"], close_ts=c["close"],
+                 reward_end_ts=ts(x["end_date"]), per_day=x["per_day"], target=float(x["target_size_fp"]),
+                 disc=x["discount_factor_bps"] / 1e4, last_check=now, rate=c["est"], low_since=0, last_trade_ts=int(now) - 5,
+                 seen=[], opp_hist=[], at1_hist=[], vol_hist=[], next_trades=0)
+        # trades of the last 6 hours, for rule C6 (sudden trading)
+        r = get("markets/trades", ticker=c["t"], min_ts=int(now - 6 * 3600), limit=1000) or {}
+        b["vol_hist"] = [[ts(t["created_time"]), float(t["count_fp"])] for t in r.get("trades", [])]
+        with self.lock:
+            self.bids.append(b); self.next_id += 1
+        self.event(b, "placed", f"{b['side'].upper()} {b['size']:.0f} at 1c, {b['ahead']:.0f} ahead, est ${c['est']:.2f}/day, "
+                   f"reward ends {iso(b['reward_end_ts'])}; {c['title']}")
+        self.save()
+
+    # ---------- per-second check ----------
+    def end(self, b, status, reason, now):
+        b["status"], b["reason"], b["ended_ts"] = status, reason, now
+        self.event(b, status, reason)
+
+    def check_all(self, now):
+        live = [b for b in self.bids if b["status"] == "resting"]
+        if not live: return
+        r = get("markets/orderbooks", tickers=[b["ticker"] for b in live])
+        if r is None: return
+        books = {o["ticker"]: o.get("orderbook_fp") or {} for o in r.get("orderbooks", [])}
+        for b in live:
+            ob = books.get(b["ticker"])
+            if ob is None: continue
+            gap = now - b["last_check"]; b["last_check"] = now; b["checks"] += 1
+            b["max_gap_s"] = round(max(b["max_gap_s"], gap), 1)
+            if gap > 3: self.slow += 1
+            side, other = b["side"], ("no" if b["side"] == "yes" else "yes")
+            mine, opp = side_book(ob.get(side + "_dollars")), side_book(ob.get(other + "_dollars"))
+            at1 = mine.get(PRICE, 0.0); ob_best = max(opp) if opp else 0
+            # reward accrues at the rate seen at the previous check (not across gaps over 60 s)
+            if gap <= 60: b["est_earned"] += b["rate"] * gap / 86400
+            ok_sides = sum(opp.values()) >= b["target"]
+            b["rate"] = b["per_day"] / 2 * our_share(mine, b["size"] - b["filled"], b["target"], b["disc"]) if ok_sides and now < b["reward_end_ts"] else 0.0
+            b["ahead"] = min(b["ahead"], at1)                      # cancels ahead of us move us up
+            b["opp_hist"] = [h for h in b["opp_hist"] if now - h[0] < 3600][-4000:] + [[now, ob_best]]
+            b["at1_hist"] = [h for h in b["at1_hist"] if now - h[0] < 3600][-4000:] + [[now, at1]]
+            # trades every 5 seconds
+            if now >= b["next_trades"]:
+                b["next_trades"] = now + 5
+                tr = (get("markets/trades", ticker=b["ticker"], min_ts=b["last_trade_ts"], limit=1000) or {}).get("trades", [])
+                seen = set(b["seen"]); new = [t for t in tr if t["trade_id"] not in seen]
+                b["seen"] = (b["seen"] + [t["trade_id"] for t in new])[-3000:]
+                if tr: b["last_trade_ts"] = int(max(ts(t["created_time"]) for t in tr)) - 1
+                b["vol_hist"] = [h for h in b["vol_hist"] if now - h[0] < 6 * 3600 + 600] + [[ts(t["created_time"]), float(t["count_fp"])] for t in new]
+                hit = sum(float(t["count_fp"]) for t in new if t["taker_side"] == other and side_price(t, side) <= PRICE)
+                if hit:
+                    use = min(b["ahead"], hit); b["ahead"] -= use; f = min(b["size"] - b["filled"], hit - use)
+                    if f > 0:
+                        b["filled"] += f; b["cost"] = b["filled"] * PRICE / 100; b["fees"] = fee(b["filled"])
+                        self.event(b, "fill", f"{f:.0f} of our {b['size']:.0f} filled at 1c (total {b['filled']:.0f})")
+                    self.end(b, "filled" if b["filled"] >= b["size"] else "cancelled",
+                             f"sold at our price: {hit:.0f} traded at 1c on our side" + (f"; {b['filled']:.0f} filled" if b["filled"] else ""), now)
+                    continue
+                if any(side_price(t, side) == PRICE + 1 for t in new):
+                    self.end(b, "cancelled", "C1: traded at 2c on our side", now); continue
+                v10 = sum(q for t0, q in b["vol_hist"] if now - t0 <= 600)
+                v6h = sum(q for t0, q in b["vol_hist"] if 600 < now - t0 <= 6 * 3600 + 600)
+                if v10 >= 100 and v10 > v6h and now - b["placed_ts"] > 600:
+                    self.end(b, "cancelled", f"C6: {v10:.0f} traded in 10 min vs {v6h:.0f} in the 6 h before", now); continue
+            # rules on the book
+            mine_above = {c: v for c, v in mine.items() if c > PRICE}
+            if b.get("best_above") and not mine_above:
+                self.end(b, "cancelled", "C1: no bids above 1c left on our side", now); continue
+            if mine_above: b["best_above"] = max(mine_above)
+            if ob_best >= 98:
+                self.end(b, "cancelled", f"C2/buyer: other side bids {ob_best}c", now); continue
+            if opp.get(97, 0) >= 1000:
+                self.end(b, "cancelled", f"C3: {opp[97]:.0f} bid at 97c on the other side", now); continue
+            lo = min(h[1] for h in b["opp_hist"])
+            if ob_best - lo >= 2 and now - b["placed_ts"] > 60:
+                self.end(b, "cancelled", f"C3: other side's best bid rose {lo}c -> {ob_best}c within an hour", now); continue
+            if b["ahead"] < 200:
+                self.end(b, "cancelled", f"C4: only {b['ahead']:.0f} ahead of us at 1c", now); continue
+            hi = max(h[1] for h in b["at1_hist"])
+            if hi > 0 and at1 <= 0.5 * hi:
+                self.end(b, "cancelled", f"C5: bids at 1c fell {hi:.0f} -> {at1:.0f} within an hour", now); continue
+            if now >= b["close_ts"] - 24 * 3600:
+                self.end(b, "cancelled", "C8: within 24 h of close", now); continue
+            if b["est_earned"] >= TARGET_EARN:
+                self.end(b, "cancelled", f"target reached: est. ${b['est_earned']:.2f} earned", now); continue
+            if now >= b["reward_end_ts"]:
+                nxt = self.progs.get(b["ticker"])
+                if nxt and ts(nxt["end_date"]) > now:
+                    b["reward_end_ts"] = ts(nxt["end_date"])
+                    b["per_day"] = nxt["period_reward"] / 1e4 / max((ts(nxt["end_date"]) - ts(nxt["start_date"])) / 86400, 1 / 24)
+                    self.event(b, "reward renewed", f"until {iso(b['reward_end_ts'])}, ${b['per_day']:.2f}/day")
+                else:
+                    self.end(b, "cancelled", "reward period ended", now); continue
+            if b["rate"] < 1.0:
+                b["low_since"] = b["low_since"] or now
+                if now - b["low_since"] >= 7200:
+                    self.end(b, "cancelled", f"est. reward under $1/day for 2 h (now ${b['rate']:.2f})", now); continue
+            else:
+                b["low_since"] = 0
+
+    def settle(self):
+        for b in self.bids:
+            if b.get("filled", 0) > 0 and not b.get("result"):
+                m = (get(f"markets/{b['ticker']}") or {}).get("market") or {}
+                if m.get("result") in ("yes", "no"):
+                    b["result"] = m["result"]; b["payout"] = b["filled"] * (1.0 if m["result"] == b["side"] else 0.0)
+                    self.event(b, "settled", f"result {m['result']}, payout ${b['payout']:.2f}")
+            b["net"] = b.get("est_earned", 0) + b.get("payout", 0) - b.get("cost", 0) - b.get("fees", 0)
+
+
+def main():
+    bot = Bot()
+    print(f"paper bot started (dry={DRY}), {len([b for b in bot.bids if b['status'] == 'resting'])} resting", flush=True)
+    t_end = time.time() + RUN_SECONDS
+    scr = None
+    last_save = last_settle = 0.0
+    for b in bot.bids:                                             # gap after a restart: no reward accrues across it
+        if b["status"] == "resting": b["last_check"] = time.time()
+    while time.time() < t_end:
+        t0 = time.time()
+        if (scr is None or not scr.is_alive()) and t0 - bot.last_screen >= 900:
+            bot.last_screen = t0
+            scr = threading.Thread(target=lambda: (bot.screen(), bot.save()), daemon=True); scr.start()
+        try:
+            bot.check_all(t0); bot.loop_n += 1
+        except Exception as e:
+            print("check failed:", e, flush=True)
+        if t0 - last_settle > 3600:
+            last_settle = t0
+            try: bot.settle()
+            except Exception as e: print("settle failed:", e, flush=True)
+        if t0 - last_save >= 30:
+            last_save = t0; bot.save()
+        time.sleep(max(0.0, 1.0 - (time.time() - t0)))
+    bot.save()
+
+
+if __name__ == "__main__":
+    main()
