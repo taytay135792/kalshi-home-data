@@ -1,12 +1,16 @@
 {
- "updated_utc": "2026-12-24 19:21:13",
+ "updated_utc": "2026-12-24 19:36:15",
  "dry": false,
- "resting": [],
- "checks_per_second_since_start": 1.0,
+ "resting": [
+  4
+ ],
+ "checks_per_second_since_start": 1.001,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-24 19:21:13",
+ "last_screen_utc": "2026-12-24 19:36:14",
  "screen": {
   "programs": 7572,
-  "skipped": "3 bids placed today"
+  "pass_M1_M6": 5158,
+  "pass_book": 10,
+  "pass_all": 3
  }
 }
