@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-24 20:54:18",
+ "updated_utc": "2026-12-24 21:09:20",
  "dry": false,
  "resting": [
   4,
   9,
-  15
+  16
  ],
- "checks_per_second_since_start": 0.993,
+ "checks_per_second_since_start": 0.991,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-24 20:45:58",
+ "last_screen_utc": "2026-12-24 21:02:18",
  "screen": {
-  "programs": 7598,
-  "pass_M1_M6": 5184,
-  "pass_book": 18,
-  "pass_all": 1
+  "programs": 7635,
+  "pass_M1_M6": 5221,
+  "pass_book": 29,
+  "pass_all": 3
  }
 }
