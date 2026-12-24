@@ -16,3 +16,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 19:37:59,9,KXCFNAI-27JAN25-T0.30,placed,"YES 1000 at 1c, 2657 ahead, est $3.53/day, reward ends 2026-12-27 05:00:00; Will Chicago Fed National Activity Index for December 2026 be above 0.30?"
 2026-12-24 19:38:02,8,KXOSSPEND-24DEC26-T25P1,cancelled,C4: only 4 ahead of us at 1c
 2026-12-24 19:39:00,10,KXPRESSTATEPERSON-GA-28-AELS,placed,"YES 1000 at 1c, 1527 ahead, est $3.38/day, reward ends 2026-12-27 05:00:00; Will Abdul El-Sayed win Georgia in the 2028 presidential election?"
+2026-12-24 20:16:53,10,KXPRESSTATEPERSON-GA-28-AELS,cancelled,C1: no bids above 1c left on our side
+2026-12-24 20:17:18,11,KXSTEAMTOPSELLER-26DEC29-STE,placed,"YES 1000 at 1c, 2033 ahead, est $2.86/day, reward ends 2026-12-27 05:00:00; Will Steam Deck be #1 on Steam's Weekly Top Sellers - Top 100 products by revenue list for Dec 22 - Dec 29, 2026?"
+2026-12-24 20:21:08,11,KXSTEAMTOPSELLER-26DEC29-STE,cancelled,C5: bids at 1c fell 3604 -> 958 within an hour
+2026-12-24 20:21:32,12,KXOSSPEND-24DEC26-T29P7,placed,"YES 1000 at 1c, 3552 ahead, est $2.35/day, reward ends 2026-12-27 05:00:00; Open-weight share of spend above 29.7%"
