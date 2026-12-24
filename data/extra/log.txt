@@ -1,7 +1,13 @@
-00:02:06 targets: 28 cities, 51 states, 79 region ids
-00:02:07 zillow raw State: 50 regions
-00:02:12 zillow raw City: 26 regions
-00:02:13 zillow raw Metro: 1 regions
-00:02:17 zillow raw Neighborhood: 2 regions
-00:02:18 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv: 52 KB
-00:02:18 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_month.csv: 53 KB
+00:13:51 targets: 28 cities, 51 states, 79 region ids
+00:13:51 zillow raw State: 50 regions
+00:13:56 zillow raw City: 26 regions
+00:13:57 zillow raw Metro: 1 regions
+00:14:02 zillow raw Neighborhood: 2 regions
+00:14:03 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv: 52 KB
+00:14:03 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_month.csv: 53 KB
+00:14:21 redfin weekly_metro: kept 0 rows from weekly_housing_market_data_most_recent.tsv000
+00:14:48 redfin weekly_metro: kept 40432 rows from weekly_housing_market_data_most_recent.tsv000.gz
+00:14:48 redfin monthly_city city_market_tracker.tsv000.gz: HTTP Error 403: Forbidden
+00:14:48 redfin monthly_state state_market_tracker.tsv000.gz: HTTP Error 403: Forbidden
+00:14:49 redfin monthly_metro redfin_metro_market_tracker.tsv000.gz: HTTP Error 403: Forbidden
+00:14:49 redfin monthly_national us_national_market_tracker.tsv000.gz: HTTP Error 403: Forbidden
