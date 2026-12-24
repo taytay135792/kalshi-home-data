@@ -54,3 +54,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-24 23:01:50,28,KXRTXREV-26Q4-24000M,placed,"NO 1000 at 1c, 2901 ahead, est $2.56/day, reward ends 2026-12-27 05:00:00; Will RTX’s total revenue be above $24 billion in Q4 2026?"
 2026-12-24 23:03:06,27,KXLLYREV-26Q4-21600M,cancelled,C5: bids at 1c fell 2281 -> 1101 within an hour
 2026-12-24 23:05:32,29,KXAMATREV-27Q1-10625M,placed,"NO 1000 at 1c, 3901 ahead, est $2.04/day, reward ends 2026-12-27 05:00:00; Will Applied Materials’ total revenue be above $10.625 billion in Q1 2027?"
+2026-12-24 23:19:22,29,KXAMATREV-27Q1-10625M,cancelled,C5: bids at 1c fell 31527 -> 13301 within an hour
+2026-12-24 23:22:48,30,KXNHLSEASONPPTS-27C90-BHAGEL38,placed,"YES 1000 at 1c, 1803 ahead, est $2.40/day, reward ends 2026-12-29 05:00:00; Brandon Hagel: 90+ points in 2026-27 NHL regular season?"
+2026-12-24 23:24:32,28,KXRTXREV-26Q4-24000M,cancelled,est. reward under $1/day for 15 min (now $0.53)
