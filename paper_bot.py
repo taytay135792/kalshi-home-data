@@ -3,8 +3,8 @@ Paper rewards bot (Dec 24, 2026). Pretend 1-cent reward bids on Kalshi, run by t
 "Kalshi rewards trading rules" doc. Read-only public data: it never signs in and never places, changes or cancels
 real orders. Runs in the background of the 15-minute home-data collector job (started by order_watch_launch.py).
 
-- Up to 3 new pretend bids per Pacific-time day, at most 3 resting at once, $10 each (1,000 x 1 cent; 500 when the
-  side already holds the target size from others), so at most $30 plus fees.
+- Keeps 3 pretend bids of 1,000 x 1 cent ($10 each, $30 plus fees) resting at all times: when one ends, the screener
+  looks for a replacement within about a minute (at most 30 placements a Pacific day; the fill pauses still apply).
 - Each resting bid is checked about once a second (one batched order-book request for all of them); trades every
   5 seconds; the screener runs in its own thread every 15 minutes while a slot is free.
 - A bid is cancelled when a rule says so (C1-C8 and the cancel table in the doc), when its estimated reward reaches
@@ -25,8 +25,8 @@ REPO = pathlib.Path(os.environ.get("PAPER_REPO_DIR", "data/paper_rewards"))  # c
 DRY = os.environ.get("PAPER_DRY") == "1"
 RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
-MAX_OPEN, MAX_PER_DAY, PRICE = 3, 3, 1                   # cents
-QUICK_CANCEL_S, MAX_TRIES_PER_DAY = 600, 10              # quick cancels don't use up the 3 a day; at most 10 tries a day
+MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
+MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
 MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
@@ -122,6 +122,7 @@ class Bot:
             tmp = OUT / "state.json.tmp"; tmp.write_text(json.dumps(st)); tmp.replace(OUT / "state.json")
             rows = []
             for b in self.bids:
+                b["net"] = b.get("est_earned", 0) + b.get("payout", 0) - b.get("cost", 0) - b.get("fees", 0)
                 r = {k: b.get(k, "") for k in BID_FIELDS}
                 for k in ("placed_utc", "ended_utc", "close_utc", "reward_end_utc"):
                     r[k] = iso(b.get(k.replace("_utc", "_ts"), 0))
@@ -142,12 +143,11 @@ class Bot:
     def can_place(self, now):
         open_ = [b for b in self.bids if b["status"] == "resting"]
         day = [b for b in self.bids if pt_day(b["placed_ts"]) == pt_day(now)]
-        quick = lambda b: b["status"] == "cancelled" and not b.get("filled") and b.get("ended_ts", 0) - b["placed_ts"] < QUICK_CANCEL_S
-        today = [b for b in day if not quick(b)]           # Taylor, Dec 24: bids cancelled within 10 min don't count
         if len(day) >= MAX_TRIES_PER_DAY: return False, f"{MAX_TRIES_PER_DAY} placements today (safety cap)"
+        resting = sum((b["size"] - b.get("filled", 0)) * PRICE / 100 for b in open_)
+        if resting + SIZE * PRICE / 100 > MAX_RESTING + 1e-9: return False, f"${resting:.2f} already resting"
         week = [b for b in self.bids if now - b["placed_ts"] < 7 * 86400 and b.get("filled", 0) > 0]
         if len(open_) >= MAX_OPEN: return False, "3 bids resting"
-        if len(today) >= MAX_PER_DAY: return False, "3 bids placed today"
         if len(week) >= 3: return False, "paused: 3 fills in 7 days"
         return True, ""
 
@@ -194,8 +194,7 @@ class Bot:
                 if sum(opp.values()) < tg: continue                # M8 other side
                 above = sum(v for c, v in mine.items() if c > PRICE)
                 if above >= tg / 5: continue                       # 1 cent would not be the reference price
-                others = sum(mine.values())
-                size = 500 if others >= tg else 1000
+                size = SIZE
                 sh = our_share(mine, size, tg, disc)
                 est = x["per_day"] / 2 * sh
                 if est < MIN_EST: continue                         # M2
@@ -360,7 +359,8 @@ def main():
         if b["status"] == "resting": b["last_check"] = time.time()
     while time.time() < t_end:
         t0 = time.time()
-        if (scr is None or not scr.is_alive()) and t0 - bot.last_screen >= 900:
+        free = bot.can_place(t0)[0]
+        if (scr is None or not scr.is_alive()) and (t0 - bot.last_screen >= 900 or (free and t0 - bot.last_screen >= 60)):
             bot.last_screen = t0
             scr = threading.Thread(target=lambda: (bot.screen(), bot.save()), daemon=True); scr.start()
         try:
