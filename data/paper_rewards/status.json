@@ -1,0 +1,14 @@
+{
+ "updated_utc": "2026-12-24 18:36:16",
+ "dry": false,
+ "resting": [
+  3
+ ],
+ "checks_per_second_since_start": 0.999,
+ "slow_checks_over_3s": 0,
+ "last_screen_utc": "2026-12-24 18:36:13",
+ "screen": {
+  "programs": 7548,
+  "skipped": "3 bids placed today"
+ }
+}

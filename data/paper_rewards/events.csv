@@ -1,0 +1,6 @@
+time_utc,bid,ticker,kind,detail
+2026-12-24 18:21:28,1,KXOSSPEND-24DEC26-T25P1,placed,"NO 1000 at 1c, 807 ahead, est $5.98/day, reward ends 2026-12-27 05:00:00; Open-weight share of spend above 25.1%"
+2026-12-24 18:21:29,2,KXOPENSOURCESHARE-24DEC26-T65P0,placed,"YES 500 at 1c, 1138 ahead, est $3.30/day, reward ends 2026-12-27 05:00:00; Open-weight share of token volume above 65.0%"
+2026-12-24 18:21:29,3,KXPRESSTATEPERSON-GA-28-AELS,placed,"YES 500 at 1c, 1537 ahead, est $2.08/day, reward ends 2026-12-27 05:00:00; Will Abdul El-Sayed win Georgia in the 2028 presidential election?"
+2026-12-24 18:21:29,1,KXOSSPEND-24DEC26-T25P1,cancelled,C4: only 4 ahead of us at 1c
+2026-12-24 18:26:15,2,KXOPENSOURCESHARE-24DEC26-T65P0,cancelled,C3: other side's best bid rose 85c -> 87c within an hour
