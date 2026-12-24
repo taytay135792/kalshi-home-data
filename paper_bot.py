@@ -209,11 +209,13 @@ class Bot:
         for i in range(0, len(tks), 100):
             for m in (get("markets", tickers=",".join(tks[i:i + 100]), limit=1000) or {}).get("markets", []): mk[m["ticker"]] = m
         open_events = {b["event"] for b in self.bids if b["status"] == "resting" or b.get("filled", 0) > 0}
+        recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600}
         final = []
         for c in sorted(cands, key=lambda c: -c["est"])[:60]:
             m = mk.get(c["t"])
             if not m or m.get("status") != "active": continue
             if m["event_ticker"] in open_events: continue          # one bid per event
+            if c["t"] in recent_cancel: continue                   # cancelled by a rule in the last 24 h: don't re-place
             close = ts(m["close_time"])
             if close - now < 48 * 3600 or ts(c["prog"]["end_date"]) > close - 24 * 3600: continue   # M7 / C8 proxy
             last = round(float(m.get("last_price_dollars") or 0) * 100)
