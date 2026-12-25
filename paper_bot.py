@@ -27,10 +27,13 @@ RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
 BID_DOLLARS = 10.0                                       # each bid costs at most $10 if fully bought
-HALF_PRICE = 1.5                                         # 1.5-cent bids (98.5 for No) where the market has 0.1-cent steps (Taylor, Dec 25)
-HALF_MIN_LAST, HALF_MAX_OPP, HALF_SALE_LOOKBACK = 5, 95, 2   # P4: last trade on our side 5c+, other side best bid <=95c, no sales <=2c in 72 h
-HALF_CANCEL_TRADE, HALF_CANCEL_OPP = 2.5, 97             # P5: cancel at once on a trade <=2.5c on our side, or other side bids 97c+
-HALF_BETTER = 1.25                                       # use 1.5c only when it estimates at least 25% more than 1c
+# Higher bids (Taylor, Dec 25): 1.5c (98.5 for No, 0.1-cent markets only) and 2c (98 for No), $10 an order.
+#   min_last: our side's last trade at least this (P4); max_sale: no sales at or below this on our side in 72 h (P4);
+#   cancel_trade: cancel at once on any trade at or below this on our side (P5).
+TIERS = {1.5: dict(min_last=5, max_sale=2.0, cancel_trade=2.5),
+         2.0: dict(min_last=6, max_sale=2.5, cancel_trade=3.0)}
+HALF_MAX_OPP, HALF_CANCEL_OPP = 95, 97                   # P4: other side best bid <=95c; P5: cancel at once at 97c+
+HALF_BETTER = 1.25                                       # a higher price only when it estimates at least 25% more
 MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
 MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST = 10.0, 24.0, 1.0      # M2 floor $1/day (Taylor, Dec 24)
 CLOSE_BUFFER_HOURS = 24                                  # C8: cancel this long before the market closes
@@ -260,14 +263,15 @@ class Bot:
                 ahead = mine.get(PRICE, 0.0)
                 if est >= MIN_EST and ahead >= 200:                # M2, and C4 would not cancel at once
                     cands.append(dict(t=t, side=side, price=PRICE, size=SIZE, est=est, ahead=ahead, prog=x, mine=mine, tg=tg, disc=disc))
-                # option B: $10 at 1.5c, only as the reference price (under 200 bid above 1.5c) and buyers far away (P1, P4)
-                hsize = int(BID_DOLLARS / (HALF_PRICE / 100) + 1e-9)
-                above = sum(v for c, v in mine.items() if c > HALF_PRICE)
-                if above < tg / 5 and ob_best <= HALF_MAX_OPP:
-                    hest = x["per_day"] / 2 * our_share(mine, hsize, tg, disc, HALF_PRICE, 1.0)
-                    if hest >= MIN_EST:
-                        cands.append(dict(t=t, side=side, price=HALF_PRICE, size=hsize, est=hest, ahead=mine.get(HALF_PRICE, 0.0),
-                                          prog=x, mine=mine, tg=tg, disc=disc))
+                # options B: $10 at 1.5c or 2c, only as the reference price (under 200 bid above it) and buyers far away (P1, P4)
+                for hp in TIERS:
+                    hsize = int(BID_DOLLARS / (hp / 100) + 1e-9)
+                    above = sum(v for c, v in mine.items() if c > hp)
+                    if above < tg / 5 and ob_best <= HALF_MAX_OPP:
+                        hest = x["per_day"] / 2 * our_share(mine, hsize, tg, disc, hp, 1.0)
+                        if hest >= MIN_EST:
+                            cands.append(dict(t=t, side=side, price=hp, size=hsize, est=hest, ahead=mine.get(hp, 0.0),
+                                              prog=x, mine=mine, tg=tg, disc=disc))
         info["pass_book"] = len(cands)
         # M3, M5, M7 need the market and its recent trades
         mk = {}
@@ -278,7 +282,10 @@ class Bot:
         recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600
                          and not str(b.get("reason", "")).startswith("rested")}      # the 7-day cap does not trigger M9
         final = []
-        for c in sorted(cands, key=lambda c: -c["est"])[:80]:
+        top = {}                                           # the 60 best market sides, with all their price options
+        for c in cands: top[(c["t"], c["side"])] = max(top.get((c["t"], c["side"]), 0), c["est"])
+        keep = set(sorted(top, key=lambda k: -top[k])[:60])
+        for c in [c for c in sorted(cands, key=lambda c: -c["est"]) if (c["t"], c["side"]) in keep]:
             m = mk.get(c["t"])
             if not m or m.get("status") != "active": continue
             if m["event_ticker"] in open_events: continue          # one bid per event
@@ -287,25 +294,28 @@ class Bot:
             if close - now < (CLOSE_BUFFER_HOURS + 24) * 3600 or ts(c["prog"]["end_date"]) > close - CLOSE_BUFFER_HOURS * 3600: continue   # M7 / C8 proxy
             last = cents(m.get("last_price_dollars") or 0)
             last_side = last if c["side"] == "yes" else 100 - last
-            half = c["price"] > PRICE
-            if last_side < (HALF_MIN_LAST if half else 3): continue  # M3 (P4: 5c+ for 1.5c bids)
+            half = c["price"] > PRICE; tier = TIERS.get(c["price"], {})
+            why = lambda k: info.__setitem__(f"{c['price']:g}c: {k}", info.get(f"{c['price']:g}c: {k}", 0) + 1) if half else None
+            if last_side < (tier["min_last"] if half else 3): why("last trade too low"); continue  # M3 (P4 for higher bids)
             c["tick"] = tick_at(m, c["price"])
-            if half and c["tick"] > 0.5: continue                  # P1: 1.5c needs 0.1-cent steps
+            if (c["price"] * 10) % round(c["tick"] * 10) != 0: why("whole-cent market"); continue  # P1: price on the market's steps
             c["est"] = c["prog"]["per_day"] / 2 * our_share(c["mine"], c["size"], c["tg"], c["disc"], c["price"], c["tick"])
-            if c["est"] < MIN_EST: continue                        # M2 with the market's real ticks
+            if c["est"] < MIN_EST: why("est under $1/day"); continue  # M2 with the market's real ticks
             r = get("markets/trades", ticker=c["t"], min_ts=int(now - 72 * 3600), limit=1000) or {}
             tr = r.get("trades", [])
             other = "no" if c["side"] == "yes" else "yes"
-            if any(t["taker_side"] == other and side_price(t, c["side"]) <= (HALF_SALE_LOOKBACK if half else PRICE) for t in tr): continue   # M5 / P4
+            if any(t["taker_side"] == other and side_price(t, c["side"]) <= (tier["max_sale"] if half else PRICE) for t in tr): why("recent low sales"); continue   # M5 / P4
             c.update(m=m, close=close, title=m.get("title", ""), sales_week=0)
             final.append(c)
-        best = {}                                          # one option per market side: 1.5c only if clearly better (P1)
-        for c in final:
-            k = (c["t"], c["side"]); o = best.get(k)
-            if o is None: best[k] = c; continue
-            a, h = (o, c) if c["price"] > PRICE else (c, o)
-            best[k] = h if h["est"] >= HALF_BETTER * a["est"] else a
-        final = list(best.values())
+        opts = {}                                          # one option per market side: go higher only if clearly better (P1)
+        for c in final: opts.setdefault((c["t"], c["side"]), []).append(c)
+        final = []
+        for k, os_ in opts.items():
+            os_.sort(key=lambda c: c["price"]); pick = os_[0]
+            for c in os_[1:]:
+                if c["est"] >= HALF_BETTER * pick["est"]: pick = c
+                else: info[f"{c['price']:g}c: not 25% better"] = info.get(f"{c['price']:g}c: not 25% better", 0) + 1
+            final.append(pick)
         kept = []
         for c in final:                                    # family rule: skip sweep-prone families, safest first
             c["fam_risk"] = self.family_risk(c["prog"]["series_ticker"], now)
@@ -401,7 +411,7 @@ class Bot:
                     continue
                 if not half and any(side_price(t, side) == PRICE + 1 for t in new):
                     self.end(b, "cancelled", "C1: traded at 2c on our side", now); continue
-                low = [side_price(t, side) for t in new if side_price(t, side) <= HALF_CANCEL_TRADE]
+                low = [side_price(t, side) for t in new if half and side_price(t, side) <= TIERS[bp]["cancel_trade"]]
                 if half and low:
                     self.end(b, "cancelled", f"P5: traded at {min(low):g}c on our side", now); continue
                 v10 = sum(q for t0, q in b["vol_hist"] if now - t0 <= 600)
