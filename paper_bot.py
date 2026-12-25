@@ -27,10 +27,12 @@ RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
 MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
-MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST = 10.0, 24.0, 2.0
+MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST = 10.0, 24.0, 1.0      # M2 floor $1/day (Taylor, Dec 24)
 CLOSE_BUFFER_HOURS = 24                                  # C8: cancel this long before the market closes
 MAX_REST_DAYS = 7                                        # a bid rests at most 7 days, then must pass the screen again
 SOFT_CONFIRM_SECONDS = 180                               # soft signs must last 3 min before a cancel (Taylor, Dec 24)
+FAMILY_MAX_SWEEP = 0.05                                  # skip families where 1,000+ sold at 1c on over 5% of side-days (Taylor, Dec 24)
+FAMILY_LOOKBACK_DAYS, FAMILY_MARKETS, FAMILY_CACHE_HOURS = 21, 15, 24
 LOW_RATE_SECONDS = 900                                   # cancel after 15 min under $1/day (Taylor, Dec 24)
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
@@ -108,6 +110,7 @@ class Bot:
         self.progs = {}          # ticker -> program, refreshed by the screener
         self.cands = []          # last screen result (for status)
         self.screen_info = st.get("screen_info", {})
+        self.fam_cache = st.get("fam_cache", {})   # series -> [checked_ts, sweep_rate, side_days]
         self.lock = threading.Lock()
         self.loop_n, self.loop_t0, self.slow = 0, time.time(), 0
         self.last_screen = 0.0
@@ -123,7 +126,7 @@ class Bot:
 
     def save(self):
         with self.lock:
-            st = {"bids": self.bids, "next_id": self.next_id, "screen_info": self.screen_info}
+            st = {"bids": self.bids, "next_id": self.next_id, "screen_info": self.screen_info, "fam_cache": self.fam_cache}
             tmp = OUT / "state.json.tmp"; tmp.write_text(json.dumps(st)); tmp.replace(OUT / "state.json")
             rows = []
             for b in self.bids:
@@ -158,6 +161,34 @@ class Bot:
 
     def family_paused(self, series, now):
         return sum(1 for b in self.bids if b["series"] == series and b.get("filled", 0) > 0 and now - b["placed_ts"] < 7 * 86400) >= 2
+
+    def family_risk(self, series, now):
+        """Share of market side-days in the last 21 days on which 1,000+ contracts were sold into 1-cent bids."""
+        c = self.fam_cache.get(series)
+        if c and now - c[0] < FAMILY_CACHE_HOURS * 3600: return c[1]
+        since = now - FAMILY_LOOKBACK_DAYS * 86400
+        ms = (get("markets", series_ticker=series, limit=200) or {}).get("markets", [])
+        ms = sorted(ms, key=lambda m: -float(m.get("volume_fp") or m.get("volume") or 0))[:FAMILY_MARKETS]
+        side_days = big = 0
+        for m in ms:
+            tr, cur = [], ""
+            for _ in range(5):
+                r = get("markets/trades", ticker=m["ticker"], min_ts=int(since), limit=1000, **({"cursor": cur} if cur else {})) or {}
+                tr += r.get("trades", []); cur = r.get("next_cursor") or ""
+                if not cur: break
+            if not tr: continue
+            t = [ts(x["created_time"]) for x in tr]
+            side_days += 2 * max(1, round((min(now, max(t) + 86400) - min(t)) / 86400))
+            days = {}
+            for x in tr:
+                y = round(float(x["yes_price_dollars"]) * 100); q = float(x["count_fp"]); d = x["created_time"][:10]
+                v = days.setdefault(d, [0.0, 0.0])
+                if x["taker_side"] == "no" and y <= PRICE: v[0] += q
+                if x["taker_side"] == "yes" and y >= 100 - PRICE: v[1] += q
+            big += sum((a >= 1000) + (b >= 1000) for a, b in days.values())
+        rate = big / side_days if side_days else 0.0
+        self.fam_cache[series] = [now, round(rate, 4), side_days]
+        return rate
 
     # ---------- screener (own thread) ----------
     def screen(self):
@@ -197,8 +228,7 @@ class Bot:
                 ob_best = max(opp) if opp else 0
                 if ob_best >= 98: continue                         # M4 / no-cross
                 if sum(opp.values()) < tg: continue                # M8 other side
-                above = sum(v for c, v in mine.items() if c > PRICE)
-                if above >= tg / 5: continue                       # 1 cent would not be the reference price
+                # (no pre-check on bids above 1 cent: the estimate below already gives them their credit; Dec 24)
                 size = SIZE
                 sh = our_share(mine, size, tg, disc)
                 est = x["per_day"] / 2 * sh
@@ -233,8 +263,14 @@ class Bot:
             if any(t["taker_side"] == other and side_price(t, c["side"]) <= PRICE for t in tr): continue   # M5
             c.update(m=m, close=close, title=m.get("title", ""), sales_week=0)
             final.append(c)
+        kept = []
+        for c in final:                                    # family rule: skip sweep-prone families, safest first
+            c["fam_risk"] = self.family_risk(c["prog"]["series_ticker"], now)
+            if c["fam_risk"] > FAMILY_MAX_SWEEP: info["family_skipped"] = info.get("family_skipped", 0) + 1; continue
+            kept.append(c)
+        final = kept
         info["pass_all"] = len(final)
-        final.sort(key=lambda c: (0 if c["ahead"] >= 300 else 1, -c["est"], -c["close"]))
+        final.sort(key=lambda c: (round(c["fam_risk"], 2), 0 if c["ahead"] >= 300 else 1, -c["est"], -c["close"]))
         self.cands = final; self.screen_info = info
         now = time.time()
         for c in final:
