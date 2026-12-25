@@ -117,3 +117,9 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 18:38:57,49,KXTRUMPNUMSTATES-26DEC01-AL8,cancelled,C3: 1272 bid at 97c on the other side (lasted 3 min)
 2026-12-25 18:40:01,53,KXC4POS-03JAN27B-T139P5,placed,"YES 1000 at 1c, 2001 ahead, est $1.66/day, reward ends 2027-01-01 05:00:00; Will C4 Energy’s POS spend index be above 139.5 for December 2026?"
 2026-12-25 18:42:04,53,KXC4POS-03JAN27B-T139P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-25 18:59:30,45,KXSNOWNYE-31DEC26-NYC,warning,C5: bids ahead of us at 1c fell 687 -> 320 within an hour (cancel if it lasts 3 min)
+2026-12-25 18:59:44,42,KXRAINNYE-31DEC26-APC,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-25 19:02:31,45,KXSNOWNYE-31DEC26-NYC,cancelled,C5: bids ahead of us at 1c fell 687 -> 0 within an hour (lasted 3 min)
+2026-12-25 19:02:44,42,KXRAINNYE-31DEC26-APC,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2026-12-25 19:04:13,54,KXKILLINGTONSNOW-01APR27-GT80,placed,"NO 1000 at 1c, 1002 ahead, est $3.36/day, reward ends 2026-12-27 05:00:00; Above 80 inches"
+2026-12-25 19:04:14,55,KXSTRATTONSNOW-01APR27-GT40,placed,"NO 1000 at 1c, 1003 ahead, est $3.36/day, reward ends 2026-12-27 05:00:00; Above 40 inches"
