@@ -79,3 +79,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 11:19:35,38,KXSNOWNYE-31DEC26-SEA,placed,"YES 1000 at 1c, 1600 ahead, est $1.12/day, reward ends 2026-12-28 05:00:00; Will it snow in Seattle on New Year's Eve?"
 2026-12-25 11:35:07,36,KXRAINNYE-31DEC26-DTW,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-25 11:37:06,39,KXNHHOMEPRICE-27FEB28-T478.68,placed,"NO 1000 at 1c, 2051 ahead, est $1.03/day, reward ends 2026-12-29 05:00:00; Will New Hampshire’s seasonally adjusted Purchase-Only House Price Index for Q4 2026 be above 478.68?"
+2026-12-25 11:52:48,38,KXSNOWNYE-31DEC26-SEA,warning,C3: other side's best bid rose 92c -> 94c within an hour (cancel if it lasts 3 min)
+2026-12-25 11:58:34,38,KXSNOWNYE-31DEC26-SEA,cancelled,C3: other side's best bid rose 92c -> 94c within an hour (lasted 3 min)
