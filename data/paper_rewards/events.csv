@@ -62,3 +62,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 08:03:11,31,KXSNOWNYE-31DEC26-EWR,placed,"YES 1000 at 1c, 1050 ahead, est $1.87/day, reward ends 2026-12-28 05:00:00; Will it snow in Newark on New Year's Eve?"
 2026-12-25 08:04:29,32,KXTORNADO-26DEC-125,placed,"YES 1000 at 1c, 1184 ahead, est $1.75/day, reward ends 2026-12-30 05:00:00; Will there be more than 125 tornadoes in December?"
 2026-12-25 08:12:27,33,KXCREV-26Q4-21400M,placed,"NO 1000 at 1c, 1001 ahead, est $5.33/day, reward ends 2026-12-27 05:00:00; Will Citi’s total revenue be above $21.4 billion in Q4 2026?"
+2026-12-25 08:18:39,32,KXTORNADO-26DEC-125,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-25 08:21:39,32,KXTORNADO-26DEC-125,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
