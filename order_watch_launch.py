@@ -1,5 +1,6 @@
 """Start the background helpers once per collector job (called each 15-minute cycle; read-only, never trades):
-watch/watch.py (per-minute alerts for Taylor's real bids) and paper_bot.py (pretend reward bids, checked every second).
+paper_bot.py (pretend reward bids, checked every second). The ntfy watcher (watch/watch.py) is switched off
+(Taylor, Dec 24: no ntfy); launch() stops it if it is still running.
 Also copies the paper bot's live files into data/paper_rewards/ so this cycle's commit includes them."""
 import hashlib, os, pathlib, shutil, signal, subprocess, sys
 
@@ -32,9 +33,18 @@ def copy_paper():
         if (src / f).exists(): shutil.copyfile(src / f, dst / f)
 
 
+def _stop(name):
+    lock = pathlib.Path(f"/tmp/{name}.pid")
+    if not lock.exists(): return
+    try:
+        os.killpg(int(lock.read_text().split()[0]), signal.SIGTERM); print(f"{name} stopped")
+    except Exception:
+        pass
+    lock.unlink()
+
+
 def launch():
-    if (ROOT / "watch" / "watch.py").exists():
-        _start("order_watch", ["watch.py"], ROOT / "watch", "/tmp/order_watch.log")
+    _stop("order_watch")                       # ntfy watcher switched off (Taylor, Dec 24)
     if (ROOT / "paper_bot.py").exists():
         copy_paper()
         _start("paper_bot", ["paper_bot.py"], ROOT, "/tmp/paper_bot.log")
