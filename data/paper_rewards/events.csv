@@ -87,3 +87,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 12:54:10,41,KXROGUEPOS-03JAN27B-T67P5,placed,"NO 1000 at 1c, 1513 ahead, est $2.84/day, reward ends 2027-01-01 05:00:00; Will Rogue’s POS spend index be above 67.5 for December 2026?"
 2026-12-25 13:06:39,40,KXMONSTERPOS-03JAN27B-T102P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-25 13:10:08,42,KXRAINNYE-31DEC26-APC,placed,"NO 1000 at 1c, 1560 ahead, est $2.79/day, reward ends 2026-12-28 05:00:00; Will it rain in Napa on New Year's Eve?"
+2026-12-25 13:27:27,42,KXRAINNYE-31DEC26-APC,warning,C3: other side's best bid rose 93c -> 95c within an hour (cancel if it lasts 3 min)
