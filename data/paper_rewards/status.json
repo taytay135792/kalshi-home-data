@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25 09:28:47",
+ "updated_utc": "2026-12-25 09:43:47",
  "dry": false,
  "resting": [
   31,
@@ -8,12 +8,9 @@
  ],
  "checks_per_second_since_start": 1.0,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-25 09:21:39",
+ "last_screen_utc": "2026-12-25 09:36:39",
  "screen": {
   "programs": 7826,
-  "pass_M1_M6": 5279,
-  "pass_book": 32,
-  "family_skipped": 4,
-  "pass_all": 1
+  "skipped": "$30.00 already resting"
  }
 }
