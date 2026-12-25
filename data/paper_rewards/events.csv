@@ -88,3 +88,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 13:06:39,40,KXMONSTERPOS-03JAN27B-T102P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-25 13:10:08,42,KXRAINNYE-31DEC26-APC,placed,"NO 1000 at 1c, 1560 ahead, est $2.79/day, reward ends 2026-12-28 05:00:00; Will it rain in Napa on New Year's Eve?"
 2026-12-25 13:27:27,42,KXRAINNYE-31DEC26-APC,warning,C3: other side's best bid rose 93c -> 95c within an hour (cancel if it lasts 3 min)
+2026-12-25 16:42:22,41,KXROGUEPOS-03JAN27B-T67P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-25 16:45:50,43,KXNBAFRANCHISECOST-31DEC26LV-B8,placed,"NO 1000 at 1c, 3681 ahead, est $1.47/day, reward ends 2026-12-31 05:00:00; Las Vegas Pro Basketball expansion franchise price above $8 billion"
