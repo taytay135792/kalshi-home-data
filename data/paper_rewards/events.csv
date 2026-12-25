@@ -133,3 +133,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 20:12:18,59,KXNFLSTADIUM-27MAR01TENNSTAD-Y,placed,"YES 500 at 2c, 995 ahead, est $2.38/day, reward ends 2027-01-01 05:00:00; Will Tennessee complete the New Nissan Stadium before Mar 1, 2027?"
 2026-12-25 20:16:13,56,KXSNOWNYE-31DEC26-DSM,warning,C5: bids ahead of us at 1c fell 1983 -> 597 within an hour (cancel if it lasts 3 min)
 2026-12-25 20:19:13,56,KXSNOWNYE-31DEC26-DSM,cancelled,C5: bids ahead of us at 1c fell 1983 -> 597 within an hour (lasted 3 min)
+2026-12-25 20:20:18,60,KXSNOWNYE-31DEC26-PHL,placed,"YES 1000 at 1c, 2589 ahead, est $1.73/day, reward ends 2026-12-28 05:00:00; Will it snow in Philadelphia on New Year's Eve?"
+2026-12-25 20:21:53,60,KXSNOWNYE-31DEC26-PHL,warning,C5: bids ahead of us at 1c fell 2589 -> 1090 within an hour (cancel if it lasts 3 min)
+2026-12-25 20:24:54,60,KXSNOWNYE-31DEC26-PHL,cancelled,C5: bids ahead of us at 1c fell 2589 -> 1090 within an hour (lasted 3 min)
