@@ -64,3 +64,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 08:12:27,33,KXCREV-26Q4-21400M,placed,"NO 1000 at 1c, 1001 ahead, est $5.33/day, reward ends 2026-12-27 05:00:00; Will Citi’s total revenue be above $21.4 billion in Q4 2026?"
 2026-12-25 08:18:39,32,KXTORNADO-26DEC-125,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2026-12-25 08:21:39,32,KXTORNADO-26DEC-125,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2026-12-25 08:50:28,34,KXUSDARSCCL-26DEC30-T1925,placed,"YES 1000 at 1c, 6906 ahead, est $1.58/day, reward ends 2026-12-27 01:01:11; Will USD/ARS CCL close above 1,925 on Dec 30, 2026?"
