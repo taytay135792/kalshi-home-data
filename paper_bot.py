@@ -7,8 +7,8 @@ real orders. Runs in the background of the 15-minute home-data collector job (st
   looks for a replacement within about a minute (at most 30 placements a Pacific day; the fill pauses still apply).
 - Each resting bid is checked about once a second (one batched order-book request for all of them); trades every
   5 seconds; the screener runs in its own thread every 15 minutes while a slot is free.
-- A bid is cancelled when a rule says so (C1-C8 and the cancel table in the doc), when its estimated reward reaches
-  $2, when the reward period ends with nothing after it, or when the market closes.
+- A bid is cancelled when a rule says so (C1-C8 and the cancel table in the doc), when it has rested 7 days, when the reward period
+  ends with nothing after it, or when the market closes.
 - Fills: we wait in line behind everyone at 1 cent when we "placed"; trades at 1 cent on our side use up the line
   ahead of us first, then fill us. Cancels ahead of us move us up.
 - Writes /tmp/paper_rewards/ (copied into data/paper_rewards/ by order_watch_launch.copy_paper() each collector
@@ -27,7 +27,9 @@ RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
 MAX_TRIES_PER_DAY = 30                                   # safety cap on placements per Pacific day
-MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST, TARGET_EARN = 10.0, 24.0, 2.0, 2.0
+MIN_POOL_DAY, MIN_HOURS_LEFT, MIN_EST = 10.0, 24.0, 2.0
+CLOSE_BUFFER_HOURS = 24                                  # C8: cancel this long before the market closes
+MAX_REST_DAYS = 7                                        # a bid rests at most 7 days, then must pass the screen again
 SOFT_CONFIRM_SECONDS = 180                               # soft signs must last 3 min before a cancel (Taylor, Dec 24)
 LOW_RATE_SECONDS = 900                                   # cancel after 15 min under $1/day (Taylor, Dec 24)
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
@@ -212,7 +214,8 @@ class Bot:
         for i in range(0, len(tks), 100):
             for m in (get("markets", tickers=",".join(tks[i:i + 100]), limit=1000) or {}).get("markets", []): mk[m["ticker"]] = m
         open_events = {b["event"] for b in self.bids if b["status"] == "resting" or b.get("filled", 0) > 0}
-        recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600}
+        recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600
+                         and not str(b.get("reason", "")).startswith("rested")}      # the 7-day cap does not trigger M9
         final = []
         for c in sorted(cands, key=lambda c: -c["est"])[:60]:
             m = mk.get(c["t"])
@@ -220,7 +223,7 @@ class Bot:
             if m["event_ticker"] in open_events: continue          # one bid per event
             if c["t"] in recent_cancel: continue                   # cancelled by a rule in the last 24 h: don't re-place
             close = ts(m["close_time"])
-            if close - now < 48 * 3600 or ts(c["prog"]["end_date"]) > close - 24 * 3600: continue   # M7 / C8 proxy
+            if close - now < (CLOSE_BUFFER_HOURS + 24) * 3600 or ts(c["prog"]["end_date"]) > close - CLOSE_BUFFER_HOURS * 3600: continue   # M7 / C8 proxy
             last = round(float(m.get("last_price_dollars") or 0) * 100)
             last_side = last if c["side"] == "yes" else 100 - last
             if last_side < 3: continue                             # M3
@@ -338,10 +341,10 @@ class Bot:
             hi = max(h[1] for h in b["ahead_hist"])               # C5 counts only the bids ahead of us
             if hi > 0 and b["ahead"] <= 0.5 * hi:
                 if self.soft(b, "C5", f"C5: bids ahead of us at 1c fell {hi:.0f} -> {b['ahead']:.0f} within an hour", now, prev): continue
-            if now >= b["close_ts"] - 24 * 3600:
-                self.end(b, "cancelled", "C8: within 24 h of close", now); continue
-            if b["est_earned"] >= TARGET_EARN:
-                self.end(b, "cancelled", f"target reached: est. ${b['est_earned']:.2f} earned", now); continue
+            if now >= b["close_ts"] - CLOSE_BUFFER_HOURS * 3600:
+                self.end(b, "cancelled", f"C8: within {CLOSE_BUFFER_HOURS} h of close", now); continue
+            if now - b["placed_ts"] >= MAX_REST_DAYS * 86400:
+                self.end(b, "cancelled", f"rested {MAX_REST_DAYS} days (cap); market must pass the screen again", now); continue
             if now >= b["reward_end_ts"]:
                 nxt = self.progs.get(b["ticker"])
                 if nxt and ts(nxt["end_date"]) > now:
