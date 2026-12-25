@@ -280,7 +280,7 @@ class Bot:
             for m in (get("markets", tickers=",".join(tks[i:i + 100]), limit=1000) or {}).get("markets", []): mk[m["ticker"]] = m
         open_events = {b["event"] for b in self.bids if b["status"] == "resting" or b.get("filled", 0) > 0}
         recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600
-                         and not str(b.get("reason", "")).startswith("rested")}      # the 7-day cap does not trigger M9
+                         and not str(b.get("reason", "")).startswith(("rested", "bot stopping"))}   # the 7-day cap and restarts do not trigger M9
         final = []
         top = {}                                           # the 60 best market sides, with all their price options
         for c in cands: top[(c["t"], c["side"])] = max(top.get((c["t"], c["side"]), 0), c["est"])
