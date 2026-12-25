@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25 15:01:14",
+ "updated_utc": "2026-12-25 15:16:40",
  "dry": false,
  "resting": [
   34,
@@ -8,9 +8,9 @@
  ],
  "checks_per_second_since_start": 0.972,
  "slow_checks_over_3s": 3,
- "last_screen_utc": "2026-12-25 14:46:32",
+ "last_screen_utc": "2026-12-25 15:16:33",
  "screen": {
-  "programs": 7837,
+  "programs": 7819,
   "skipped": "$30.00 already resting"
  }
 }
