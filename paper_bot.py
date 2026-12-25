@@ -42,7 +42,7 @@ BID_FIELDS = ["id", "placed_utc", "ticker", "title", "side", "size", "ahead_at_p
 
 # ---------- rate-limited public API ----------
 # two lanes, so the market search never makes the every-second bid checks wait
-LANES = {"screener": [threading.Lock(), [0.0], 2.5], "main": [threading.Lock(), [0.0], 4.0]}
+LANES = {"screener": [threading.Lock(), [0.0], 1.2], "main": [threading.Lock(), [0.0], 2.5]}   # slower: Kalshi answered 429 (Dec 24)
 
 
 def get(path, **p):
@@ -344,7 +344,7 @@ class Bot:
             b["ahead_hist"] = [h for h in b.get("ahead_hist", []) if now - h[0] < 3600][-4000:] + [[now, b["ahead"]]]
             # trades every 5 seconds
             if now >= b["next_trades"]:
-                b["next_trades"] = now + 5
+                b["next_trades"] = now + 10
                 tr = (get("markets/trades", ticker=b["ticker"], min_ts=b["last_trade_ts"], limit=1000) or {}).get("trades", [])
                 seen = set(b["seen"]); new = [t for t in tr if t["trade_id"] not in seen]
                 b["seen"] = (b["seen"] + [t["trade_id"] for t in new])[-3000:]
