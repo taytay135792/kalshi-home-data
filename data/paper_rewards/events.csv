@@ -123,3 +123,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 19:02:44,42,KXRAINNYE-31DEC26-APC,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2026-12-25 19:04:13,54,KXKILLINGTONSNOW-01APR27-GT80,placed,"NO 1000 at 1c, 1002 ahead, est $3.36/day, reward ends 2026-12-27 05:00:00; Above 80 inches"
 2026-12-25 19:04:14,55,KXSTRATTONSNOW-01APR27-GT40,placed,"NO 1000 at 1c, 1003 ahead, est $3.36/day, reward ends 2026-12-27 05:00:00; Above 40 inches"
+2026-12-25 19:29:02,52,KXSPCXEARN-Q42026-05MAR27,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-25 19:30:19,56,KXSNOWNYE-31DEC26-DSM,placed,"YES 500 at 2c, 1983 ahead, est $1.44/day, reward ends 2026-12-28 05:00:00; Will it snow in Des Moines on New Year's Eve?"
