@@ -33,7 +33,7 @@ MAX_REST_DAYS = 7                                        # a bid rests at most 7
 SOFT_CONFIRM_SECONDS = 180                               # soft signs must last 3 min before a cancel (Taylor, Dec 24)
 FAMILY_MAX_SWEEP = 0.05                                  # skip families where 1,000+ sold at 1c on over 5% of side-days (Taylor, Dec 24)
 FAMILY_LOOKBACK_DAYS, FAMILY_MARKETS, FAMILY_CACHE_HOURS = 21, 15, 24
-LOW_RATE_SECONDS = 900                                   # cancel after 15 min under $1/day (Taylor, Dec 24)
+LOW_RATE_SECONDS, LOW_RATE_FLOOR = 3600, 0.25           # cancel after 60 min under $0.25/day estimated (Taylor, Dec 24)
 SKIP_SERIES = {"KXYTVIEWSW"}                              # rule M6: YouTube weekly views
 FEE_RATE = 0.0175
 BID_FIELDS = ["id", "placed_utc", "ticker", "title", "side", "size", "ahead_at_place", "est_day_at_place", "status",
@@ -394,10 +394,10 @@ class Bot:
                     self.event(b, "reward renewed", f"until {iso(b['reward_end_ts'])}, ${b['per_day']:.2f}/day")
                 else:
                     self.end(b, "cancelled", "reward period ended", now); continue
-            if b["rate"] < 1.0:
+            if b["rate"] < LOW_RATE_FLOOR:
                 b["low_since"] = b["low_since"] or now
                 if now - b["low_since"] >= LOW_RATE_SECONDS:
-                    self.end(b, "cancelled", f"est. reward under $1/day for 15 min (now ${b['rate']:.2f})", now); continue
+                    self.end(b, "cancelled", f"est. reward under ${LOW_RATE_FLOOR:.2f}/day for {LOW_RATE_SECONDS // 60} min (now ${b['rate']:.2f})", now); continue
             else:
                 b["low_since"] = 0
 
