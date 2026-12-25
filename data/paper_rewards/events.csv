@@ -82,3 +82,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 11:52:48,38,KXSNOWNYE-31DEC26-SEA,warning,C3: other side's best bid rose 92c -> 94c within an hour (cancel if it lasts 3 min)
 2026-12-25 11:58:34,38,KXSNOWNYE-31DEC26-SEA,cancelled,C3: other side's best bid rose 92c -> 94c within an hour (lasted 3 min)
 2026-12-25 11:59:44,40,KXMONSTERPOS-03JAN27B-T102P5,placed,"NO 1000 at 1c, 1053 ahead, est $1.00/day, reward ends 2027-01-01 05:00:00; Will Monster Energy Drinks’s POS spend index be above 102.5 for December 2026?"
+2026-12-25 12:49:05,39,KXNHHOMEPRICE-27FEB28-T478.68,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-25 12:52:05,39,KXNHHOMEPRICE-27FEB28-T478.68,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2026-12-25 12:54:10,41,KXROGUEPOS-03JAN27B-T67P5,placed,"NO 1000 at 1c, 1513 ahead, est $2.84/day, reward ends 2027-01-01 05:00:00; Will Rogue’s POS spend index be above 67.5 for December 2026?"
