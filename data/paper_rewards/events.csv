@@ -70,3 +70,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 09:15:38,35,KXRAINNYE-31DEC26-TTN,warning,C5: bids ahead of us at 1c fell 2327 -> 1125 within an hour (cancel if it lasts 3 min)
 2026-12-25 09:18:38,35,KXRAINNYE-31DEC26-TTN,cancelled,C5: bids ahead of us at 1c fell 2327 -> 1125 within an hour (lasted 3 min)
 2026-12-25 09:22:37,36,KXRAINNYE-31DEC26-DTW,placed,"YES 1000 at 1c, 1050 ahead, est $1.46/day, reward ends 2026-12-28 05:00:00; Will it rain in Detroit on New Year's Eve?"
+2026-12-25 10:07:49,34,KXUSDARSCCL-26DEC30-T1925,warning,C3: other side's best bid rose 95c -> 97c within an hour (cancel if it lasts 3 min)
