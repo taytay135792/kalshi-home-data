@@ -47,20 +47,25 @@ LANES = {"screener": [threading.Lock(), [0.0], 2.5], "main": [threading.Lock(), 
 
 def get(path, **p):
     url = API + path + ("?" + urllib.parse.urlencode(p, doseq=True) if p else "")
-    lock, last, rps = LANES["screener" if threading.current_thread().name == "screener" else "main"]
-    for i in range(12):
+    lane = "screener" if threading.current_thread().name == "screener" else "main"
+    lock, last, rps = LANES[lane]
+    quick = lane == "main"                      # bid checks: give up after ~3 s and try again on the next check
+    for i in range(4 if quick else 12):
         with lock:
             wait = last[0] + 1 / rps - time.time()
             if wait > 0: time.sleep(wait)
             last[0] = time.time()
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "paper-rewards-bot (read-only)"}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "paper-rewards-bot (read-only)"}),
+                                        timeout=8 if quick else 30) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404: return {}
-            time.sleep(min(30, 1.5 * (i + 1)))
-        except Exception:
-            time.sleep(min(30, 1.5 * (i + 1)))
+            if quick: print(f"public data {path}: HTTP {e.code}, retrying", flush=True)
+            time.sleep(0.5 * (i + 1) if quick else min(30, 1.5 * (i + 1)))
+        except Exception as e:
+            if quick: print(f"public data {path}: {type(e).__name__}, retrying", flush=True)
+            time.sleep(0.5 * (i + 1) if quick else min(30, 1.5 * (i + 1)))
     return None
 
 
