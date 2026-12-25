@@ -138,3 +138,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 20:24:54,60,KXSNOWNYE-31DEC26-PHL,cancelled,C5: bids ahead of us at 1c fell 2589 -> 1090 within an hour (lasted 3 min)
 2026-12-25 20:41:09,59,KXNFLSTADIUM-27MAR01TENNSTAD-Y,warning,C3: other side's best bid rose 93.0c -> 95.0c within an hour (cancel if it lasts 3 min)
 2026-12-25 20:44:09,59,KXNFLSTADIUM-27MAR01TENNSTAD-Y,cancelled,C3: other side's best bid rose 93.0c -> 95.0c within an hour (lasted 3 min)
+2026-12-25 22:06:24,57,KXRAINNYE-31DEC26-SFO,warning,C5: bids ahead of us at 1c fell 2209 -> 1100 within an hour (cancel if it lasts 3 min)
+2026-12-25 22:09:24,57,KXRAINNYE-31DEC26-SFO,cancelled,C5: bids ahead of us at 1c fell 2209 -> 1100 within an hour (lasted 3 min)
