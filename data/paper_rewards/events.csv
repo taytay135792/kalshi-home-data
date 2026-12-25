@@ -101,3 +101,9 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 17:38:23,47,KXROBOTAXIAREA-27DEC-NY,warning,C5: bids ahead of us at 1c fell 1399 -> 0 within an hour (cancel if it lasts 3 min)
 2026-12-25 17:41:24,47,KXROBOTAXIAREA-27DEC-NY,cancelled,C5: bids ahead of us at 1c fell 1399 -> 0 within an hour (lasted 3 min)
 2026-12-25 17:42:40,48,KXDGCC-05JAN27B-T104P5,placed,"YES 1000 at 1c, 3571 ahead, est $1.52/day, reward ends 2026-12-28 05:00:00; Will the Dollar General credit card spend index for the United States be above 104.5 for December 2026?"
+2026-12-25 17:51:01,43,KXNBAFRANCHISECOST-31DEC26LV-B8,cancelled,est. reward under $0.25/day for 60 min (now $0.11)
+2026-12-25 17:52:04,49,KXTRUMPNUMSTATES-26DEC01-AL8,placed,"YES 1000 at 1c, 2000 ahead, est $1.51/day, reward ends 2026-12-29 05:00:00; Will the number of distinct US states Donald Trump has visited (per VISITAREA rules) be at least 8 in Dec 2026?"
+2026-12-25 17:55:42,48,KXDGCC-05JAN27B-T104P5,warning,C3: other side's best bid rose 78.0c -> 80.0c within an hour (cancel if it lasts 3 min)
+2026-12-25 17:57:13,48,KXDGCC-05JAN27B-T104P5,warning,C5: bids ahead of us at 1c fell 3571 -> 1500 within an hour (cancel if it lasts 3 min)
+2026-12-25 18:00:13,48,KXDGCC-05JAN27B-T104P5,cancelled,C5: bids ahead of us at 1c fell 3571 -> 1000 within an hour (lasted 3 min)
+2026-12-25 18:01:37,50,KXGTA6UNITS-01MAR27-T56000000,placed,"NO 1000 at 1c, 4494 ahead, est $2.60/day, reward ends 2027-01-01 05:00:00; GTA VI · 56 million+ sold-in units before Mar 2027?"
