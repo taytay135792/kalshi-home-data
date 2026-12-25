@@ -25,7 +25,7 @@ REPO = pathlib.Path(os.environ.get("PAPER_REPO_DIR", "data/paper_rewards"))  # c
 DRY = os.environ.get("PAPER_DRY") == "1"
 RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
-MAX_OPEN, PRICE, SIZE, MAX_RESTING = 3, 1, 1000, 30.0   # 3 bids x 1,000 at 1 cent = $30 kept resting (Taylor, Dec 24)
+MAX_OPEN, PRICE, SIZE, MAX_RESTING = 5, 1, 1000, 50.0   # 5 bids x $10 = $50 kept resting (Taylor, Dec 25)
 BID_DOLLARS = 10.0                                       # each bid costs at most $10 if fully bought
 # Higher bids (Taylor, Dec 25): 1.5c (98.5 for No, 0.1-cent markets only) and 2c (98 for No), $10 an order.
 #   min_last: our side's last trade at least this (P4); max_sale: no sales at or below this on our side in 72 h (P4);
