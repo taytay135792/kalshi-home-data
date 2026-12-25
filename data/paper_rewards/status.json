@@ -1,13 +1,13 @@
 {
- "updated_utc": "2026-12-25 14:46:39",
+ "updated_utc": "2026-12-25 15:01:14",
  "dry": false,
  "resting": [
   34,
   41,
   42
  ],
- "checks_per_second_since_start": 0.973,
- "slow_checks_over_3s": 0,
+ "checks_per_second_since_start": 0.972,
+ "slow_checks_over_3s": 3,
  "last_screen_utc": "2026-12-25 14:46:32",
  "screen": {
   "programs": 7837,
