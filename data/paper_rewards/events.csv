@@ -141,3 +141,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-25 22:06:24,57,KXRAINNYE-31DEC26-SFO,warning,C5: bids ahead of us at 1c fell 2209 -> 1100 within an hour (cancel if it lasts 3 min)
 2026-12-25 22:09:24,57,KXRAINNYE-31DEC26-SFO,cancelled,C5: bids ahead of us at 1c fell 2209 -> 1100 within an hour (lasted 3 min)
 2026-12-25 22:37:22,58,KXUSDBRLH-28DEC260900-5P8977,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-26 06:41:11,34,KXUSDARSCCL-26DEC30-T1925,warning,C3: 1057 bid at 97c on the other side (cancel if it lasts 3 min)
+2026-12-26 06:44:11,34,KXUSDARSCCL-26DEC30-T1925,cancelled,C3: 1257 bid at 97c on the other side (lasted 3 min)

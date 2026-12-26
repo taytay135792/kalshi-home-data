@@ -1,9 +1,7 @@
 {
- "updated_utc": "2026-12-26 06:39:30",
+ "updated_utc": "2026-12-26 06:53:54",
  "dry": false,
- "resting": [
-  34
- ],
+ "resting": [],
  "checks_per_second_since_start": 1.0,
  "slow_checks_over_3s": 0,
  "last_screen_utc": "2026-12-26 06:39:23",
