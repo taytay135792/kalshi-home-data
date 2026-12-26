@@ -197,3 +197,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 11:30:21,78,KXBUDLIGHTPOS-03JAN27B-T89P5,warning,C5: bids ahead of us at 1c fell 1690 -> 100 within an hour (cancel if it lasts 3 min)
 2026-12-26 11:33:21,78,KXBUDLIGHTPOS-03JAN27B-T89P5,cancelled,C5: bids ahead of us at 1c fell 1690 -> 0 within an hour (lasted 3 min)
 2026-12-26 11:34:32,83,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 500 at 2c, 926 ahead, est $2.43/day, reward ends 2027-01-01 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
+2026-12-26 11:50:41,81,KXCOORSLIGHTPOS-03JAN27B-T89,warning,C3: other side's best bid rose 54.0c -> 71.0c within an hour (cancel if it lasts 3 min)
+2026-12-26 11:53:41,81,KXCOORSLIGHTPOS-03JAN27B-T89,cancelled,C3: other side's best bid rose 54.0c -> 71.0c within an hour (lasted 3 min)
+2026-12-26 11:54:49,84,KXNBANEXTTEAM-27ADAVIS23-NOP,placed,"YES 1000 at 1c, 2982 ahead, est $1.70/day, reward ends 2027-01-01 05:00:00; Anthony Davis' next team before Feb 12, 2027: New Orleans"
