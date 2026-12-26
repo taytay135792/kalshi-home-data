@@ -185,3 +185,8 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 10:30:32,74,KXALANIPOS-03JAN27B-T155P5,cancelled,est. reward under $0.25/day for 60 min (now $0.10)
 2026-12-26 10:45:27,78,KXBUDLIGHTPOS-03JAN27B-T89P5,placed,"YES 500 at 2c, 1690 ahead, est $1.50/day, reward ends 2027-01-01 05:00:00; Will Bud Light’s POS spend index be above 89.5 for December 2026?"
 2026-12-26 10:52:16,73,KXJEFFRIESVOTES-27FEB01-AL255,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-26 10:58:11,79,KXMILEAD-26AUG17-A37500,placed,"YES 1000 at 1c, 1004 ahead, est $1.24/day, reward ends 2026-12-28 05:00:00; Will the number of lead and galvanized-previously-connected-to-lead (GPCL) service lines fully replaced statewide by Michigan community water supplies, as compiled and published by EGLE from the annual service line replacement reports required by Michigan's Lead and Copper Rule be above 37500 in 2026?"
+2026-12-26 11:00:02,75,KXRAINNYE-31DEC26-ICT,warning,C5: bids ahead of us at 1c fell 4251 -> 2125 within an hour (cancel if it lasts 3 min)
+2026-12-26 11:03:02,75,KXRAINNYE-31DEC26-ICT,cancelled,C5: bids ahead of us at 1c fell 4251 -> 2125 within an hour (lasted 3 min)
+2026-12-26 11:04:46,80,KXRAINNYE-31DEC26-ONT,placed,"NO 1000 at 1c, 1235 ahead, est $1.18/day, reward ends 2026-12-28 05:00:00; Will it rain in Ontario, CA on New Year's Eve?"
+2026-12-26 11:07:21,80,KXRAINNYE-31DEC26-ONT,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
