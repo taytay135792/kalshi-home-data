@@ -163,3 +163,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 08:35:02,69,KXCASINOADS-10JAN27-T83P5,warning,C3: other side's best bid rose 90.0c -> 92.0c within an hour (cancel if it lasts 3 min)
 2026-12-26 08:38:03,69,KXCASINOADS-10JAN27-T83P5,cancelled,C3: other side's best bid rose 90.0c -> 95.0c within an hour (lasted 3 min)
 2026-12-26 08:38:47,70,KXRAINNYE-31DEC26-DSM,placed,"YES 1000 at 1c, 1100 ahead, est $1.42/day, reward ends 2026-12-28 05:00:00; Will it rain in Des Moines on New Year's Eve?"
+2026-12-26 08:49:03,65,KXYTVIEWSHIGH-POS27JAN-9.5M,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
+2026-12-26 08:52:03,65,KXYTVIEWSHIGH-POS27JAN-9.5M,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
+2026-12-26 08:54:54,71,KXTGTCC-05JAN27B-T96,placed,"NO 500 at 2c, 1051 ahead, est $2.20/day, reward ends 2026-12-28 05:00:00; Will the Target credit card spend index for the United States be above 96 for December 2026?"
