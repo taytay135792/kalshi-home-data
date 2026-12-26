@@ -179,3 +179,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 09:54:55,71,KXTGTCC-05JAN27B-T96,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-26 10:02:06,72,KXHIMSCC-05JAN27B-T106,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-26 10:02:40,70,KXRAINNYE-31DEC26-DSM,cancelled,C3: other side's best bid rose 93.0c -> 95.0c within an hour (lasted 3 min)
+2026-12-26 10:17:53,75,KXRAINNYE-31DEC26-ICT,placed,"YES 1000 at 1c, 4251 ahead, est $1.13/day, reward ends 2026-12-28 05:00:00; Will it rain in Wichita on New Year's Eve?"
