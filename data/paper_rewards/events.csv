@@ -216,3 +216,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 14:55:13,90,KXVENICEHOME-31DEC26-GT1950000,placed,"NO 1000 at 1c, 1002 ahead, est $1.25/day, reward ends 2026-12-30 05:00:00; Above $1.95 million"
 2026-12-26 15:01:05,89,KXSHAKFT-06JAN27-T109P5,warning,C3: other side's best bid rose 90.0c -> 92.0c within an hour (cancel if it lasts 3 min)
 2026-12-26 15:04:05,89,KXSHAKFT-06JAN27-T109P5,cancelled,C3: other side's best bid rose 90.0c -> 92.0c within an hour (lasted 3 min)
+2026-12-26 15:37:47,80,KXRAINNYE-31DEC26-ONT,warning,C3: other side's best bid rose 93.0c -> 95.0c within an hour (cancel if it lasts 3 min)
