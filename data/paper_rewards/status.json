@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-26 15:12:08",
+ "updated_utc": "2026-12-26 15:27:08",
  "dry": false,
  "resting": [
   80,
@@ -9,7 +9,7 @@
  ],
  "checks_per_second_since_start": 0.99,
  "slow_checks_over_3s": 1,
- "last_screen_utc": "2026-12-26 15:09:15",
+ "last_screen_utc": "2026-12-26 15:24:15",
  "screen": {
   "programs": 7859,
   "skipped": "30 placements today (safety cap)"
