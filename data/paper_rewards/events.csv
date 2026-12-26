@@ -156,3 +156,10 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 08:20:11,64,KXRAINNYE-31DEC26-SJC,warning,C5: bids ahead of us at 1c fell 1533 -> 733 within an hour (cancel if it lasts 3 min)
 2026-12-26 08:20:51,67,KXBROADLINEADS-10JAN27-T112P5,placed,"NO 500 at 2c, 905 ahead, est $2.53/day, reward ends 2026-12-29 05:00:00; Broadline Retail ad spend index above 112.5 for December 2026?"
 2026-12-26 08:23:12,64,KXRAINNYE-31DEC26-SJC,cancelled,C5: bids ahead of us at 1c fell 1533 -> 733 within an hour (lasted 3 min)
+2026-12-26 08:26:57,68,KXHDCC-05JAN27B-T93P5,placed,"NO 500 at 2c, 2680 ahead, est $1.12/day, reward ends 2026-12-28 05:00:00; Will the The Home Depot credit card spend index for the United States be above 93.5 for December 2026?"
+2026-12-26 08:27:04,68,KXHDCC-05JAN27B-T93P5,warning,C5: bids ahead of us at 1c fell 2430 -> 1089 within an hour (cancel if it lasts 3 min)
+2026-12-26 08:30:04,68,KXHDCC-05JAN27B-T93P5,cancelled,C5: bids ahead of us at 1c fell 2430 -> 1034 within an hour (lasted 3 min)
+2026-12-26 08:33:02,69,KXCASINOADS-10JAN27-T83P5,placed,"YES 1000 at 1c, 2000 ahead, est $1.77/day, reward ends 2026-12-29 05:00:00; Casino ad spend index above 83.5 for December 2026?"
+2026-12-26 08:35:02,69,KXCASINOADS-10JAN27-T83P5,warning,C3: other side's best bid rose 90.0c -> 92.0c within an hour (cancel if it lasts 3 min)
+2026-12-26 08:38:03,69,KXCASINOADS-10JAN27-T83P5,cancelled,C3: other side's best bid rose 90.0c -> 95.0c within an hour (lasted 3 min)
+2026-12-26 08:38:47,70,KXRAINNYE-31DEC26-DSM,placed,"YES 1000 at 1c, 1100 ahead, est $1.42/day, reward ends 2026-12-28 05:00:00; Will it rain in Des Moines on New Year's Eve?"
