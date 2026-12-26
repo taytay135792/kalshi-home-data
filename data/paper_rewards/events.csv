@@ -210,3 +210,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 13:58:35,79,KXMILEAD-26AUG17-A37500,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-26 14:05:24,86,KXC4POS-03JAN27B-T143,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-26 14:12:06,85,KXSNOWNYE-31DEC26-SGF,warning,C3: other side's best bid rose 90.0c -> 92.0c within an hour (cancel if it lasts 3 min)
+2026-12-26 14:15:06,85,KXSNOWNYE-31DEC26-SGF,cancelled,C3: other side's best bid rose 90.0c -> 94.0c within an hour (lasted 3 min)
