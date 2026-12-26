@@ -166,3 +166,10 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 08:49:03,65,KXYTVIEWSHIGH-POS27JAN-9.5M,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
 2026-12-26 08:52:03,65,KXYTVIEWSHIGH-POS27JAN-9.5M,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
 2026-12-26 08:54:54,71,KXTGTCC-05JAN27B-T96,placed,"NO 500 at 2c, 1051 ahead, est $2.20/day, reward ends 2026-12-28 05:00:00; Will the Target credit card spend index for the United States be above 96 for December 2026?"
+2026-12-26 08:55:19,67,KXBROADLINEADS-10JAN27-T112P5,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
+2026-12-26 08:55:19,67,KXBROADLINEADS-10JAN27-T112P5,warning,P4: other side bids 96c (over 95c) (cancel if it lasts 3 min)
+2026-12-26 08:55:22,67,KXBROADLINEADS-10JAN27-T112P5,cancelled,P5/buyer: other side bids 97c
+2026-12-26 08:56:24,72,KXHIMSCC-05JAN27B-T106,placed,"YES 1000 at 1c, 1000 ahead, est $2.08/day, reward ends 2026-12-28 05:00:00; Will the Hims & Hers Health credit card spend index for the United States be above 106 for December 2026?"
+2026-12-26 09:01:13,63,KXMOUNTAINDEWPOS-03JAN27B-T94,warning,C5: bids ahead of us at 1c fell 2007 -> 1002 within an hour (cancel if it lasts 3 min)
+2026-12-26 09:04:13,63,KXMOUNTAINDEWPOS-03JAN27B-T94,cancelled,C5: bids ahead of us at 1c fell 2007 -> 1002 within an hour (lasted 3 min)
+2026-12-26 09:05:10,73,KXJEFFRIESVOTES-27FEB01-AL255,placed,"NO 1000 at 1c, 2017 ahead, est $1.47/day, reward ends 2026-12-28 05:00:00; Will Jeffries get at least 255 votes on the first Speaker ballot?"
