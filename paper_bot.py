@@ -436,7 +436,7 @@ class Bot:
                 if self.soft(b, "C4", f"C4: only {b['ahead']:.0f} ahead of us at 1c", now, prev): continue
             hi = max(h[1] for h in b["ahead_hist"])               # C5 counts only the bids ahead of us
             if hi > 0 and b["ahead"] <= 0.5 * hi:
-                if self.soft(b, "C5", f"C5: bids ahead of us at 1c fell {hi:.0f} -> {b['ahead']:.0f} within an hour", now, prev): continue
+                if self.soft(b, "C5", f"C5: bids ahead of us at {bp:g}c fell {hi:.0f} -> {b['ahead']:.0f} within an hour", now, prev): continue
             if now >= b["close_ts"] - CLOSE_BUFFER_HOURS * 3600:
                 self.end(b, "cancelled", f"C8: within {CLOSE_BUFFER_HOURS} h of close", now); continue
             if now - b["placed_ts"] >= MAX_REST_DAYS * 86400:
