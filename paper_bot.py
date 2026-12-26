@@ -25,6 +25,9 @@ REPO = pathlib.Path(os.environ.get("PAPER_REPO_DIR", "data/paper_rewards"))  # c
 DRY = os.environ.get("PAPER_DRY") == "1"
 RUN_SECONDS = float(os.environ.get("PAPER_RUN_SECONDS", "1e9"))
 
+MIDDAY_HOURS, MIDDAY_MAX_OPEN = (11, 16), 3                # 11 AM-4 PM PT: at most 3 bids (bids then earned least; Taylor, Dec 26)
+HOLD_SOFT_HOURS, HOLD_DANGER_HOURS = 2, 24                 # M9: hold after a warning-sign cancel / after real danger (Dec 26)
+DANGER_REASONS = ("sold at our price", "C2", "P5", "C6", "C8")
 MAX_OPEN, PRICE, SIZE, MAX_RESTING = 5, 1, 1000, 50.0   # 5 bids x $10 = $50 kept resting (Taylor, Dec 25)
 BID_DOLLARS = 10.0                                       # each bid costs at most $10 if fully bought
 # Higher bids (Taylor, Dec 25): 1.5c (98.5 for No, 0.1-cent markets only) and 2c (98 for No), $10 an order.
@@ -183,7 +186,9 @@ class Bot:
         resting = sum((b["size"] - b.get("filled", 0)) * b.get("price", PRICE) / 100 for b in open_)
         if resting + BID_DOLLARS > MAX_RESTING + 1e-9: return False, f"${resting:.2f} already resting"
         week = [b for b in self.bids if now - b["placed_ts"] < 7 * 86400 and b.get("filled", 0) > 0]
-        if len(open_) >= MAX_OPEN: return False, "3 bids resting"
+        if len(open_) >= MAX_OPEN: return False, f"{MAX_OPEN} bids resting"
+        if MIDDAY_HOURS[0] <= dt.datetime.fromtimestamp(now, PT).hour < MIDDAY_HOURS[1] and len(open_) >= MIDDAY_MAX_OPEN:
+            return False, f"midday: {MIDDAY_MAX_OPEN} bids resting"
         if len(week) >= 3: return False, "paused: 3 fills in 7 days"
         return True, ""
 
@@ -279,8 +284,14 @@ class Bot:
         for i in range(0, len(tks), 100):
             for m in (get("markets", tickers=",".join(tks[i:i + 100]), limit=1000) or {}).get("markets", []): mk[m["ticker"]] = m
         open_events = {b["event"] for b in self.bids if b["status"] == "resting" or b.get("filled", 0) > 0}
-        recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < 24 * 3600
-                         and not str(b.get("reason", "")).startswith(("rested", "bot stopping"))}   # the 7-day cap and restarts do not trigger M9
+        def hold_h(b):                                     # M9: 24 h after real danger, 2 h after a warning sign; none after restarts / 7-day cap
+            r = str(b.get("reason", ""))
+            if r.startswith(("rested", "bot stopping")): return 0
+            return HOLD_DANGER_HOURS if r.startswith(DANGER_REASONS) else HOLD_SOFT_HOURS
+        recent_cancel = {b["ticker"] for b in self.bids if b["status"] != "resting" and now - (b.get("ended_ts") or 0) < hold_h(b) * 3600}
+        earned = {}                                        # what each market already earned us this reward period
+        for b in self.bids:
+            if b.get("reward_end_ts", 0) > now: earned[b["ticker"]] = earned.get(b["ticker"], 0) + b.get("est_earned", 0)
         final = []
         top = {}                                           # the 60 best market sides, with all their price options
         for c in cands: top[(c["t"], c["side"])] = max(top.get((c["t"], c["side"]), 0), c["est"])
@@ -289,7 +300,7 @@ class Bot:
             m = mk.get(c["t"])
             if not m or m.get("status") != "active": continue
             if m["event_ticker"] in open_events: continue          # one bid per event
-            if c["t"] in recent_cancel: continue                   # cancelled by a rule in the last 24 h: don't re-place
+            if c["t"] in recent_cancel: continue                   # M9 hold (2 h or 24 h)
             close = ts(m["close_time"])
             if close - now < (CLOSE_BUFFER_HOURS + 24) * 3600 or ts(c["prog"]["end_date"]) > close - CLOSE_BUFFER_HOURS * 3600: continue   # M7 / C8 proxy
             last = cents(m.get("last_price_dollars") or 0)
@@ -323,7 +334,8 @@ class Bot:
             kept.append(c)
         final = kept
         info["pass_all"] = len(final)
-        final.sort(key=lambda c: (round(c["fam_risk"], 2), 0 if c["ahead"] >= 300 else 1, -c["est"], -c["close"]))
+        for c in final: c["earned"] = earned.get(c["t"], 0)
+        final.sort(key=lambda c: (0 if c["earned"] > 0.005 else 1, round(c["fam_risk"], 2), 0 if c["ahead"] >= 300 else 1, -c["est"], -c["close"]))   # winners first
         self.cands = final; self.screen_info = info
         now = time.time()
         for c in final:
@@ -430,13 +442,13 @@ class Bot:
             if opp.get(97, 0) >= 1000:
                 if self.soft(b, "C3a", f"C3: {opp[97]:.0f} bid at 97c on the other side", now, prev): continue
             lo = min(h[1] for h in b["opp_hist"])
-            if ob_best - lo >= 2 and now - b["placed_ts"] > 60:
+            if ob_best - lo >= 3 and now - b["placed_ts"] > 60:
                 if self.soft(b, "C3b", f"C3: other side's best bid rose {lo}c -> {ob_best}c within an hour", now, prev): continue
-            if not half and b["ahead"] < 200:
-                if self.soft(b, "C4", f"C4: only {b['ahead']:.0f} ahead of us at 1c", now, prev): continue
-            hi = max(h[1] for h in b["ahead_hist"])               # C5 counts only the bids ahead of us
-            if hi > 0 and b["ahead"] <= 0.5 * hi:
-                if self.soft(b, "C5", f"C5: bids ahead of us at {bp:g}c fell {hi:.0f} -> {b['ahead']:.0f} within an hour", now, prev): continue
+            front = b["ahead"] + (sum(mine_above.values()) if half else 0)   # 1c: bids ahead at 1c (as before); 1.5/2c: also bids above
+            if front < 200:                                       # C4: too few bids in front of ours
+                if self.soft(b, "C4", f"C4: only {front:.0f} in front of us at {bp:g}c" + (" or above" if half else ""), now, prev): continue
+            # C5 (Dec 26): bids ahead of us that are simply pulled no longer cancel; bids ahead taken by sales already
+            # cancel at once ("sold at our price" above)
             if now >= b["close_ts"] - CLOSE_BUFFER_HOURS * 3600:
                 self.end(b, "cancelled", f"C8: within {CLOSE_BUFFER_HOURS} h of close", now); continue
             if now - b["placed_ts"] >= MAX_REST_DAYS * 86400:
