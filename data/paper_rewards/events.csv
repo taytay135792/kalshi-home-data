@@ -200,3 +200,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 11:50:41,81,KXCOORSLIGHTPOS-03JAN27B-T89,warning,C3: other side's best bid rose 54.0c -> 71.0c within an hour (cancel if it lasts 3 min)
 2026-12-26 11:53:41,81,KXCOORSLIGHTPOS-03JAN27B-T89,cancelled,C3: other side's best bid rose 54.0c -> 71.0c within an hour (lasted 3 min)
 2026-12-26 11:54:49,84,KXNBANEXTTEAM-27ADAVIS23-NOP,placed,"YES 1000 at 1c, 2982 ahead, est $1.70/day, reward ends 2027-01-01 05:00:00; Anthony Davis' next team before Feb 12, 2027: New Orleans"
+2026-12-26 12:34:34,83,KXCOCACOLAPOS-03JAN27B-T104,cancelled,est. reward under $0.25/day for 60 min (now $0.09)
+2026-12-26 12:35:23,85,KXSNOWNYE-31DEC26-SGF,placed,"YES 1000 at 1c, 4700 ahead, est $1.25/day, reward ends 2026-12-28 05:00:00; Will it snow in Springfield, MO on New Year's Eve?"
