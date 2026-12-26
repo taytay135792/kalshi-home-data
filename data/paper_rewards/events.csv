@@ -219,3 +219,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 15:37:47,80,KXRAINNYE-31DEC26-ONT,warning,C3: other side's best bid rose 93.0c -> 95.0c within an hour (cancel if it lasts 3 min)
 2026-12-26 15:46:04,80,KXRAINNYE-31DEC26-ONT,cancelled,C3: other side's best bid rose 88.0c -> 91.0c within an hour (lasted 3 min)
 2026-12-26 15:56:03,90,KXVENICEHOME-31DEC26-GT1950000,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-26 15:57:36,88,KXPEPSIPOS-03JAN27B-T103P5,warning,C3: other side's best bid rose 84.0c -> 86.0c within an hour (cancel if it lasts 3 min)
+2026-12-26 16:00:36,88,KXPEPSIPOS-03JAN27B-T103P5,cancelled,C3: other side's best bid rose 84.0c -> 86.0c within an hour (lasted 3 min)
