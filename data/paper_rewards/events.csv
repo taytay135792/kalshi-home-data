@@ -294,3 +294,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 14:06:27,116,KXESPNAPP-07JAN27-T108,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-27 14:07:19,120,KXMOUNTAINDEWPOS-03JAN27B-T100,placed,"YES 1000 at 1c, 3543 ahead, est $1.50/day, reward ends 2027-01-01 05:00:00; Will Mountain Dew’s POS spend index be above 100 for December 2026?"
 2026-12-27 14:33:02,115,KXFANDUELAPP-07JAN27-T50P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 14:44:52,118,KXMONSTERPOS-03JAN27B-T112P5,warning,P4: other side bids 96c (over 95c) (cancel if it lasts 3 min)
+2026-12-27 14:47:21,117,KXC4POS-03JAN27B-T139P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 14:47:52,118,KXMONSTERPOS-03JAN27B-T112P5,cancelled,P4: other side bids 96c (over 95c) (lasted 3 min)
