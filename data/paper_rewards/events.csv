@@ -257,3 +257,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 11:14:44,105,KXEPLSTANDINGS-27MUN-27MAY02,placed,"NO 1000 at 1c, 2100 ahead, est $1.22/day, reward ends 2026-12-30 05:00:00; Will Manchester United rank in the top 17 before May 2, 2027?"
 2026-12-27 11:19:44,103,KXGTA6UNITS-01MAR27-T60000000,cancelled,C6: 1171 traded in 10 min vs 126 in the 6 h before
 2026-12-27 11:21:21,100,KXBTCPRICE-40000-27JAN03,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 11:35:48,106,KXMOUNTAINDEWPOS-03JAN27B-T99,placed,"YES 500 at 2c, 1500 ahead, est $1.65/day, reward ends 2027-01-01 05:00:00; Will Mountain Dew’s POS spend index be above 99 for December 2026?"
+2026-12-27 11:36:57,104,KXENERGYARRAY-10JAN27-T113P5,warning,C4: only 115 in front of us at 2c or above (cancel if it lasts 3 min)
