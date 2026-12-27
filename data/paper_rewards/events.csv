@@ -244,3 +244,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 10:04:41,98,KXCOORSLIGHTPOS-03JAN27B-T91P5,warning,C3: other side's best bid rose 85.0c -> 88.0c within an hour (cancel if it lasts 3 min)
 2026-12-27 10:05:17,100,KXBTCPRICE-40000-27JAN03,placed,"YES 1000 at 1c, 4000 ahead, est $1.40/day, reward ends 2026-12-29 05:00:00; Will Bitcoin be below $40,000 by Jan 3, 2027 at 11:59 PM ET?"
 2026-12-27 10:06:04,96,KXCOCACOLAPOS-03JAN27B-T104,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 10:07:41,98,KXCOORSLIGHTPOS-03JAN27B-T91P5,cancelled,C3: other side's best bid rose 85.0c -> 88.0c within an hour (lasted 3 min)
+2026-12-27 10:12:03,101,KXJOINCLUB-27SEP01EHAALAND-RMA,placed,"YES 500 at 2c, 3055 ahead, est $1.00/day, reward ends 2026-12-30 05:00:00; Where will Erling Haaland go next?"
+2026-12-27 10:13:08,102,KXSPRITEPOS-03JAN27B-T99P5,placed,"YES 500 at 2c, 1015 ahead, est $2.09/day, reward ends 2027-01-01 05:00:00; Will Sprite’s POS spend index be above 99.5 for December 2026?"
+2026-12-27 10:21:54,97,KXMILLERLITEPOS-03JAN27B-T94P5,warning,C4: only 151 in front of us at 2c or above (cancel if it lasts 3 min)
