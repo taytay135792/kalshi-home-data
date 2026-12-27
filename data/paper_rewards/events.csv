@@ -267,3 +267,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 11:41:02,109,KXALANIPOS-03JAN27B-T155P5,placed,"YES 500 at 2c, 1711 ahead, est $1.62/day, reward ends 2027-01-01 05:00:00; Will Alani Nu’s POS spend index be above 155.5 for December 2026?"
 2026-12-27 11:49:17,107,KXCOORSLIGHTPOS-03JAN27B-T89,cancelled,C6: 563 traded in 10 min vs 0 in the 6 h before
 2026-12-27 11:50:19,110,KXBUDLIGHTPOS-03JAN27B-T84,placed,"NO 1000 at 1c, 2300 ahead, est $2.12/day, reward ends 2027-01-01 05:00:00; Will Bud Light’s POS spend index be above 84 for December 2026?"
+2026-12-27 12:20:52,108,KXPEPSIPOS-03JAN27B-T103P5,warning,C3: other side's best bid rose 90.0c -> 93.0c within an hour (cancel if it lasts 3 min)
