@@ -289,3 +289,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 13:34:31,117,KXC4POS-03JAN27B-T139P5,placed,"YES 500 at 2c, 1779 ahead, est $1.57/day, reward ends 2027-01-01 05:00:00; Will C4 Energy’s POS spend index be above 139.5 for December 2026?"
 2026-12-27 13:43:09,110,KXBUDLIGHTPOS-03JAN27B-T84,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-27 13:44:10,118,KXMONSTERPOS-03JAN27B-T112P5,placed,"YES 500 at 2c, 2587 ahead, est $1.16/day, reward ends 2027-01-01 05:00:00; Will Monster Energy Drinks’s POS spend index be above 112.5 for December 2026?"
+2026-12-27 14:05:14,109,KXALANIPOS-03JAN27B-T155P5,cancelled,est. reward under $0.25/day for 60 min (now $0.09)
+2026-12-27 14:06:03,119,KXBTCPRICE-40000-27JAN03,placed,"YES 1000 at 1c, 1000 ahead, est $3.39/day, reward ends 2026-12-29 05:00:00; Will Bitcoin be below $40,000 by Jan 3, 2027 at 11:59 PM ET?"
+2026-12-27 14:06:27,116,KXESPNAPP-07JAN27-T108,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 14:07:19,120,KXMOUNTAINDEWPOS-03JAN27B-T100,placed,"YES 1000 at 1c, 3543 ahead, est $1.50/day, reward ends 2027-01-01 05:00:00; Will Mountain Dew’s POS spend index be above 100 for December 2026?"
