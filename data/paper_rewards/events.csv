@@ -223,3 +223,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 16:00:36,88,KXPEPSIPOS-03JAN27B-T103P5,cancelled,C3: other side's best bid rose 84.0c -> 86.0c within an hour (lasted 3 min)
 2026-12-26 23:32:35,87,KXSPRITEPOS-03JAN27B-T99P5,warning,C4: only 197 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-27 00:29:26,87,KXSPRITEPOS-03JAN27B-T99P5,cancelled,C4: only 70 in front of us at 2c or above (lasted 3 min)
+2026-12-27 08:01:53,91,KXALANIPOS-03JAN27B-T155P5,placed,"YES 1000 at 1c, 2510 ahead, est $2.02/day, reward ends 2027-01-01 05:00:00; Will Alani Nu’s POS spend index be above 155.5 for December 2026?"
+2026-12-27 08:01:54,92,KXRAINMINM-27JAN-2,placed,"YES 1000 at 1c, 1097 ahead, est $1.29/day, reward ends 2027-01-01 05:00:00; Rain in Minneapolis in Jan 2027?"
+2026-12-27 08:03:18,93,KXMIAHOME-31DEC26-GT670000,placed,"YES 1000 at 1c, 1096 ahead, est $1.31/day, reward ends 2026-12-29 05:00:00; Above $670,000"
+2026-12-27 08:04:26,94,KXTGTFT-06JAN27-T102,placed,"NO 1000 at 1c, 2280 ahead, est $1.06/day, reward ends 2026-12-30 05:00:00; Will Target’s foot traffic growth index be above 102 for December 2026?"
