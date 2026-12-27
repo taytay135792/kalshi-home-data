@@ -232,3 +232,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 08:50:05,92,KXRAINMINM-27JAN-2,warning,C3: other side's best bid rose 88.0c -> 91.0c within an hour (cancel if it lasts 3 min)
 2026-12-27 09:03:20,93,KXMIAHOME-31DEC26-GT670000,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-27 09:04:53,96,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 1000 at 1c, 3017 ahead, est $1.58/day, reward ends 2027-01-01 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
+2026-12-27 09:08:14,91,KXALANIPOS-03JAN27B-T155P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-27 09:08:20,95,KXKRCC-05JAN27B-T89P5,cancelled,est. reward under $0.25/day for 60 min (now $0.04)
