@@ -299,3 +299,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 14:47:52,118,KXMONSTERPOS-03JAN27B-T112P5,cancelled,P4: other side bids 96c (over 95c) (lasted 3 min)
 2026-12-27 17:59:46,120,KXMOUNTAINDEWPOS-03JAN27B-T100,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2026-12-27 18:02:47,120,KXMOUNTAINDEWPOS-03JAN27B-T100,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2026-12-27 18:24:14,119,KXBTCPRICE-40000-27JAN03,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
