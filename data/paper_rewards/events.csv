@@ -251,3 +251,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 10:23:01,102,KXSPRITEPOS-03JAN27B-T99P5,warning,C4: only 197 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-27 10:32:36,97,KXMILLERLITEPOS-03JAN27B-T94P5,cancelled,C4: only 151 in front of us at 2c or above (lasted 3 min)
 2026-12-27 10:37:16,99,KXRAINCLTM-27JAN-2,cancelled,est. reward under $0.25/day for 60 min (now $0.12)
+2026-12-27 10:39:42,102,KXSPRITEPOS-03JAN27B-T99P5,cancelled,C4: only 70 in front of us at 2c or above (lasted 3 min)
+2026-12-27 10:41:36,103,KXGTA6UNITS-01MAR27-T60000000,placed,"NO 1000 at 1c, 5274 ahead, est $2.26/day, reward ends 2027-01-01 05:00:00; GTA VI · 60 million+ sold-in units before Mar 2027?"
