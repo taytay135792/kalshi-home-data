@@ -284,3 +284,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 13:02:41,114,KXZYNPOS-03JAN27B-T83,cancelled,C4: only 5 in front of us at 2c or above (lasted 3 min)
 2026-12-27 13:04:10,115,KXFANDUELAPP-07JAN27-T50P5,placed,"NO 1000 at 1c, 5452 ahead, est $1.08/day, reward ends 2026-12-30 05:00:00; Will FanDuel’s app download growth index be above 50.5 for December 2026?"
 2026-12-27 13:04:10,116,KXESPNAPP-07JAN27-T108,placed,"YES 1000 at 1c, 1076 ahead, est $1.79/day, reward ends 2026-12-30 05:00:00; Will ESPN’s app download growth index be above 108 for December 2026?"
+2026-12-27 13:10:30,116,KXESPNAPP-07JAN27-T108,warning,C3: 1021 bid at 97c on the other side (cancel if it lasts 3 min)
