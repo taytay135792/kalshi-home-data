@@ -222,3 +222,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-26 15:57:36,88,KXPEPSIPOS-03JAN27B-T103P5,warning,C3: other side's best bid rose 84.0c -> 86.0c within an hour (cancel if it lasts 3 min)
 2026-12-26 16:00:36,88,KXPEPSIPOS-03JAN27B-T103P5,cancelled,C3: other side's best bid rose 84.0c -> 86.0c within an hour (lasted 3 min)
 2026-12-26 23:32:35,87,KXSPRITEPOS-03JAN27B-T99P5,warning,C4: only 197 in front of us at 2c or above (cancel if it lasts 3 min)
+2026-12-27 00:29:26,87,KXSPRITEPOS-03JAN27B-T99P5,cancelled,C4: only 70 in front of us at 2c or above (lasted 3 min)
