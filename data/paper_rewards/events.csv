@@ -349,3 +349,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 15:34:00,140,KXTSAXMASPEAKDAY-26-26DEC27,fill,1000 of our 1000 filled at 1c (total 1000)
 2026-12-28 15:34:00,140,KXTSAXMASPEAKDAY-26-26DEC27,filled,sold at our price: 2500 traded at 1c or less on our side; 1000 filled
 2026-12-28 15:44:02,141,KXNBANEXTTEAM-27ADAVIS23-TOR,placed,"YES 1000 at 1c, 2084 ahead, est $2.24/day, reward ends 2026-12-30 05:00:00; Anthony Davis' next team before Feb 12, 2027: Toronto"
+2026-12-28 16:14:28,137,KXUALCC-05JAN27B-T97P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 16:15:32,142,KXDELIVARRAY-10JAN27-T109,placed,"YES 500 at 2c, 2102 ahead, est $1.34/day, reward ends 2027-01-01 05:00:00; Will the Order Delivery Apps Array level be above 109 for December 2026?"
