@@ -313,3 +313,8 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 10:48:01,127,KXCOORSLIGHTPOS-03JAN27B-T91P5,cancelled,C4: only 151 in front of us at 2c or above (lasted 3 min)
 2026-12-28 10:48:47,128,KXDRPEPPERPOS-03JAN27B-T99P5,placed,"YES 1000 at 1c, 5005 ahead, est $1.17/day, reward ends 2027-01-01 05:00:00; Will Dr. Pepper’s POS spend index be above 99.5 for December 2026?"
 2026-12-28 10:51:23,126,KXONPOS-03JAN27B-T122P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 11:04:27,129,KXNFLXAPP-07JAN27-T53,placed,"NO 1000 at 1c, 2532 ahead, est $1.63/day, reward ends 2027-01-01 05:00:00; Will Netflix’s app download growth index be above 53 for December 2026?"
+2026-12-28 11:06:34,129,KXNFLXAPP-07JAN27-T53,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-28 11:06:34,129,KXNFLXAPP-07JAN27-T53,warning,C3: other side's best bid rose 87.0c -> 90.0c within an hour (cancel if it lasts 3 min)
+2026-12-28 11:07:52,128,KXDRPEPPERPOS-03JAN27B-T99P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-28 11:09:34,129,KXNFLXAPP-07JAN27-T53,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
