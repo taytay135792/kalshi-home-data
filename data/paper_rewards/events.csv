@@ -375,3 +375,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 18:08:40,149,KXDGCC-05JAN27B-T87,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
 2026-12-28 18:10:05,149,KXDGCC-05JAN27B-T87,warning,C4: only 112 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-28 18:11:40,149,KXDGCC-05JAN27B-T87,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
+2026-12-28 18:54:41,148,KXESPNAPP-07JAN27-T87P5,warning,C4: only 80 in front of us at 2c or above (cancel if it lasts 3 min)
+2026-12-28 18:57:42,148,KXESPNAPP-07JAN27-T87P5,cancelled,C4: only 80 in front of us at 2c or above (lasted 3 min)
+2026-12-28 19:00:56,150,KXTGTCC-05JAN27B-T94P5,cancelled,est. reward under $0.25/day for 60 min (now $0.03)
