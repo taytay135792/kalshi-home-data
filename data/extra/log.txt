@@ -1,7 +1,7 @@
-00:02:12 targets: 28 cities, 51 states, 79 region ids
-00:02:12 zillow raw State: 50 regions
-00:02:17 zillow raw City: 26 regions
-00:02:17 zillow raw Metro: 1 regions
-00:02:22 zillow raw Neighborhood: 2 regions
-00:02:22 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv: 52 KB
-00:02:23 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_month.csv: 53 KB
+00:12:04 targets: 28 cities, 51 states, 79 region ids
+00:12:05 zillow raw State: 50 regions
+00:12:09 zillow raw City: 26 regions
+00:12:10 zillow raw Metro: 1 regions
+00:13:32 zillow raw Neighborhood: 2 regions
+00:13:32 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv: 52 KB
+00:13:32 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_month.csv: 53 KB
