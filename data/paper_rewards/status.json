@@ -1,19 +1,16 @@
 {
- "updated_utc": "2026-12-28 14:50:13",
+ "updated_utc": "2026-12-28 15:04:45",
  "dry": false,
- "resting": [
-  121
- ],
- "checks_per_second_since_start": 0.896,
+ "resting": [],
+ "checks_per_second_since_start": 0.91,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-28 14:49:22",
+ "last_screen_utc": "2026-12-28 15:04:24",
  "screen": {
-  "programs": 6712,
-  "pass_M1_M6": 3826,
+  "programs": 6630,
+  "pass_M1_M6": 3753,
   "pass_book": 35,
   "1.5c: whole-cent market": 4,
-  "2c: recent low sales": 1,
-  "2c: not 25% better": 6,
+  "2c: not 25% better": 5,
   "family_skipped": 6,
   "pass_all": 0
  }
