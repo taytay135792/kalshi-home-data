@@ -1,10 +1,10 @@
 # Home-value paper market making
-Updated 2026-12-28 02:12 UTC
+Updated 2026-12-28 02:27 UTC
 
 - Markets tracked (ZHVI): 738; with a fair price: 738
-- Fills: 93 (558 bought, 125 sold; round-trip share 37%)
+- Fills: 94 (568 bought, 125 sold; round-trip share 36%)
 - Settled P&L: $0.00 over 0 markets / 0 events (0 events positive)
-- Open positions: 49, marked to our fair price: $171.18
+- Open positions: 49, marked to our fair price: $175.98
 - Calibrated against Kalshi settlements: yes
 
 Rules: quote fair ±4c when fair is 5%-95%, 10/fill, cap 50/market, maker fee charged.
