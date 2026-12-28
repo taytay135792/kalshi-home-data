@@ -328,3 +328,11 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 12:50:05,128,KXDRPEPPERPOS-03JAN27B-T99P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-28 12:51:22,133,KXUBEREAPP-07JAN27-T92,placed,"NO 500 at 2c, 1866 ahead, est $1.46/day, reward ends 2027-01-01 05:00:00; Will Uber Eats’s app download growth index be above 92 for December 2026?"
 2026-12-28 13:06:40,124,KXZYNPOS-03JAN27B-T84,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-28 14:36:11,133,KXUBEREAPP-07JAN27-T92,warning,C3: other side's best bid rose 78.0c -> 81.0c within an hour (cancel if it lasts 3 min)
+2026-12-28 14:39:09,133,KXUBEREAPP-07JAN27-T92,cancelled,C3: other side's best bid rose 78.0c -> 84.0c within an hour (lasted 3 min)
+2026-12-28 14:40:29,134,KXMONSTERPOS-03JAN27B-T99P5,placed,"NO 1000 at 1c, 1809 ahead, est $1.82/day, reward ends 2027-01-01 05:00:00; Will Monster Energy Drinks’s POS spend index be above 99.5 for December 2026?"
+2026-12-28 14:43:46,134,KXMONSTERPOS-03JAN27B-T99P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-28 14:45:20,124,KXZYNPOS-03JAN27B-T84,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 14:45:23,132,KXVELOPOS-03JAN27B-T209,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 14:45:39,123,KXNBANEXTTEAM-27ADAVIS23-POR,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 14:46:47,134,KXMONSTERPOS-03JAN27B-T99P5,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
