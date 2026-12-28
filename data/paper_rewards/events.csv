@@ -348,3 +348,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 15:33:59,140,KXTSAXMASPEAKDAY-26-26DEC27,warning,C4: only 78 in front of us at 1c (cancel if it lasts 3 min)
 2026-12-28 15:34:00,140,KXTSAXMASPEAKDAY-26-26DEC27,fill,1000 of our 1000 filled at 1c (total 1000)
 2026-12-28 15:34:00,140,KXTSAXMASPEAKDAY-26-26DEC27,filled,sold at our price: 2500 traded at 1c or less on our side; 1000 filled
+2026-12-28 15:44:02,141,KXNBANEXTTEAM-27ADAVIS23-TOR,placed,"YES 1000 at 1c, 2084 ahead, est $2.24/day, reward ends 2026-12-30 05:00:00; Anthony Davis' next team before Feb 12, 2027: Toronto"
