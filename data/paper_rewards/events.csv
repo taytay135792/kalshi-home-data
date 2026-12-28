@@ -372,3 +372,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 17:55:48,145,KXNBAFRANCHISECOST-31DEC26LV-B10,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-28 17:57:49,147,KXFASTARRAY-10JAN27-T97,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-28 18:00:52,150,KXTGTCC-05JAN27B-T94P5,placed,"NO 1000 at 1c, 5047 ahead, est $1.14/day, reward ends 2027-01-01 05:00:00; Will the Target credit card spend index for the United States be above 94.5 for December 2026?"
+2026-12-28 18:08:40,149,KXDGCC-05JAN27B-T87,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
+2026-12-28 18:10:05,149,KXDGCC-05JAN27B-T87,warning,C4: only 112 in front of us at 2c or above (cancel if it lasts 3 min)
+2026-12-28 18:11:40,149,KXDGCC-05JAN27B-T87,cancelled,C1: no bids above 2c left on our side (lasted 3 min)

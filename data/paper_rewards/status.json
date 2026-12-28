@@ -1,24 +1,16 @@
 {
- "updated_utc": "2026-12-28 18:05:22",
+ "updated_utc": "2026-12-28 18:20:03",
  "dry": false,
  "resting": [
   136,
   148,
-  149,
   150
  ],
- "checks_per_second_since_start": 0.961,
+ "checks_per_second_since_start": 0.963,
  "slow_checks_over_3s": 20,
- "last_screen_utc": "2026-12-28 17:59:51",
+ "last_screen_utc": "2026-12-28 18:14:52",
  "screen": {
   "programs": 6525,
-  "pass_M1_M6": 3760,
-  "pass_book": 52,
-  "2c: last trade too low": 1,
-  "1.5c: last trade too low": 1,
-  "1.5c: whole-cent market": 3,
-  "2c: not 25% better": 5,
-  "family_skipped": 4,
-  "pass_all": 1
+  "skipped": "30 placements today (safety cap)"
  }
 }
