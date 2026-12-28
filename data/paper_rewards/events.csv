@@ -300,3 +300,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 17:59:46,120,KXMOUNTAINDEWPOS-03JAN27B-T100,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2026-12-27 18:02:47,120,KXMOUNTAINDEWPOS-03JAN27B-T100,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2026-12-27 18:24:14,119,KXBTCPRICE-40000-27JAN03,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-28 08:19:58,121,KXSPRITEPOS-03JAN27B-T99P5,placed,"YES 1000 at 1c, 1001 ahead, est $1.52/day, reward ends 2027-01-01 05:00:00; Will Sprite’s POS spend index be above 99.5 for December 2026?"
