@@ -301,3 +301,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-27 18:02:47,120,KXMOUNTAINDEWPOS-03JAN27B-T100,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2026-12-27 18:24:14,119,KXBTCPRICE-40000-27JAN03,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-28 08:19:58,121,KXSPRITEPOS-03JAN27B-T99P5,placed,"YES 1000 at 1c, 1001 ahead, est $1.52/day, reward ends 2027-01-01 05:00:00; Will Sprite’s POS spend index be above 99.5 for December 2026?"
+2026-12-28 08:40:05,122,KXMCDCC-05JAN27B-T90P5,placed,"NO 500 at 2c, 2525 ahead, est $1.17/day, reward ends 2027-01-01 05:00:00; Will the McDonald's credit card spend index for the United States be above 90.5 for December 2026?"
+2026-12-28 08:43:09,123,KXNBANEXTTEAM-27ADAVIS23-POR,placed,"YES 1000 at 1c, 1010 ahead, est $2.58/day, reward ends 2026-12-30 05:00:00; Anthony Davis' next team before Feb 12, 2027: Portland"
+2026-12-28 08:43:10,124,KXZYNPOS-03JAN27B-T84,placed,"YES 1000 at 1c, 1157 ahead, est $3.31/day, reward ends 2027-01-01 05:00:00; Will Zyn’s POS spend index be above 84 for December 2026?"
+2026-12-28 08:44:11,125,KXJEFFRIESVOTES-27FEB01-AL255,placed,"NO 1000 at 1c, 2907 ahead, est $1.07/day, reward ends 2027-01-01 05:00:00; Will Jeffries get at least 255 votes on the first Speaker ballot?"
