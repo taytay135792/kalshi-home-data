@@ -321,3 +321,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 11:30:26,130,KXC4POS-03JAN27B-T132P5,placed,"NO 1000 at 1c, 4526 ahead, est $1.20/day, reward ends 2027-01-01 05:00:00; Will C4 Energy’s POS spend index be above 132.5 for December 2026?"
 2026-12-28 11:43:50,130,KXC4POS-03JAN27B-T132P5,warning,C3: other side's best bid rose 86.0c -> 89.0c within an hour (cancel if it lasts 3 min)
 2026-12-28 11:46:50,130,KXC4POS-03JAN27B-T132P5,cancelled,C3: other side's best bid rose 86.0c -> 90.0c within an hour (lasted 3 min)
+2026-12-28 11:47:50,131,KXMOUNTAINDEWPOS-03JAN27B-T95,placed,"NO 1000 at 1c, 5000 ahead, est $1.19/day, reward ends 2027-01-01 05:00:00; Will Mountain Dew’s POS spend index be above 95 for December 2026?"
