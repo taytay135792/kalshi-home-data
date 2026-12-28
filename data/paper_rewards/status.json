@@ -1,22 +1,18 @@
 {
- "updated_utc": "2026-12-28 09:47:09",
+ "updated_utc": "2026-12-28 10:01:40",
  "dry": false,
  "resting": [
   121,
   123,
   124,
-  125
+  125,
+  126
  ],
  "checks_per_second_since_start": 0.998,
  "slow_checks_over_3s": 1,
- "last_screen_utc": "2026-12-28 09:46:14",
+ "last_screen_utc": "2026-12-28 10:01:15",
  "screen": {
   "programs": 6742,
-  "pass_M1_M6": 3826,
-  "pass_book": 17,
-  "1.5c: whole-cent market": 1,
-  "2c: not 25% better": 2,
-  "family_skipped": 2,
-  "pass_all": 0
+  "skipped": "$50.00 already resting"
  }
 }
