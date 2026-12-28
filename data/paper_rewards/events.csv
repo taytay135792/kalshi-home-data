@@ -365,3 +365,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-28 16:57:47,146,KXUBEREAPP-07JAN27-T92,placed,"NO 1000 at 1c, 1752 ahead, est $2.37/day, reward ends 2027-01-01 05:00:00; Will Uber Eats’s app download growth index be above 92 for December 2026?"
 2026-12-28 16:57:47,147,KXFASTARRAY-10JAN27-T97,placed,"NO 1000 at 1c, 1000 ahead, est $3.26/day, reward ends 2027-01-01 05:00:00; Will the Quick Service Restaurants Array level be above 97 for December 2026?"
 2026-12-28 17:04:14,146,KXUBEREAPP-07JAN27-T92,warning,C3: other side's best bid rose 84.0c -> 90.0c within an hour (cancel if it lasts 3 min)
+2026-12-28 17:07:15,146,KXUBEREAPP-07JAN27-T92,cancelled,C3: other side's best bid rose 84.0c -> 90.0c within an hour (lasted 3 min)
+2026-12-28 17:08:19,148,KXESPNAPP-07JAN27-T87P5,placed,"NO 500 at 2c, 1616 ahead, est $1.65/day, reward ends 2026-12-30 05:00:00; Will ESPN’s app download growth index be above 87.5 for December 2026?"
