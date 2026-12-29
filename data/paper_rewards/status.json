@@ -1,12 +1,20 @@
 {
- "updated_utc": "2026-12-29 07:57:38",
+ "updated_utc": "2026-12-29 08:13:12",
  "dry": false,
- "resting": [],
- "checks_per_second_since_start": 1.0,
+ "resting": [
+  151,
+  152,
+  153
+ ],
+ "checks_per_second_since_start": 0.999,
  "slow_checks_over_3s": 0,
- "last_screen_utc": "2026-12-29 07:43:07",
+ "last_screen_utc": "2026-12-29 08:13:06",
  "screen": {
   "programs": 6447,
-  "skipped": "30 placements today (safety cap)"
+  "pass_M1_M6": 3804,
+  "pass_book": 36,
+  "2c: not 25% better": 1,
+  "family_skipped": 2,
+  "pass_all": 1
  }
 }
