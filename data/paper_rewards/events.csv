@@ -433,3 +433,8 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 14:36:04,173,KXCOSTCC-05JAN27B-T95P5,placed,"NO 1000 at 1c, 2001 ahead, est $1.86/day, reward ends 2027-01-01 05:00:00; Will the Costco credit card spend index for the United States be above 95.5 for December 2026?"
 2026-12-29 16:20:18,173,KXCOSTCC-05JAN27B-T95P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-29 16:21:57,174,KXSANTAMONICAHOME-31DEC26-GT2750000,placed,"YES 1000 at 1c, 2520 ahead, est $2.13/day, reward ends 2027-01-01 05:00:00; Above $2.75 million"
+2026-12-29 16:35:57,174,KXSANTAMONICAHOME-31DEC26-GT2750000,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-29 16:39:13,170,KXMOUNTAINDEWPOS-03JAN27B-T96,cancelled,est. reward under $0.25/day for 60 min (now $0.09)
+2026-12-29 16:40:07,172,KXSBUXCC-05JAN27B-T96,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-29 16:41:27,175,KXTEMUCC-05JAN27B-T111,placed,"YES 1000 at 1c, 2000 ahead, est $1.64/day, reward ends 2027-01-01 05:00:00; Will the Temu credit card spend index for the United States be above 111 for December 2026?"
+2026-12-29 16:43:29,176,KXMEAD-27JAN-A1037,placed,"NO 1000 at 1c, 4213 ahead, est $1.92/day, reward ends 2027-01-01 05:00:00; Will Lake Mead's end-of-month water elevation be above 1037 feet in Jan 2027?"
