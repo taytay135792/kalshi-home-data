@@ -440,3 +440,15 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 16:43:29,176,KXMEAD-27JAN-A1037,placed,"NO 1000 at 1c, 4213 ahead, est $1.92/day, reward ends 2027-01-01 05:00:00; Will Lake Mead's end-of-month water elevation be above 1037 feet in Jan 2027?"
 2026-12-29 17:05:25,171,KXCOORSLIGHTPOS-03JAN27B-T91P5,cancelled,est. reward under $0.25/day for 60 min (now $0.10)
 2026-12-29 17:13:57,177,KXROGUEPOS-03JAN27B-T69,placed,"NO 1000 at 1c, 3666 ahead, est $1.53/day, reward ends 2027-01-01 05:00:00; Will Rogue’s POS spend index be above 69 for December 2026?"
+2026-12-29 17:36:05,174,KXSANTAMONICAHOME-31DEC26-GT2750000,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-29 17:37:03,178,KXSTREAMINGADS-10JAN27-T109P5,placed,"YES 1000 at 1c, 1086 ahead, est $3.20/day, reward ends 2027-01-01 05:00:00; Film & Tv Streaming ad spend index above 109.5 for December 2026?"
+2026-12-29 17:37:05,178,KXSTREAMINGADS-10JAN27-T109P5,warning,C3: 1151 bid at 97c on the other side (cancel if it lasts 3 min)
+2026-12-29 17:41:32,175,KXTEMUCC-05JAN27B-T111,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-29 17:42:07,178,KXSTREAMINGADS-10JAN27-T109P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-29 17:42:11,178,KXSTREAMINGADS-10JAN27-T109P5,cancelled,C2/buyer: other side bids 98c
+2026-12-29 17:43:30,176,KXMEAD-27JAN-A1037,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-29 17:44:16,179,KXLUVCC-05JAN27B-T93P5,placed,"NO 1000 at 1c, 1377 ahead, est $2.90/day, reward ends 2026-12-31 05:00:00; Will the Southwest Airlines credit card spend index for the United States be above 93.5 for December 2026?"
+2026-12-29 17:44:18,180,KXUALCC-05JAN27B-T101P5,placed,"YES 1000 at 1c, 1001 ahead, est $2.73/day, reward ends 2027-01-01 05:00:00; Will the United Airlines credit card spend index for the United States be above 101.5 for December 2026?"
+2026-12-29 17:45:17,179,KXLUVCC-05JAN27B-T93P5,warning,C3: other side's best bid rose 30.0c -> 37.0c within an hour (cancel if it lasts 3 min)
+2026-12-29 17:45:25,180,KXUALCC-05JAN27B-T101P5,warning,C3: other side's best bid rose 52.0c -> 55.0c within an hour (cancel if it lasts 3 min)
+2026-12-29 17:48:17,179,KXLUVCC-05JAN27B-T93P5,cancelled,C3: other side's best bid rose 30.0c -> 46.0c within an hour (lasted 3 min)
