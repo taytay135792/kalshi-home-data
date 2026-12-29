@@ -382,3 +382,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 08:00:56,151,KXBTCPRICE-40000-27JAN03,placed,"YES 1000 at 1c, 1000 ahead, est $1.92/day, reward ends 2027-01-01 05:00:00; Will Bitcoin be below $40,000 by Jan 3, 2027 at 11:59 PM ET?"
 2026-12-29 08:09:57,152,KXSODAARRAY-10JAN27-T99P5,placed,"YES 500 at 2c, 1937 ahead, est $1.47/day, reward ends 2027-01-01 05:00:00; Will the Soda Brands Array level be above 99.5 for December 2026?"
 2026-12-29 08:13:05,153,KXULTACC-05JAN27B-T84P5,placed,"NO 500 at 2c, 1300 ahead, est $1.89/day, reward ends 2027-01-01 05:00:00; Will the Ulta credit card spend index for the United States be above 84.5 for December 2026?"
+2026-12-29 08:14:58,154,KXCLESNOWM-27JAN-12,placed,"YES 1000 at 1c, 1182 ahead, est $2.72/day, reward ends 2027-01-01 05:00:00; Snow in Cleveland · January 2027 · Above 12 inches"
+2026-12-29 08:18:08,154,KXCLESNOWM-27JAN-12,warning,C3: other side's best bid rose 81.0c -> 84.0c within an hour (cancel if it lasts 3 min)
+2026-12-29 08:24:07,155,KXLUVCC-05JAN27B-T103P5,placed,"YES 500 at 2c, 1697 ahead, est $1.63/day, reward ends 2026-12-31 05:00:00; Will the Southwest Airlines credit card spend index for the United States be above 103.5 for December 2026?"
