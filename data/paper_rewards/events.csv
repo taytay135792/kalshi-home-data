@@ -396,3 +396,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 09:46:39,151,KXBTCPRICE-40000-27JAN03,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-29 09:47:52,157,KXLULUCC-05JAN27B-T70P5,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
 2026-12-29 09:49:31,157,KXLULUCC-05JAN27B-T70P5,cancelled,est. reward under $0.25/day for 60 min (now $0.09)
+2026-12-29 09:59:39,159,KXROGUEPOS-03JAN27B-T69,placed,"NO 1000 at 1c, 5128 ahead, est $1.17/day, reward ends 2027-01-01 05:00:00; Will Rogue’s POS spend index be above 69 for December 2026?"
