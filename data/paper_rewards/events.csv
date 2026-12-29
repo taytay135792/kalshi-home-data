@@ -422,3 +422,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 12:44:46,169,KXONPOS-03JAN27B-T125P5,cancelled,C4: only 110 in front of us at 2c or above (lasted 3 min)
 2026-12-29 12:52:01,170,KXMOUNTAINDEWPOS-03JAN27B-T96,placed,"NO 1000 at 1c, 2051 ahead, est $2.24/day, reward ends 2027-01-01 05:00:00; Will Mountain Dew’s POS spend index be above 96 for December 2026?"
 2026-12-29 13:26:15,168,KXMCDFT-06JAN27-T110P5,warning,C3: other side's best bid rose 93.0c -> 96.0c within an hour (cancel if it lasts 3 min)
+2026-12-29 13:38:11,168,KXMCDFT-06JAN27-T110P5,cancelled,C3: other side's best bid rose 93.0c -> 96.0c within an hour (lasted 3 min)
+2026-12-29 13:41:15,171,KXCOORSLIGHTPOS-03JAN27B-T91P5,placed,"YES 1000 at 1c, 2091 ahead, est $2.18/day, reward ends 2027-01-01 05:00:00; Will Coors Light’s POS spend index be above 91.5 for December 2026?"
