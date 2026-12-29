@@ -1,5 +1,5 @@
 # Liquidity-reward forward test (paper, read-only)
-Updated 2026-12-29 11:30 UTC
+Updated 2026-12-29 11:45 UTC
 
 Hypothetical: Target Size resting at the Reference Price on both sides of every rewarded market.
 
@@ -19,12 +19,12 @@ Hypothetical: Target Size resting at the Reference Price on both sides of every 
 | KXTRUTHSOCIAL-26DEC26-B89 | 697 | 100% | 48% | $47.59 |
 | KXTRUTHSOCIAL-26DEC26-T160 | 697 | 100% | 39% | $38.60 |
 | KXTRUTHSOCIAL-26DEC26-T60 | 697 | 100% | 46% | $46.02 |
-| KXTRUTHSOCIAL-27JAN02-B109 | 186 | 100% | 37% | $37.10 |
-| KXTRUTHSOCIAL-27JAN02-B129 | 186 | 100% | 26% | $26.22 |
-| KXTRUTHSOCIAL-27JAN02-B149 | 186 | 100% | 20% | $20.69 |
-| KXTRUTHSOCIAL-27JAN02-B69 | 186 | 100% | 42% | $42.36 |
-| KXTRUTHSOCIAL-27JAN02-B89 | 186 | 100% | 43% | $43.25 |
-| KXTRUTHSOCIAL-27JAN02-T160 | 186 | 100% | 25% | $25.54 |
-| KXTRUTHSOCIAL-27JAN02-T60 | 186 | 100% | 46% | $46.92 |
+| KXTRUTHSOCIAL-27JAN02-B109 | 187 | 100% | 37% | $37.05 |
+| KXTRUTHSOCIAL-27JAN02-B129 | 187 | 100% | 26% | $26.17 |
+| KXTRUTHSOCIAL-27JAN02-B149 | 187 | 100% | 20% | $20.65 |
+| KXTRUTHSOCIAL-27JAN02-B69 | 187 | 100% | 42% | $42.36 |
+| KXTRUTHSOCIAL-27JAN02-B89 | 187 | 100% | 43% | $43.16 |
+| KXTRUTHSOCIAL-27JAN02-T160 | 187 | 100% | 25% | $25.47 |
+| KXTRUTHSOCIAL-27JAN02-T60 | 187 | 100% | 46% | $46.84 |
 
-Sum over markets (each market's average while rewarded): $734.79/day. Fills and losses are not included here; see the trades and depth files.
+Sum over markets (each market's average while rewarded): $734.39/day. Fills and losses are not included here; see the trades and depth files.
