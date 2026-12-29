@@ -452,3 +452,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 17:45:17,179,KXLUVCC-05JAN27B-T93P5,warning,C3: other side's best bid rose 30.0c -> 37.0c within an hour (cancel if it lasts 3 min)
 2026-12-29 17:45:25,180,KXUALCC-05JAN27B-T101P5,warning,C3: other side's best bid rose 52.0c -> 55.0c within an hour (cancel if it lasts 3 min)
 2026-12-29 17:48:17,179,KXLUVCC-05JAN27B-T93P5,cancelled,C3: other side's best bid rose 30.0c -> 46.0c within an hour (lasted 3 min)
+2026-12-29 18:03:16,180,KXUALCC-05JAN27B-T101P5,cancelled,C3: other side's best bid rose 51.0c -> 58.0c within an hour (lasted 3 min)
+2026-12-29 18:03:56,166,KXALANIPOS-03JAN27B-T144P5,cancelled,est. reward under $0.25/day for 60 min (now $0.06)
