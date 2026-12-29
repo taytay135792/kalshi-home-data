@@ -438,3 +438,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 16:40:07,172,KXSBUXCC-05JAN27B-T96,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-29 16:41:27,175,KXTEMUCC-05JAN27B-T111,placed,"YES 1000 at 1c, 2000 ahead, est $1.64/day, reward ends 2027-01-01 05:00:00; Will the Temu credit card spend index for the United States be above 111 for December 2026?"
 2026-12-29 16:43:29,176,KXMEAD-27JAN-A1037,placed,"NO 1000 at 1c, 4213 ahead, est $1.92/day, reward ends 2027-01-01 05:00:00; Will Lake Mead's end-of-month water elevation be above 1037 feet in Jan 2027?"
+2026-12-29 17:05:25,171,KXCOORSLIGHTPOS-03JAN27B-T91P5,cancelled,est. reward under $0.25/day for 60 min (now $0.10)
+2026-12-29 17:13:57,177,KXROGUEPOS-03JAN27B-T69,placed,"NO 1000 at 1c, 3666 ahead, est $1.53/day, reward ends 2027-01-01 05:00:00; Will Rogue’s POS spend index be above 69 for December 2026?"
