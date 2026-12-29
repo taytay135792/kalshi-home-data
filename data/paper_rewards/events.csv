@@ -410,3 +410,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-29 11:03:12,152,KXSODAARRAY-10JAN27-T99P5,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
 2026-12-29 11:06:12,152,KXSODAARRAY-10JAN27-T99P5,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
 2026-12-29 11:10:09,165,KXPVDSNOWM-27JAN-12,placed,"YES 1000 at 1c, 2106 ahead, est $4.25/day, reward ends 2027-01-01 05:00:00; Snow in Providence · January 2027 · Above 12 inches"
+2026-12-29 11:50:36,163,KXGPTAPP-07JAN27-T86,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-29 11:51:36,166,KXALANIPOS-03JAN27B-T144P5,placed,"NO 1000 at 1c, 2016 ahead, est $2.33/day, reward ends 2027-01-01 05:00:00; Will Alani Nu’s POS spend index be above 144.5 for December 2026?"
+2026-12-29 12:00:52,164,KXCRMEPS-27Q4-194,cancelled,est. reward under $0.25/day for 60 min (now $0.00)

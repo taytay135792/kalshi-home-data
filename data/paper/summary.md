@@ -1,5 +1,5 @@
 # Home-value paper market making
-Updated 2026-12-29 11:43 UTC
+Updated 2026-12-29 11:58 UTC
 
 - Markets tracked (ZHVI): 741; with a fair price: 741
 - Fills: 102 (609 bought, 125 sold; round-trip share 34%)
