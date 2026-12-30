@@ -531,3 +531,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 19:11:55,210,KXLLYCC-05JAN27B-T144P5,warning,C4: only 185 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-30 19:14:55,210,KXLLYCC-05JAN27B-T144P5,cancelled,C4: only 3 in front of us at 2c or above (lasted 3 min)
 2026-12-30 21:24:41,207,KXNGFOODCPIYOY-27JAN15-T16.5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-30 22:50:56,209,KXSILVERHIT-31DEC272359-41V42D75-YES,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2026-12-30 22:53:56,209,KXSILVERHIT-31DEC272359-41V42D75-YES,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
