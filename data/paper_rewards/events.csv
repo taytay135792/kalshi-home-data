@@ -481,3 +481,8 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 11:02:49,190,KXPHILSNOWWIN-01JAN27-31MAR27-5,cancelled,C3: other side's best bid rose 46.0c -> 52.0c within an hour (lasted 3 min)
 2026-12-30 11:04:07,192,KXTMBRSALES-26DEC31BRSALES-T17900,placed,"YES 1000 at 1c, 2779 ahead, est $2.59/day, reward ends 2027-01-01 05:00:00; Will Toyota report Brazil vehicle sales (including Lexus) above 17,900 for December 2026?"
 2026-12-30 11:40:01,187,KXKRCC-05JAN27B-T88P5,warning,C4: only 178 in front of us at 2c or above (cancel if it lasts 3 min)
+2026-12-30 11:43:02,187,KXKRCC-05JAN27B-T88P5,cancelled,C4: only 0 in front of us at 2c or above (lasted 3 min)
+2026-12-30 11:45:03,193,KXCOORSLIGHTPOS-03JAN27B-T91P5,placed,"YES 1000 at 1c, 1189 ahead, est $3.26/day, reward ends 2027-01-01 05:00:00; Will Coors Light’s POS spend index be above 91.5 for December 2026?"
+2026-12-30 11:49:05,191,KXOPENVREQ-30DEC26-T18P1,warning,C3: other side's best bid rose 75.0c -> 80.0c within an hour (cancel if it lasts 3 min)
+2026-12-30 11:52:05,191,KXOPENVREQ-30DEC26-T18P1,cancelled,C3: other side's best bid rose 75.0c -> 80.0c within an hour (lasted 3 min)
+2026-12-30 11:53:32,194,KXFASTARRAY-10JAN27-T102P5,placed,"YES 1000 at 1c, 1490 ahead, est $2.12/day, reward ends 2027-01-01 05:00:00; Will the Quick Service Restaurants Array level be above 102.5 for December 2026?"
