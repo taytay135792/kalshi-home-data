@@ -496,3 +496,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 12:33:12,197,KXNGFOODCPIYOY-27JAN15-T16.5,placed,"NO 1000 at 1c, 7106 ahead, est $1.50/day, reward ends 2027-01-01 05:00:00; Will Nigeria’s year-over-year food inflation rate for December 2026 be above 16.5%?"
 2026-12-30 13:10:58,194,KXFASTARRAY-10JAN27-T102P5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-30 13:12:13,198,KXTMBRSALES-26DEC31BRSALES-T16800,placed,"YES 1000 at 1c, 5001 ahead, est $1.90/day, reward ends 2027-01-01 05:00:00; Will Toyota report Brazil vehicle sales (including Lexus) above 16,800 for December 2026?"
+2026-12-30 13:33:19,197,KXNGFOODCPIYOY-27JAN15-T16.5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-30 13:34:25,199,KXGOLDHIT-31DEC272359-3525V3675-YES,placed,"NO 1000 at 1c, 2073 ahead, est $7.74/day, reward ends 2027-01-01 05:00:00; Will gold hit $3,525 before $3,675?"
