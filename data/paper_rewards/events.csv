@@ -514,3 +514,6 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 16:52:17,204,KXWMTCC-05JAN27B-T90,warning,C4: only 80 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-30 16:55:17,204,KXWMTCC-05JAN27B-T90,cancelled,C4: only 80 in front of us at 2c or above (lasted 3 min)
 2026-12-30 16:57:08,206,KXDGCC-05JAN27B-T83,placed,"NO 500 at 2c, 594 ahead, est $2.85/day, reward ends 2027-01-01 05:00:00; Will the Dollar General credit card spend index for the United States be above 83 for December 2026?"
+2026-12-30 17:04:44,206,KXDGCC-05JAN27B-T83,warning,C4: only 179 in front of us at 2c or above (cancel if it lasts 3 min)
+2026-12-30 17:07:44,206,KXDGCC-05JAN27B-T83,cancelled,C4: only 179 in front of us at 2c or above (lasted 3 min)
+2026-12-30 17:09:00,207,KXNGFOODCPIYOY-27JAN15-T16.5,placed,"NO 500 at 2c, 1679 ahead, est $2.66/day, reward ends 2027-01-01 05:00:00; Will Nigeria’s year-over-year food inflation rate for December 2026 be above 16.5%?"
