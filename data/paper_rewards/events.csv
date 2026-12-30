@@ -517,3 +517,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 17:04:44,206,KXDGCC-05JAN27B-T83,warning,C4: only 179 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-30 17:07:44,206,KXDGCC-05JAN27B-T83,cancelled,C4: only 179 in front of us at 2c or above (lasted 3 min)
 2026-12-30 17:09:00,207,KXNGFOODCPIYOY-27JAN15-T16.5,placed,"NO 500 at 2c, 1679 ahead, est $2.66/day, reward ends 2027-01-01 05:00:00; Will Nigeria’s year-over-year food inflation rate for December 2026 be above 16.5%?"
+2026-12-30 17:23:56,201,KXROCC-05JAN27B-T238,warning,C3: other side's best bid rose 44.0c -> 47.0c within an hour (cancel if it lasts 3 min)
