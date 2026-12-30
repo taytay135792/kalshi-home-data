@@ -530,3 +530,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 19:11:11,202,KXOPENVREQ-30DEC26-T17P4,cancelled,C3: other side's best bid rose 80.0c -> 84.0c within an hour (lasted 3 min)
 2026-12-30 19:11:55,210,KXLLYCC-05JAN27B-T144P5,warning,C4: only 185 in front of us at 2c or above (cancel if it lasts 3 min)
 2026-12-30 19:14:55,210,KXLLYCC-05JAN27B-T144P5,cancelled,C4: only 3 in front of us at 2c or above (lasted 3 min)
+2026-12-30 21:24:41,207,KXNGFOODCPIYOY-27JAN15-T16.5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
