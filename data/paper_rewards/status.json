@@ -1,25 +1,25 @@
 {
- "updated_utc": "2026-12-30 09:09:25",
+ "updated_utc": "2026-12-30 09:24:04",
  "dry": false,
  "resting": [
   181,
   182,
   183,
-  185,
-  187
+  187,
+  188
  ],
- "checks_per_second_since_start": 0.994,
+ "checks_per_second_since_start": 0.993,
  "slow_checks_over_3s": 2,
- "last_screen_utc": "2026-12-30 08:58:17",
+ "last_screen_utc": "2026-12-30 09:10:36",
  "screen": {
   "programs": 6604,
   "pass_M1_M6": 4425,
-  "pass_book": 127,
-  "2c: last trade too low": 10,
-  "1.5c: whole-cent market": 3,
-  "1.5c: last trade too low": 7,
-  "2c: not 25% better": 5,
-  "family_skipped": 8,
+  "pass_book": 117,
+  "2c: last trade too low": 9,
+  "1.5c: whole-cent market": 4,
+  "1.5c: last trade too low": 3,
+  "2c: not 25% better": 4,
+  "family_skipped": 7,
   "pass_all": 1
  }
 }
