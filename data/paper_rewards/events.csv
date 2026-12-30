@@ -502,3 +502,7 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 13:45:19,200,KXCLESNOWM-27JAN-20,placed,"YES 1000 at 1c, 2102 ahead, est $4.87/day, reward ends 2027-01-01 05:00:00; Snow in Cleveland · January 2027 · Above 20 inches"
 2026-12-30 15:21:57,198,KXTMBRSALES-26DEC31BRSALES-T16800,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-30 15:23:28,201,KXROCC-05JAN27B-T238,placed,"YES 500 at 2c, 1391 ahead, est $1.82/day, reward ends 2027-01-01 05:00:00; Will the Ro credit card spend index for the United States be above 238 for December 2026?"
+2026-12-30 15:37:44,182,KXSNOWNYD-01JAN27-SEA,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-30 15:39:18,202,KXOPENVREQ-30DEC26-T17P4,placed,"NO 1000 at 1c, 5379 ahead, est $1.58/day, reward ends 2027-01-01 05:00:00; OpenAI’s share of requests above 17.4%"
+2026-12-30 15:41:03,181,KXSILVERHIT-31DEC272359-41V42D75-YES,warning,C3: other side's best bid rose 11.0c -> 14.0c within an hour (cancel if it lasts 3 min)
+2026-12-30 15:44:04,181,KXSILVERHIT-31DEC272359-41V42D75-YES,cancelled,C3: other side's best bid rose 11.0c -> 14.0c within an hour (lasted 3 min)
