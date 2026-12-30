@@ -506,3 +506,4 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 15:39:18,202,KXOPENVREQ-30DEC26-T17P4,placed,"NO 1000 at 1c, 5379 ahead, est $1.58/day, reward ends 2027-01-01 05:00:00; OpenAI’s share of requests above 17.4%"
 2026-12-30 15:41:03,181,KXSILVERHIT-31DEC272359-41V42D75-YES,warning,C3: other side's best bid rose 11.0c -> 14.0c within an hour (cancel if it lasts 3 min)
 2026-12-30 15:44:04,181,KXSILVERHIT-31DEC272359-41V42D75-YES,cancelled,C3: other side's best bid rose 11.0c -> 14.0c within an hour (lasted 3 min)
+2026-12-30 15:46:11,203,KXDRPEPPERPOS-03JAN27B-T96,placed,"NO 1000 at 1c, 2001 ahead, est $2.03/day, reward ends 2027-01-01 05:00:00; Will Dr. Pepper’s POS spend index be above 96 for December 2026?"
