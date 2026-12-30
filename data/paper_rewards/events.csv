@@ -509,3 +509,5 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 15:46:11,203,KXDRPEPPERPOS-03JAN27B-T96,placed,"NO 1000 at 1c, 2001 ahead, est $2.03/day, reward ends 2027-01-01 05:00:00; Will Dr. Pepper’s POS spend index be above 96 for December 2026?"
 2026-12-30 16:15:31,200,KXCLESNOWM-27JAN-20,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-30 16:15:34,199,KXGOLDHIT-31DEC272359-3525V3675-YES,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2026-12-30 16:17:35,204,KXWMTCC-05JAN27B-T90,placed,"NO 500 at 2c, 1037 ahead, est $2.44/day, reward ends 2027-01-01 05:00:00; Will the Walmart credit card spend index for the United States be above 90 for December 2026?"
+2026-12-30 16:17:36,205,KXTMBRSALES-26DEC31BRSALES-T15900,placed,"YES 1000 at 1c, 4001 ahead, est $2.22/day, reward ends 2027-01-01 05:00:00; Will Toyota report Brazil vehicle sales (including Lexus) above 15,900 for December 2026?"
