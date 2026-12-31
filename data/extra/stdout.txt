@@ -5,3 +5,4 @@ zillow raw Metro: 1 regions
 zillow raw Neighborhood: 2 regions
 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv: 52 KB
 zillow forecast Metro_zhvf_growth_uc_sfrcondo_tier_0.33_0.67_month.csv: 53 KB
+redfin weekly_metro: kept 0 rows from weekly_housing_market_data_most_recent.tsv000
