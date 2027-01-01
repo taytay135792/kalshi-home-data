@@ -595,3 +595,7 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 17:44:51,232,KXWMTCC-05JAN27B-T90,warning,C3: other side's best bid rose 83.0c -> 86.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 17:47:51,232,KXWMTCC-05JAN27B-T90,cancelled,C3: other side's best bid rose 83.0c -> 87.0c within an hour (lasted 3 min)
 2027-01-01 17:49:07,234,KXWMTCC-05JAN27B-T99,placed,"YES 500 at 2c, 870 ahead, est $2.32/day, reward ends 2027-01-08 05:00:00; Will the Walmart credit card spend index for the United States be above 99 for December 2026?"
+2027-01-01 18:01:55,233,KXMCDCC-05JAN27B-T88P5,warning,C4: only 188 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-01 18:04:57,233,KXMCDCC-05JAN27B-T88P5,cancelled,C4: only 110 in front of us at 2c or above (lasted 3 min)
+2027-01-01 18:06:21,235,KXUALCC-05JAN27B-T105,placed,"YES 500 at 2c, 578 ahead, est $3.25/day, reward ends 2027-01-08 05:00:00; Will the United Airlines credit card spend index for the United States be above 105 for December 2026?"
+2027-01-01 18:09:31,229,KXSOCCERTRANSFER-27WIN-VOSIMH45,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
