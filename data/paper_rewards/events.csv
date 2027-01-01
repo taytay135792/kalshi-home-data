@@ -573,3 +573,8 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 15:12:54,226,KXSODAARRAY-10JAN27-T96,placed,"NO 1000 at 1c, 1399 ahead, est $2.82/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 96 for December 2026?"
 2027-01-01 15:20:44,212,KXTRUMPVETONEXT-27-27JUN01,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2027-01-01 15:21:37,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,placed,"NO 500 at 2c, 1082 ahead, est $2.18/day, reward ends 2027-01-08 05:00:00; Will Kevin De Bruyne leave Napoli before Feb 3, 2027?"
+2027-01-01 15:25:14,226,KXSODAARRAY-10JAN27-T96,warning,C3: other side's best bid rose 48.0c -> 51.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 15:31:24,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,warning,C3: other side's best bid rose 36.0c -> 39.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 15:32:47,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,warning,C4: only 186 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-01 15:34:24,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,cancelled,C3: other side's best bid rose 36.0c -> 40.0c within an hour (lasted 3 min)
+2027-01-01 15:36:13,228,KXBIGBOXARRAY-10JAN27-T101,placed,"YES 1000 at 1c, 3000 ahead, est $1.46/day, reward ends 2027-01-08 05:00:00; Will the Big Box Array level be above 101 for December 2026?"
