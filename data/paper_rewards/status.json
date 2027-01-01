@@ -1,16 +1,16 @@
 {
- "updated_utc": "2027-01-01 23:12:30",
+ "updated_utc": "2027-01-01 23:27:30",
  "dry": false,
  "resting": [
   241,
   242,
   243
  ],
- "checks_per_second_since_start": 0.942,
- "slow_checks_over_3s": 0,
- "last_screen_utc": "2027-01-01 23:12:24",
+ "checks_per_second_since_start": 0.941,
+ "slow_checks_over_3s": 3,
+ "last_screen_utc": "2027-01-01 23:27:24",
  "screen": {
-  "programs": 5432,
+  "programs": 5437,
   "skipped": "midday: 3 bids resting"
  }
 }
