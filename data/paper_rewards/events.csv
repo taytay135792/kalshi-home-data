@@ -579,3 +579,5 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 15:34:24,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,cancelled,C3: other side's best bid rose 36.0c -> 40.0c within an hour (lasted 3 min)
 2027-01-01 15:36:13,228,KXBIGBOXARRAY-10JAN27-T101,placed,"YES 1000 at 1c, 3000 ahead, est $1.46/day, reward ends 2027-01-08 05:00:00; Will the Big Box Array level be above 101 for December 2026?"
 2027-01-01 16:49:50,225,KXWMTCC-05JAN27B-T91,warning,C3: other side's best bid rose 85.0c -> 88.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 16:52:51,225,KXWMTCC-05JAN27B-T91,cancelled,C3: other side's best bid rose 85.0c -> 88.0c within an hour (lasted 3 min)
+2027-01-01 16:54:19,229,KXSOCCERTRANSFER-27WIN-VOSIMH45,placed,"YES 1000 at 1c, 4000 ahead, est $1.40/day, reward ends 2027-01-08 05:00:00; Will Victor Osimhen leave Galatasaray before Feb 3, 2027?"
