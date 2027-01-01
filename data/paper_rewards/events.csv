@@ -568,3 +568,8 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 13:14:34,224,KXMILLERLITEPOS-03JAN27B-T90,warning,C3: other side's best bid rose 87.0c -> 90.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 13:17:34,224,KXMILLERLITEPOS-03JAN27B-T90,cancelled,C3: other side's best bid rose 87.0c -> 91.0c within an hour (lasted 3 min)
 2027-01-01 13:18:35,225,KXWMTCC-05JAN27B-T91,placed,"NO 1000 at 1c, 3406 ahead, est $1.45/day, reward ends 2027-01-08 05:00:00; Will the Walmart credit card spend index for the United States be above 91 for December 2026?"
+2027-01-01 15:08:22,223,KXMCDCC-05JAN27B-T90P5,warning,C4: only 25 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-01 15:11:21,223,KXMCDCC-05JAN27B-T90P5,cancelled,C4: only 77 in front of us at 2c or above (lasted 3 min)
+2027-01-01 15:12:54,226,KXSODAARRAY-10JAN27-T96,placed,"NO 1000 at 1c, 1399 ahead, est $2.82/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 96 for December 2026?"
+2027-01-01 15:20:44,212,KXTRUMPVETONEXT-27-27JUN01,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2027-01-01 15:21:37,227,KXSOCCERTRANSFER-27WIN-KDEBRU11,placed,"NO 500 at 2c, 1082 ahead, est $2.18/day, reward ends 2027-01-08 05:00:00; Will Kevin De Bruyne leave Napoli before Feb 3, 2027?"
