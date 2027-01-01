@@ -624,3 +624,5 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 20:41:16,234,KXWMTCC-05JAN27B-T99,warning,C3: other side's best bid rose 92.0c -> 95.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 20:50:33,234,KXWMTCC-05JAN27B-T99,cancelled,C3: other side's best bid rose 92.0c -> 95.0c within an hour (lasted 3 min)
 2027-01-01 20:51:50,242,KXWENCC-05JAN27B-T85,placed,"NO 1000 at 1c, 5000 ahead, est $1.17/day, reward ends 2027-01-08 05:00:00; Will the The Wendy's Company credit card spend index for the United States be above 85 for December 2026?"
+2027-01-01 21:18:10,240,KXCOCACOLAPOS-03JAN27B-T104,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-01 21:23:30,240,KXCOCACOLAPOS-03JAN27B-T104,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
