@@ -581,3 +581,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 16:49:50,225,KXWMTCC-05JAN27B-T91,warning,C3: other side's best bid rose 85.0c -> 88.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 16:52:51,225,KXWMTCC-05JAN27B-T91,cancelled,C3: other side's best bid rose 85.0c -> 88.0c within an hour (lasted 3 min)
 2027-01-01 16:54:19,229,KXSOCCERTRANSFER-27WIN-VOSIMH45,placed,"YES 1000 at 1c, 4000 ahead, est $1.40/day, reward ends 2027-01-08 05:00:00; Will Victor Osimhen leave Galatasaray before Feb 3, 2027?"
+2027-01-01 17:24:32,228,KXBIGBOXARRAY-10JAN27-T101,warning,C3: other side's best bid rose 68.0c -> 71.0c within an hour (cancel if it lasts 3 min)
