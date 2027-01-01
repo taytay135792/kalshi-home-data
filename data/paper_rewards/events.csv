@@ -547,3 +547,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 06:06:21,217,KXMCDCC-05JAN27B-T90P5,placed,"NO 500 at 2c, 855 ahead, est $2.38/day, reward ends 2027-01-08 05:00:00; Will the McDonald's credit card spend index for the United States be above 90.5 for December 2026?"
 2027-01-01 06:08:45,215,KXNECORNYIELD-27JAN31-T175,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-01 06:10:00,218,KXLUVCC-05JAN27B-T103P5,placed,"YES 500 at 2c, 529 ahead, est $3.40/day, reward ends 2027-01-08 05:00:00; Will the Southwest Airlines credit card spend index for the United States be above 103.5 for December 2026?"
+2027-01-01 06:24:34,218,KXLUVCC-05JAN27B-T103P5,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
+2027-01-01 06:27:35,218,KXLUVCC-05JAN27B-T103P5,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
+2027-01-01 06:30:53,219,KXDRPEPPERPOS-03JAN27B-T98P5,placed,"YES 500 at 2c, 2227 ahead, est $1.28/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 98.5 for December 2026?"
