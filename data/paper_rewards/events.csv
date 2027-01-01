@@ -565,3 +565,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 12:44:36,222,KXUALCC-05JAN27B-T93P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2027-01-01 12:47:36,222,KXUALCC-05JAN27B-T93P5,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-01 12:48:48,224,KXMILLERLITEPOS-03JAN27B-T90,placed,"NO 500 at 2c, 1174 ahead, est $1.99/day, reward ends 2027-01-08 05:00:00; Will Miller Lite’s POS spend index be above 90 for December 2026?"
+2027-01-01 13:14:34,224,KXMILLERLITEPOS-03JAN27B-T90,warning,C3: other side's best bid rose 87.0c -> 90.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 13:17:34,224,KXMILLERLITEPOS-03JAN27B-T90,cancelled,C3: other side's best bid rose 87.0c -> 91.0c within an hour (lasted 3 min)
+2027-01-01 13:18:35,225,KXWMTCC-05JAN27B-T91,placed,"NO 1000 at 1c, 3406 ahead, est $1.45/day, reward ends 2027-01-08 05:00:00; Will the Walmart credit card spend index for the United States be above 91 for December 2026?"
