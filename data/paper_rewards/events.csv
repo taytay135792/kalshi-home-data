@@ -606,3 +606,10 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 18:19:09,236,KXDELIVARRAY-10JAN27-T99P5,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
 2027-01-01 18:21:07,237,KXSODAARRAY-10JAN27-T97,placed,"NO 1000 at 1c, 2449 ahead, est $2.03/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 97 for December 2026?"
 2027-01-01 18:23:43,237,KXSODAARRAY-10JAN27-T97,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-01 18:26:44,237,KXSODAARRAY-10JAN27-T97,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2027-01-01 18:28:13,238,KXMCDCC-05JAN27B-T90P5,placed,"NO 500 at 2c, 1825 ahead, est $1.47/day, reward ends 2027-01-08 05:00:00; Will the McDonald's credit card spend index for the United States be above 90.5 for December 2026?"
+2027-01-01 18:31:41,238,KXMCDCC-05JAN27B-T90P5,warning,C4: only 50 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-01 18:34:42,238,KXMCDCC-05JAN27B-T90P5,cancelled,C4: only 127 in front of us at 2c or above (lasted 3 min)
+2027-01-01 18:35:53,220,KXWENCC-05JAN27B-T85,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-01 18:36:25,239,KXTRUMPVETONEXT-27-27MAY01,placed,"NO 500 at 2c, 440 ahead, est $8.21/day, reward ends 2027-01-03 05:00:00; Will Trump issue his next veto before May 1, 2027?"
+2027-01-01 18:38:53,220,KXWENCC-05JAN27B-T85,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
