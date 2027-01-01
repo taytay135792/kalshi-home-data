@@ -554,3 +554,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 09:31:57,217,KXMCDCC-05JAN27B-T90P5,warning,C3: other side's best bid rose 84.0c -> 87.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 09:34:57,217,KXMCDCC-05JAN27B-T90P5,cancelled,C3: other side's best bid rose 84.0c -> 87.0c within an hour (lasted 3 min)
 2027-01-01 09:36:14,220,KXWENCC-05JAN27B-T85,placed,"NO 1000 at 1c, 5027 ahead, est $1.16/day, reward ends 2027-01-08 05:00:00; Will the The Wendy's Company credit card spend index for the United States be above 85 for December 2026?"
+2027-01-01 10:09:30,214,KXSODAARRAY-10JAN27-T96,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-01 10:11:36,216,KXMILLERLITEPOS-03JAN27B-T89,cancelled,C2/buyer: other side bids 98c
+2027-01-01 10:14:08,221,KXLOWCC-05JAN27B-T100,placed,"YES 500 at 2c, 797 ahead, est $2.70/day, reward ends 2027-01-08 05:00:00; Will the Lowe's Companies credit card spend index for the United States be above 100 for December 2026?"
