@@ -615,3 +615,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 18:38:53,220,KXWENCC-05JAN27B-T85,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-01 18:40:11,240,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 1000 at 1c, 1351 ahead, est $2.98/day, reward ends 2027-01-08 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
 2027-01-01 19:03:45,219,KXDRPEPPERPOS-03JAN27B-T98P5,cancelled,P5: traded at 3c on our side
+2027-01-01 19:36:33,239,KXTRUMPVETONEXT-27-27MAY01,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
