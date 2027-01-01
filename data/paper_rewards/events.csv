@@ -599,3 +599,10 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 18:04:57,233,KXMCDCC-05JAN27B-T88P5,cancelled,C4: only 110 in front of us at 2c or above (lasted 3 min)
 2027-01-01 18:06:21,235,KXUALCC-05JAN27B-T105,placed,"YES 500 at 2c, 578 ahead, est $3.25/day, reward ends 2027-01-08 05:00:00; Will the United Airlines credit card spend index for the United States be above 105 for December 2026?"
 2027-01-01 18:09:31,229,KXSOCCERTRANSFER-27WIN-VOSIMH45,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2027-01-01 18:11:12,236,KXDELIVARRAY-10JAN27-T99P5,placed,"NO 500 at 2c, 1002 ahead, est $2.33/day, reward ends 2027-01-08 05:00:00; Will the Order Delivery Apps Array level be above 99.5 for December 2026?"
+2027-01-01 18:16:08,236,KXDELIVARRAY-10JAN27-T99P5,warning,C1: no bids above 2c left on our side (cancel if it lasts 3 min)
+2027-01-01 18:16:08,236,KXDELIVARRAY-10JAN27-T99P5,warning,C4: only 2 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-01 18:17:27,236,KXDELIVARRAY-10JAN27-T99P5,warning,C3: other side's best bid rose 90.0c -> 93.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 18:19:09,236,KXDELIVARRAY-10JAN27-T99P5,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
+2027-01-01 18:21:07,237,KXSODAARRAY-10JAN27-T97,placed,"NO 1000 at 1c, 2449 ahead, est $2.03/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 97 for December 2026?"
+2027-01-01 18:23:43,237,KXSODAARRAY-10JAN27-T97,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
