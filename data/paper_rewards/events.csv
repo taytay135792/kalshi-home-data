@@ -552,3 +552,5 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 06:30:53,219,KXDRPEPPERPOS-03JAN27B-T98P5,placed,"YES 500 at 2c, 2227 ahead, est $1.28/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 98.5 for December 2026?"
 2027-01-01 07:56:00,217,KXMCDCC-05JAN27B-T90P5,warning,C4: only 196 in front of us at 2c or above (cancel if it lasts 3 min)
 2027-01-01 09:31:57,217,KXMCDCC-05JAN27B-T90P5,warning,C3: other side's best bid rose 84.0c -> 87.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 09:34:57,217,KXMCDCC-05JAN27B-T90P5,cancelled,C3: other side's best bid rose 84.0c -> 87.0c within an hour (lasted 3 min)
+2027-01-01 09:36:14,220,KXWENCC-05JAN27B-T85,placed,"NO 1000 at 1c, 5027 ahead, est $1.16/day, reward ends 2027-01-08 05:00:00; Will the The Wendy's Company credit card spend index for the United States be above 85 for December 2026?"
