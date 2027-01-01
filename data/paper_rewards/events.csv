@@ -617,3 +617,7 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 19:03:45,219,KXDRPEPPERPOS-03JAN27B-T98P5,cancelled,P5: traded at 3c on our side
 2027-01-01 19:36:33,239,KXTRUMPVETONEXT-27-27MAY01,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2027-01-01 20:22:44,240,KXCOCACOLAPOS-03JAN27B-T104,warning,C3: other side's best bid rose 89.0c -> 92.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 20:27:25,235,KXUALCC-05JAN27B-T105,warning,P4: other side bids 96c (over 95c) (cancel if it lasts 3 min)
+2027-01-01 20:27:25,235,KXUALCC-05JAN27B-T105,warning,C3: other side's best bid rose 93.0c -> 96.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 20:30:26,235,KXUALCC-05JAN27B-T105,cancelled,P4: other side bids 96c (over 95c) (lasted 3 min)
+2027-01-01 20:32:10,241,KXMCDCC-05JAN27B-T88P5,placed,"NO 1000 at 1c, 1901 ahead, est $2.41/day, reward ends 2027-01-08 05:00:00; Will the McDonald's credit card spend index for the United States be above 88.5 for December 2026?"
