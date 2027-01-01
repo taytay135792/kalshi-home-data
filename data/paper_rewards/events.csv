@@ -592,3 +592,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 17:38:43,231,KXMCDCC-05JAN27B-T101,cancelled,C1: no bids above 2c left on our side (lasted 3 min)
 2027-01-01 17:39:56,232,KXWMTCC-05JAN27B-T90,placed,"NO 500 at 2c, 1110 ahead, est $2.03/day, reward ends 2027-01-08 05:00:00; Will the Walmart credit card spend index for the United States be above 90 for December 2026?"
 2027-01-01 17:39:57,233,KXMCDCC-05JAN27B-T88P5,placed,"NO 500 at 2c, 1807 ahead, est $1.52/day, reward ends 2027-01-08 05:00:00; Will the McDonald's credit card spend index for the United States be above 88.5 for December 2026?"
+2027-01-01 17:44:51,232,KXWMTCC-05JAN27B-T90,warning,C3: other side's best bid rose 83.0c -> 86.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 17:47:51,232,KXWMTCC-05JAN27B-T90,cancelled,C3: other side's best bid rose 83.0c -> 87.0c within an hour (lasted 3 min)
+2027-01-01 17:49:07,234,KXWMTCC-05JAN27B-T99,placed,"YES 500 at 2c, 870 ahead, est $2.32/day, reward ends 2027-01-08 05:00:00; Will the Walmart credit card spend index for the United States be above 99 for December 2026?"
