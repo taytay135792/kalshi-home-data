@@ -621,3 +621,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 20:27:25,235,KXUALCC-05JAN27B-T105,warning,C3: other side's best bid rose 93.0c -> 96.0c within an hour (cancel if it lasts 3 min)
 2027-01-01 20:30:26,235,KXUALCC-05JAN27B-T105,cancelled,P4: other side bids 96c (over 95c) (lasted 3 min)
 2027-01-01 20:32:10,241,KXMCDCC-05JAN27B-T88P5,placed,"NO 1000 at 1c, 1901 ahead, est $2.41/day, reward ends 2027-01-08 05:00:00; Will the McDonald's credit card spend index for the United States be above 88.5 for December 2026?"
+2027-01-01 20:41:16,234,KXWMTCC-05JAN27B-T99,warning,C3: other side's best bid rose 92.0c -> 95.0c within an hour (cancel if it lasts 3 min)
+2027-01-01 20:50:33,234,KXWMTCC-05JAN27B-T99,cancelled,C3: other side's best bid rose 92.0c -> 95.0c within an hour (lasted 3 min)
+2027-01-01 20:51:50,242,KXWENCC-05JAN27B-T85,placed,"NO 1000 at 1c, 5000 ahead, est $1.17/day, reward ends 2027-01-08 05:00:00; Will the The Wendy's Company credit card spend index for the United States be above 85 for December 2026?"
