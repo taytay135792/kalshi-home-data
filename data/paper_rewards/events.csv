@@ -533,3 +533,8 @@ time_utc,bid,ticker,kind,detail
 2026-12-30 21:24:41,207,KXNGFOODCPIYOY-27JAN15-T16.5,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
 2026-12-30 22:50:56,209,KXSILVERHIT-31DEC272359-41V42D75-YES,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2026-12-30 22:53:56,209,KXSILVERHIT-31DEC272359-41V42D75-YES,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2027-01-01 05:03:54,211,KXCOCPIYOY-27JAN08-T6.3,placed,"NO 1000 at 1c, 1001 ahead, est $5.00/day, reward ends 2027-01-03 05:00:00; Will Colombia’s annual headline CPI inflation rate for December 2026 be above 6.3%?"
+2027-01-01 05:03:56,212,KXTRUMPVETONEXT-27-27JUN01,placed,"NO 1000 at 1c, 2803 ahead, est $4.34/day, reward ends 2027-01-03 05:00:00; Will Trump issue his next veto before Jun 1, 2027?"
+2027-01-01 05:03:57,213,KXNFCI-27JAN27-T-0.56,placed,"NO 1000 at 1c, 1403 ahead, est $4.00/day, reward ends 2027-01-03 05:00:00; Will the Chicago Fed National Financial Conditions Index for the week ending January 22, 2027 be above -0.56?"
+2027-01-01 05:03:58,214,KXSODAARRAY-10JAN27-T96,placed,"NO 1000 at 1c, 1000 ahead, est $3.50/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 96 for December 2026?"
+2027-01-01 05:03:59,215,KXNECORNYIELD-27JAN31-T175,placed,"NO 1000 at 1c, 1191 ahead, est $2.51/day, reward ends 2027-01-08 05:00:00; Will Nebraska’s corn for grain yield per harvested acre in 2026 be above 175 bu/acre?"

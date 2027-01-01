@@ -1,14 +1,18 @@
 {
- "updated_utc": "2027-01-01 05:00:03",
+ "updated_utc": "2027-01-01 05:15:41",
  "dry": false,
- "resting": [],
+ "resting": [
+  211,
+  212,
+  213,
+  214,
+  215
+ ],
  "checks_per_second_since_start": 0.984,
- "slow_checks_over_3s": 0,
- "last_screen_utc": "2027-01-01 04:59:28",
+ "slow_checks_over_3s": 4,
+ "last_screen_utc": "2027-01-01 05:15:29",
  "screen": {
-  "programs": 6648,
-  "pass_M1_M6": 0,
-  "pass_book": 0,
-  "pass_all": 0
+  "programs": 4618,
+  "skipped": "$50.00 already resting"
  }
 }
