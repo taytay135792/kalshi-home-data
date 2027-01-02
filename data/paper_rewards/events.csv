@@ -679,3 +679,13 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 11:40:39,260,KXDRPEPPERPOS-03JAN27B-T97,placed,"NO 1000 at 1c, 2013 ahead, est $2.29/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 97 for December 2026?"
 2027-01-02 11:41:37,259,KXMILLERLITEPOS-03JAN27B-T90,warning,C3: other side's best bid rose 71.0c -> 80.0c within an hour (cancel if it lasts 3 min)
 2027-01-02 11:41:48,260,KXDRPEPPERPOS-03JAN27B-T97,warning,C3: other side's best bid rose 74.0c -> 80.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:48:49,259,KXMILLERLITEPOS-03JAN27B-T90,cancelled,C3: other side's best bid rose 57.0c -> 64.0c within an hour (lasted 3 min)
+2027-01-02 11:50:53,261,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 1000 at 1c, 2000 ahead, est $2.26/day, reward ends 2027-01-08 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
+2027-01-02 11:53:21,261,KXCOCACOLAPOS-03JAN27B-T104,warning,C3: other side's best bid rose 85.0c -> 88.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:56:21,261,KXCOCACOLAPOS-03JAN27B-T104,cancelled,C3: other side's best bid rose 85.0c -> 89.0c within an hour (lasted 3 min)
+2027-01-02 11:56:27,260,KXDRPEPPERPOS-03JAN27B-T97,cancelled,C3: other side's best bid rose 55.0c -> 82.0c within an hour (lasted 3 min)
+2027-01-02 11:58:09,262,KXSODAARRAY-10JAN27-T98,placed,"NO 500 at 2c, 458 ahead, est $3.32/day, reward ends 2027-01-08 05:00:00; Will the Soda Brands Array level be above 98 for December 2026?"
+2027-01-02 11:58:11,263,KXBRENTHIGHM-31JAN27-T98,placed,"NO 500 at 2c, 1396 ahead, est $3.30/day, reward ends 2027-01-09 07:01:31; Will Brent crude go above $98 per Bbl before Feb 1, 2027?"
+2027-01-02 11:59:08,263,KXBRENTHIGHM-31JAN27-T98,warning,C4: only 0 in front of us at 2c or above (cancel if it lasts 3 min)
+2027-01-02 12:02:09,263,KXBRENTHIGHM-31JAN27-T98,cancelled,C4: only 0 in front of us at 2c or above (lasted 3 min)
+2027-01-02 12:02:48,262,KXSODAARRAY-10JAN27-T98,warning,C3: other side's best bid rose 66.0c -> 70.0c within an hour (cancel if it lasts 3 min)
