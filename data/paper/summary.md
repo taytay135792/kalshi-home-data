@@ -1,7 +1,7 @@
 # Home-value paper market making
-Updated 2027-01-02 16:19 UTC
+Updated 2027-01-02 16:34 UTC
 
-- Markets tracked (ZHVI): 1094; with a fair price: 1094
+- Markets tracked (ZHVI): 1097; with a fair price: 1097
 - Fills: 157 (864 bought, 192 sold; round-trip share 36%)
 - Settled P&L: $0.00 over 0 markets / 0 events (0 events positive)
 - Open positions: 73, marked to our fair price: $269.70
