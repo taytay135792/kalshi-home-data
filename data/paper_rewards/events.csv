@@ -631,3 +631,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 00:01:47,245,KXDGCC-05JAN27B-T83,placed,"NO 1000 at 1c, 2551 ahead, est $1.93/day, reward ends 2027-01-08 05:00:00; Will the Dollar General credit card spend index for the United States be above 83 for December 2026?"
 2027-01-02 00:08:58,241,KXMCDCC-05JAN27B-T88P5,warning,C3: other side's best bid rose 89.0c -> 92.0c within an hour (cancel if it lasts 3 min)
 2027-01-02 00:11:58,241,KXMCDCC-05JAN27B-T88P5,cancelled,C3: other side's best bid rose 89.0c -> 92.0c within an hour (lasted 3 min)
+2027-01-02 00:14:23,246,KXBIGBOXARRAY-10JAN27-T102,placed,"YES 1000 at 1c, 3087 ahead, est $1.71/day, reward ends 2027-01-08 05:00:00; Will the Big Box Array level be above 102 for December 2026?"
