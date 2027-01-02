@@ -668,3 +668,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 10:36:03,256,KXHIMSCC-05JAN27B-T103P5,warning,C4: only 188 in front of us at 2c or above (cancel if it lasts 3 min)
 2027-01-02 10:39:03,256,KXHIMSCC-05JAN27B-T103P5,cancelled,C4: only 155 in front of us at 2c or above (lasted 3 min)
 2027-01-02 10:41:28,257,KXMILLERLITEPOS-03JAN27B-T89,placed,"NO 1000 at 1c, 3352 ahead, est $1.60/day, reward ends 2027-01-08 05:00:00; Will Miller Lite’s POS spend index be above 89 for December 2026?"
+2027-01-02 10:58:58,253,KXDRPEPPERPOS-03JAN27B-T99P5,warning,C3: other side's best bid rose 62.0c -> 65.0c within an hour (cancel if it lasts 3 min)
