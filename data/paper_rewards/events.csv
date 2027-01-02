@@ -700,3 +700,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 12:15:50,267,KXWTILOWM-31JAN27-T68,placed,"YES 1000 at 1c, 2160 ahead, est $3.96/day, reward ends 2027-01-09 07:01:31; Will WTI crude go below $68 per Bbl before Feb 1, 2027?"
 2027-01-02 12:30:40,267,KXWTILOWM-31JAN27-T68,warning,C3: 1400 bid at 97c on the other side (cancel if it lasts 3 min)
 2027-01-02 12:33:41,267,KXWTILOWM-31JAN27-T68,cancelled,C3: 5400 bid at 97c on the other side (lasted 3 min)
+2027-01-02 12:35:13,268,KXCOCACOLAPOS-03JAN27B-T101,placed,"NO 1000 at 1c, 1525 ahead, est $2.57/day, reward ends 2027-01-08 05:00:00; Will Coca-Cola’s POS spend index be above 101 for December 2026?"
+2027-01-02 12:39:36,268,KXCOCACOLAPOS-03JAN27B-T101,warning,C3: other side's best bid rose 85.0c -> 88.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 12:47:49,268,KXCOCACOLAPOS-03JAN27B-T101,cancelled,C3: other side's best bid rose 85.0c -> 88.0c within an hour (lasted 3 min)
