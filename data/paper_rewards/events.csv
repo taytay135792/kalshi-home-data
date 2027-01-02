@@ -647,3 +647,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 05:06:45,245,KXDGCC-05JAN27B-T83,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2027-01-02 05:09:45,245,KXDGCC-05JAN27B-T83,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-02 06:20:26,246,KXBIGBOXARRAY-10JAN27-T102,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-02 07:58:58,246,KXBIGBOXARRAY-10JAN27-T102,warning,C3: other side's best bid rose 93.0c -> 96.0c within an hour (cancel if it lasts 3 min)
