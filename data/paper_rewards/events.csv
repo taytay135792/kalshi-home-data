@@ -736,3 +736,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 15:01:06,277,KXBRENTMON-27JAN2917-T89.99,cancelled,C3: other side's best bid rose 75.0c -> 79.0c within an hour (lasted 3 min)
 2027-01-02 15:03:10,279,KXDRPEPPERPOS-03JAN27B-T97,placed,"NO 1000 at 1c, 1387 ahead, est $2.92/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 97 for December 2026?"
 2027-01-02 15:57:08,279,KXDRPEPPERPOS-03JAN27B-T97,warning,C3: other side's best bid rose 89.0c -> 92.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 16:07:47,278,KXTOPAI-28-JAN01-MIST,cancelled,est. reward under $0.25/day for 60 min (now $0.00)
+2027-01-02 16:16:26,275,KXCOCACOLAPOS-03JAN27B-T104,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-02 16:16:36,275,KXCOCACOLAPOS-03JAN27B-T104,cancelled,sold at our price: 175 traded at 1c or less on our side
