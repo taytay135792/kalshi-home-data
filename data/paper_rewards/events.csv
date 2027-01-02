@@ -658,3 +658,5 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 08:17:13,251,KXERCOTWESTM-01JAN27-T0,warning,C3: other side's best bid rose 86.0c -> 94.0c within an hour (cancel if it lasts 3 min)
 2027-01-02 08:20:14,251,KXERCOTWESTM-01JAN27-T0,cancelled,C3: other side's best bid rose 86.0c -> 95.0c within an hour (lasted 3 min)
 2027-01-02 08:22:28,253,KXDRPEPPERPOS-03JAN27B-T99P5,placed,"YES 1000 at 1c, 2000 ahead, est $2.25/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 99.5 for December 2026?"
+2027-01-02 08:52:33,252,KXAMUSEMENTADS-10JAN27-T102,cancelled,C4: only 77 in front of us at 2c or above (lasted 3 min)
+2027-01-02 08:54:55,254,KXMCDCC-05JAN27B-T101,placed,"YES 500 at 2c, 1469 ahead, est $1.78/day, reward ends 2027-01-08 05:00:00; Will the McDonald's Corporation credit card spend index for the United States be above 101 for December 2026?"
