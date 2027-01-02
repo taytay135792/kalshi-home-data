@@ -716,3 +716,4 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 13:15:28,272,KXSHAKFT-06JAN27-T119P5,placed,"YES 1000 at 1c, 2096 ahead, est $2.18/day, reward ends 2027-01-08 05:00:00; Will Shake Shack’s foot traffic growth index be above 119.5 for December 2026?"
 2027-01-02 13:24:23,242,KXWENCC-05JAN27B-T85,cancelled,sold at our price: 20 traded at 1c or less on our side
 2027-01-02 13:25:56,273,KXNATGASLOWM-31JAN27-T2P5,placed,"NO 1000 at 1c, 1000 ahead, est $3.00/day, reward ends 2027-01-09 07:01:31; Will natural gas go below $2.5 per MMBtu before Feb 1, 2027?"
+2027-01-02 13:42:25,273,KXNATGASLOWM-31JAN27-T2P5,warning,C3: other side's best bid rose 87.0c -> 90.0c within an hour (cancel if it lasts 3 min)

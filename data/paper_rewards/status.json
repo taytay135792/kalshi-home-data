@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02 13:33:45",
+ "updated_utc": "2027-01-02 13:48:27",
  "dry": false,
  "resting": [
   254,
@@ -8,19 +8,11 @@
   272,
   273
  ],
- "checks_per_second_since_start": 0.919,
+ "checks_per_second_since_start": 0.921,
  "slow_checks_over_3s": 58,
- "last_screen_utc": "2027-01-02 13:24:24",
+ "last_screen_utc": "2027-01-02 13:39:24",
  "screen": {
   "programs": 6492,
-  "pass_M1_M6": 3843,
-  "pass_book": 254,
-  "2c: recent low sales": 11,
-  "2c: last trade too low": 15,
-  "1.5c: whole-cent market": 21,
-  "1.5c: last trade too low": 10,
-  "2c: not 25% better": 14,
-  "family_skipped": 13,
-  "pass_all": 10
+  "skipped": "$50.00 already resting"
  }
 }
