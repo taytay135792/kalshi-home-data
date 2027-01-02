@@ -672,3 +672,10 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 11:07:48,257,KXMILLERLITEPOS-03JAN27B-T89,warning,C3: other side's best bid rose 63.0c -> 67.0c within an hour (cancel if it lasts 3 min)
 2027-01-02 11:10:48,257,KXMILLERLITEPOS-03JAN27B-T89,cancelled,C3: other side's best bid rose 63.0c -> 71.0c within an hour (lasted 3 min)
 2027-01-02 11:12:33,258,KXNATGASHIGHM-31JAN27-T2P8,placed,"NO 1000 at 1c, 3800 ahead, est $2.60/day, reward ends 2027-01-09 07:01:31; Will natural gas go above $2.8 per MMBtu before Feb 1, 2027?"
+2027-01-02 11:37:12,258,KXNATGASHIGHM-31JAN27-T2P8,warning,C3: other side's best bid rose 13.0c -> 19.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:38:19,253,KXDRPEPPERPOS-03JAN27B-T99P5,cancelled,C3: other side's best bid rose 54.0c -> 64.0c within an hour (lasted 3 min)
+2027-01-02 11:40:13,258,KXNATGASHIGHM-31JAN27-T2P8,cancelled,C3: other side's best bid rose 13.0c -> 19.0c within an hour (lasted 3 min)
+2027-01-02 11:40:38,259,KXMILLERLITEPOS-03JAN27B-T90,placed,"NO 1000 at 1c, 1516 ahead, est $2.74/day, reward ends 2027-01-08 05:00:00; Will Miller Lite’s POS spend index be above 90 for December 2026?"
+2027-01-02 11:40:39,260,KXDRPEPPERPOS-03JAN27B-T97,placed,"NO 1000 at 1c, 2013 ahead, est $2.29/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 97 for December 2026?"
+2027-01-02 11:41:37,259,KXMILLERLITEPOS-03JAN27B-T90,warning,C3: other side's best bid rose 71.0c -> 80.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:41:48,260,KXDRPEPPERPOS-03JAN27B-T97,warning,C3: other side's best bid rose 74.0c -> 80.0c within an hour (cancel if it lasts 3 min)
