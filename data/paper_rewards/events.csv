@@ -689,3 +689,12 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 11:59:08,263,KXBRENTHIGHM-31JAN27-T98,warning,C4: only 0 in front of us at 2c or above (cancel if it lasts 3 min)
 2027-01-02 12:02:09,263,KXBRENTHIGHM-31JAN27-T98,cancelled,C4: only 0 in front of us at 2c or above (lasted 3 min)
 2027-01-02 12:02:48,262,KXSODAARRAY-10JAN27-T98,warning,C3: other side's best bid rose 66.0c -> 70.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 12:04:16,264,KXDRPEPPERPOS-03JAN27B-T97P5,placed,"NO 1000 at 1c, 2501 ahead, est $1.92/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 97.5 for December 2026?"
+2027-01-02 12:05:17,264,KXDRPEPPERPOS-03JAN27B-T97P5,warning,C3: other side's best bid rose 61.0c -> 73.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 12:08:17,264,KXDRPEPPERPOS-03JAN27B-T97P5,cancelled,C3: other side's best bid rose 61.0c -> 81.0c within an hour (lasted 3 min)
+2027-01-02 12:08:46,262,KXSODAARRAY-10JAN27-T98,cancelled,C3: other side's best bid rose 57.0c -> 72.0c within an hour (lasted 3 min)
+2027-01-02 12:09:49,265,KXBRENTHIGHM-31JAN27-T100,placed,"NO 1000 at 1c, 4000 ahead, est $2.50/day, reward ends 2027-01-09 07:01:31; Will Brent crude go above $100 per Bbl before Feb 1, 2027?"
+2027-01-02 12:09:50,266,KXROCKSTARPOS-03JAN27B-T90P5,placed,"YES 1000 at 1c, 1001 ahead, est $2.49/day, reward ends 2027-01-08 05:00:00; Will Rockstar Energy’s POS spend index be above 90.5 for December 2026?"
+2027-01-02 12:11:07,266,KXROCKSTARPOS-03JAN27B-T90P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-02 12:14:08,266,KXROCKSTARPOS-03JAN27B-T90P5,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
+2027-01-02 12:15:50,267,KXWTILOWM-31JAN27-T68,placed,"YES 1000 at 1c, 2160 ahead, est $3.96/day, reward ends 2027-01-09 07:01:31; Will WTI crude go below $68 per Bbl before Feb 1, 2027?"
