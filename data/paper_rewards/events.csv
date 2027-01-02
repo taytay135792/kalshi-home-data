@@ -698,3 +698,5 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 12:11:07,266,KXROCKSTARPOS-03JAN27B-T90P5,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2027-01-02 12:14:08,266,KXROCKSTARPOS-03JAN27B-T90P5,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-02 12:15:50,267,KXWTILOWM-31JAN27-T68,placed,"YES 1000 at 1c, 2160 ahead, est $3.96/day, reward ends 2027-01-09 07:01:31; Will WTI crude go below $68 per Bbl before Feb 1, 2027?"
+2027-01-02 12:30:40,267,KXWTILOWM-31JAN27-T68,warning,C3: 1400 bid at 97c on the other side (cancel if it lasts 3 min)
+2027-01-02 12:33:41,267,KXWTILOWM-31JAN27-T68,cancelled,C3: 5400 bid at 97c on the other side (lasted 3 min)
