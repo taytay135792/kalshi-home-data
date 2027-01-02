@@ -669,3 +669,6 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 10:39:03,256,KXHIMSCC-05JAN27B-T103P5,cancelled,C4: only 155 in front of us at 2c or above (lasted 3 min)
 2027-01-02 10:41:28,257,KXMILLERLITEPOS-03JAN27B-T89,placed,"NO 1000 at 1c, 3352 ahead, est $1.60/day, reward ends 2027-01-08 05:00:00; Will Miller Lite’s POS spend index be above 89 for December 2026?"
 2027-01-02 10:58:58,253,KXDRPEPPERPOS-03JAN27B-T99P5,warning,C3: other side's best bid rose 62.0c -> 65.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:07:48,257,KXMILLERLITEPOS-03JAN27B-T89,warning,C3: other side's best bid rose 63.0c -> 67.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 11:10:48,257,KXMILLERLITEPOS-03JAN27B-T89,cancelled,C3: other side's best bid rose 63.0c -> 71.0c within an hour (lasted 3 min)
+2027-01-02 11:12:33,258,KXNATGASHIGHM-31JAN27-T2P8,placed,"NO 1000 at 1c, 3800 ahead, est $2.60/day, reward ends 2027-01-09 07:01:31; Will natural gas go above $2.8 per MMBtu before Feb 1, 2027?"
