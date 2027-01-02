@@ -717,3 +717,7 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 13:24:23,242,KXWENCC-05JAN27B-T85,cancelled,sold at our price: 20 traded at 1c or less on our side
 2027-01-02 13:25:56,273,KXNATGASLOWM-31JAN27-T2P5,placed,"NO 1000 at 1c, 1000 ahead, est $3.00/day, reward ends 2027-01-09 07:01:31; Will natural gas go below $2.5 per MMBtu before Feb 1, 2027?"
 2027-01-02 13:42:25,273,KXNATGASLOWM-31JAN27-T2P5,warning,C3: other side's best bid rose 87.0c -> 90.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 13:50:06,272,KXSHAKFT-06JAN27-T119P5,warning,C3: other side's best bid rose 81.0c -> 84.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 13:53:07,272,KXSHAKFT-06JAN27-T119P5,cancelled,C3: other side's best bid rose 81.0c -> 84.0c within an hour (lasted 3 min)
+2027-01-02 13:55:01,274,KXDRPEPPERPOS-03JAN27B-T99P5,placed,"YES 1000 at 1c, 2000 ahead, est $2.24/day, reward ends 2027-01-08 05:00:00; Will Dr. Pepper’s POS spend index be above 99.5 for December 2026?"
+2027-01-02 13:57:53,270,KXWMTCC-05JAN27B-T91,warning,C3: other side's best bid rose 88.0c -> 91.0c within an hour (cancel if it lasts 3 min)
