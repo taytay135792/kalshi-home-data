@@ -627,3 +627,7 @@ time_utc,bid,ticker,kind,detail
 2027-01-01 21:18:10,240,KXCOCACOLAPOS-03JAN27B-T104,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2027-01-01 21:23:30,240,KXCOCACOLAPOS-03JAN27B-T104,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-01 21:24:53,243,KXSOCCERTRANSFER-27WIN-LMARTI6,placed,"YES 500 at 2c, 962 ahead, est $2.28/day, reward ends 2027-01-08 05:00:00; Will Lisandro Martínez leave Manchester United before Feb 3, 2027?"
+2027-01-02 00:01:46,244,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 1000 at 1c, 1779 ahead, est $2.52/day, reward ends 2027-01-08 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
+2027-01-02 00:01:47,245,KXDGCC-05JAN27B-T83,placed,"NO 1000 at 1c, 2551 ahead, est $1.93/day, reward ends 2027-01-08 05:00:00; Will the Dollar General credit card spend index for the United States be above 83 for December 2026?"
+2027-01-02 00:08:58,241,KXMCDCC-05JAN27B-T88P5,warning,C3: other side's best bid rose 89.0c -> 92.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 00:11:58,241,KXMCDCC-05JAN27B-T88P5,cancelled,C3: other side's best bid rose 89.0c -> 92.0c within an hour (lasted 3 min)
