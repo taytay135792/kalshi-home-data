@@ -1,16 +1,18 @@
 {
- "updated_utc": "2027-01-02 08:00:23",
+ "updated_utc": "2027-01-02 08:15:27",
  "dry": false,
  "resting": [
   242,
-  246,
-  249
+  249,
+  250,
+  251,
+  252
  ],
- "checks_per_second_since_start": 0.98,
- "slow_checks_over_3s": 8,
- "last_screen_utc": "2027-01-02 08:00:00",
+ "checks_per_second_since_start": 0.981,
+ "slow_checks_over_3s": 10,
+ "last_screen_utc": "2027-01-02 08:15:01",
  "screen": {
-  "programs": 6450,
-  "skipped": "30 placements today (safety cap)"
+  "programs": 6451,
+  "skipped": "$50.00 already resting"
  }
 }

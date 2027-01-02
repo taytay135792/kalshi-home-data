@@ -648,3 +648,9 @@ time_utc,bid,ticker,kind,detail
 2027-01-02 05:09:45,245,KXDGCC-05JAN27B-T83,cancelled,C1: no bids above 1c left on our side (lasted 3 min)
 2027-01-02 06:20:26,246,KXBIGBOXARRAY-10JAN27-T102,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
 2027-01-02 07:58:58,246,KXBIGBOXARRAY-10JAN27-T102,warning,C3: other side's best bid rose 93.0c -> 96.0c within an hour (cancel if it lasts 3 min)
+2027-01-02 08:01:59,246,KXBIGBOXARRAY-10JAN27-T102,cancelled,C3: other side's best bid rose 93.0c -> 96.0c within an hour (lasted 3 min)
+2027-01-02 08:04:54,250,KXCOCACOLAPOS-03JAN27B-T104,placed,"YES 1000 at 1c, 2014 ahead, est $2.25/day, reward ends 2027-01-08 05:00:00; Will Coca-Cola’s POS spend index be above 104 for December 2026?"
+2027-01-02 08:04:55,251,KXERCOTWESTM-01JAN27-T0,placed,"NO 1000 at 1c, 5024 ahead, est $2.41/day, reward ends 2027-01-09 07:01:31; ERCOT West Hub average power price above $0/MWh in Jan 2027?"
+2027-01-02 08:04:56,252,KXAMUSEMENTADS-10JAN27-T102,placed,"NO 500 at 2c, 975 ahead, est $2.37/day, reward ends 2027-01-09 03:11:10; Amusement Parks & Tourist Attractions ad spend index above 102 for December 2026?"
+2027-01-02 08:05:29,251,KXERCOTWESTM-01JAN27-T0,warning,C1: no bids above 1c left on our side (cancel if it lasts 3 min)
+2027-01-02 08:05:53,250,KXCOCACOLAPOS-03JAN27B-T104,warning,C3: other side's best bid rose 81.0c -> 84.0c within an hour (cancel if it lasts 3 min)
